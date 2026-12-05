@@ -224,6 +224,36 @@
   .skills2 small{color:var(--muted); font-size:.78rem; white-space:nowrap}
   .skills2 small a{color:var(--muted)}
   .skills2 small a:hover{color:var(--cobalt)}
+  .ai-stage{position:relative; display:grid; grid-template-columns:150px minmax(0,1fr) 230px; gap:18px; margin-top:4px}
+  .ai-queue{border:1.5px dashed var(--rule); border-radius:10px; padding:10px; font-family:var(--sans); font-size:.82rem; color:var(--muted); min-height:300px}
+  .ai-panel{border:1px solid var(--rule); border-radius:10px; padding:16px; background:var(--paper); min-width:0}
+  .ai-slot{position:relative; width:240px; max-width:100%; aspect-ratio:4/3; margin:0 auto 12px; border:1.5px dashed var(--rule); border-radius:6px; background:#fff}
+  .ai-scan{position:absolute; left:-4px; right:-4px; top:0; height:3px; background:linear-gradient(90deg,transparent,var(--cobalt),transparent); box-shadow:0 0 12px var(--cobalt); opacity:0; z-index:60; pointer-events:none}
+  .ai-scan.on{opacity:1; animation:aiScan 1s linear infinite}
+  @keyframes aiScan{from{top:0}to{top:100%}}
+  .ai-rows{list-style:none; padding:0; margin:0; font-family:var(--sans); font-size:.86rem}
+  .ai-rows li{display:grid; grid-template-columns:minmax(0,1fr) auto 18px; gap:10px; align-items:center; padding:6px 8px; border-top:1px solid var(--rule); border-radius:4px; transition:background .25s, opacity .25s}
+  .ai-rows li .v{color:var(--muted); font-variant-numeric:tabular-nums; text-align:right}
+  .ai-rows li .m{font-weight:700; text-align:center}
+  .ai-rows li.wait{opacity:.45}
+  .ai-rows li.skip{opacity:.4}
+  .ai-rows li.skip .v{font-style:italic}
+  .ai-rows li.now{background:#fff}
+  .ai-rows li.yes{background:rgba(43,89,195,.09)} .ai-rows li.yes .m, .ai-rows li.yes .v{color:var(--cobalt); font-weight:600}
+  .ai-rows li.no{background:rgba(199,54,90,.08)} .ai-rows li.no .m, .ai-rows li.no .v{color:var(--rose); font-weight:600}
+  .ai-rows li.cnn-row .k::before{content:""; display:inline-block; width:8px; height:8px; border-radius:2px; background:var(--cobalt); margin-right:7px; vertical-align:1px}
+  .ai-verdict{font-family:var(--sans); font-size:.95rem; font-weight:600; min-height:2.9em; margin:12px 0 0 !important; max-width:none !important}
+  .ai-verdict.yes{color:var(--cobalt)} .ai-verdict.no{color:var(--rose)}
+  .ai-piles{display:grid; grid-template-rows:1fr 1fr; gap:14px}
+  .ai-pile{border-radius:10px; padding:10px 12px; min-height:200px}
+  .ai-pile p{font-family:var(--sans); font-size:.88rem; font-weight:600; margin:0 !important; display:flex; justify-content:space-between; gap:8px}
+  .ai-pile.good{background:rgba(43,89,195,.07); border:1.5px solid rgba(43,89,195,.35)} .ai-pile.good p{color:var(--cobalt)}
+  .ai-pile.bad{background:rgba(199,54,90,.06); border:1.5px solid rgba(199,54,90,.3)} .ai-pile.bad p{color:var(--rose)}
+  .ai-card{position:absolute; left:0; top:0; width:240px; height:180px; transform-origin:0 0; border:4px solid #fff; border-radius:4px; box-shadow:0 2px 8px rgba(23,32,51,.18); background:#fff; overflow:hidden; transition:transform .85s cubic-bezier(.4,.1,.2,1), opacity .4s; pointer-events:none}
+  .ai-card svg{display:block; width:100%; height:100%}
+  .ai-card .fx{opacity:0; transition:opacity .35s}
+  .ai-card.fx-on .fx{opacity:1}
+  @media (prefers-reduced-motion:reduce){ .ai-card{transition:none} .ai-scan.on{animation:none} }
   .cfig{height:330px}
   .phases{list-style:none; counter-reset:ph; display:flex; flex-wrap:wrap; gap:8px 22px; padding:0; margin:0 0 6px; font-family:var(--sans); font-size:.9rem; color:var(--muted)}
   .phases li{counter-increment:ph; display:flex; align-items:center; gap:8px; transition:color .3s}
@@ -311,6 +341,15 @@
     .hfig{height:250px}
     .cfig{height:270px}
     .hero-plot{height:260px}
+    .ai-stage{grid-template-columns:1fr 1fr}
+    .ai-queue{display:none}
+    .ai-panel{grid-column:1 / -1}
+    .ai-piles{grid-column:1 / -1; grid-template-columns:1fr 1fr; grid-template-rows:auto}
+    .ai-pile{min-height:170px}
+    .ai-pile p{flex-direction:column; gap:0}
+    .ai-rows li{grid-template-columns:minmax(0,1fr) 18px}
+    .ai-rows li .v{grid-column:1; grid-row:2; text-align:left}
+    .ai-rows li .m{grid-column:2; grid-row:1 / span 2}
     #hSel{display:grid; grid-template-columns:repeat(3,1fr); width:100%}
     #hSel button{white-space:normal; line-height:1.25; padding:6px}
     #hSel button + button{border-left:1px solid var(--rule)}
@@ -670,7 +709,7 @@
           <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>Rust, Tauri 2, JavaScript</dd></div>
           <div><dt><span data-l="es">IA</span><span data-l="en">AI</span></dt><dd><span data-l="es">CNN en ONNX, en local</span><span data-l="en">CNNs in ONNX, on device</span></dd></div>
           <div><dt><span data-l="es">Plataformas</span><span data-l="en">Platforms</span></dt><dd>Windows, macOS, Linux</dd></div>
-          <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><span data-l="es">Privado</span><span data-l="en">Private</span></dd></div>
+          <div><dt><span data-l="es">Web</span><span data-l="en">Website</span></dt><dd><a href="https://davidgomezalonso.github.io/OrdenApp/">davidgomezalonso.github.io/OrdenApp</a></dd></div>
         </dl>
         <div class="body">
           <h3><span data-l="es">OrdenApp: una aplicación de escritorio para tus fotos</span><span data-l="en">OrdenApp: a desktop app for your photos</span></h3>
@@ -678,13 +717,30 @@
           <p data-l="en">A complete application, from idea to installer. It reads thousands of photos and videos, rebuilds trips from dates and places, shows the photos on a map and suggests what to delete without a single photo leaving the computer.</p>
           <p data-l="es">Para entender qué hay en cada foto usa dos redes neuronales convolucionales que se ejecutan en el propio ordenador, en Rust y sin conexión. MobileNetV2, una CNN ligera basada en convoluciones separables en profundidad, reparte cada foto entre las 1.000 clases de ImageNet, que agrupo en categorías útiles como documentos, capturas o paisajes. UltraFace, otra CNN pensada para detectar caras con muy poco cálculo, encuentra a las personas: una foto con alguien nunca se propone para borrar.</p>
           <p data-l="en">To understand what is in each photo it uses two convolutional neural networks that run on the computer itself, in Rust and offline. MobileNetV2, a lightweight CNN built on depthwise separable convolutions, scores each photo over the 1,000 ImageNet classes, which I group into useful categories such as documents, screenshots or landscapes. UltraFace, another CNN designed to detect faces with very little computation, finds the people: a photo with someone in it is never suggested for deletion.</p>
-          <div class="cnn" aria-hidden="true">
-            <div class="cnn-row"><span class="cnn-in" data-l="es">Foto</span><span class="cnn-in" data-l="en">Photo</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-net">MobileNetV2 · CNN</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-out" data-l="es">1.000 clases → documento, captura, paisaje…</span><span class="cnn-out" data-l="en">1,000 classes → document, screenshot, landscape…</span></div>
-            <div class="cnn-row"><span class="cnn-in" data-l="es">Foto</span><span class="cnn-in" data-l="en">Photo</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-net">UltraFace · CNN</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-out" data-l="es">caras → nunca se propone borrar</span><span class="cnn-out" data-l="en">faces → never suggested for deletion</span></div>
-          </div>
           <p data-l="es">El resto es algoritmia propia: una huella perceptiva para encontrar fotos repetidas, la varianza de la laplaciana para detectar fotos movidas y geocodificación sin conexión. Empezó en Python y la reescribí en Rust: analizar 7.000 fotos pasó de 1,4–2 s a 0,25 s.</p>
           <p data-l="en">The rest is hand-written algorithms: a perceptual hash to find duplicate photos, Laplacian variance to detect blurry shots and offline geocoding. It started in Python and I rewrote it in Rust: analyzing 7,000 photos went from 1.4–2 s to 0.25 s.</p>
         </div>
+
+        <figure class="widget" id="ai">
+          <p class="w-title"><span data-l="es">Cómo decide qué fotos importan</span><span data-l="en">How it decides which photos matter</span></p>
+          <div class="w-controls">
+            <button type="button" class="again" id="aiPlay"><span data-l="es">Pausa</span><span data-l="en">Pause</span></button>
+            <button type="button" class="again" id="aiReplay"><span data-l="es">Repetir</span><span data-l="en">Replay</span></button>
+          </div>
+          <div class="ai-stage" id="aiStage">
+            <div class="ai-queue" id="aiQueue"><span data-l="es">Fotos sin analizar</span><span data-l="en">Photos to analyze</span></div>
+            <div class="ai-panel">
+              <div class="ai-slot" id="aiSlot"><div class="ai-scan" id="aiScan"></div></div>
+              <ol class="ai-rows" id="aiRows"></ol>
+              <p class="ai-verdict" id="aiVerdict" aria-live="polite"></p>
+            </div>
+            <div class="ai-piles">
+              <div class="ai-pile good" id="pileGood"><p><span data-l="es">Relevantes</span><span data-l="en">Keep</span> <b id="cntGood">0</b></p></div>
+              <div class="ai-pile bad" id="pileBad"><p><span data-l="es">Posiblemente prescindibles</span><span data-l="en">Possibly disposable</span> <b id="cntBad">0</b></p></div>
+            </div>
+          </div>
+          <figcaption class="w-note"><span data-l="es">Las reglas, su orden y los umbrales son los de OrdenApp; las fotos son dibujos y los valores de cada una, ilustrativos. Una foto que no cumple ninguna regla de descarte se considera un recuerdo, y las favoritas nunca se tocan.</span><span data-l="en">The rules, their order and the thresholds are OrdenApp's; the photos are drawings and their values are illustrative. A photo that meets no discard rule counts as a keepsake, and favorites are never touched.</span></figcaption>
+        </figure>
 
         <figure class="widget" id="tour">
           <p class="w-title"><span data-l="es">Recorrido por la aplicación</span><span data-l="en">A tour of the app</span></p>
@@ -1667,6 +1723,161 @@
     onLang.push(draw);
     if (reduce){ its = plan(2); k = its.length; draw(); }
     else cycle();
+  })();
+
+  /* =========================================================
+     OrdenApp: cómo decide qué fotos importan
+     Reglas y orden de Biblioteca::motivo (nucleo/src/biblioteca.rs); valores ilustrativos
+     ========================================================= */
+  (function(){
+    var stage = document.getElementById('aiStage'); if (!stage) return;
+    var slot = document.getElementById('aiSlot'), queue = document.getElementById('aiQueue');
+    var rowsEl = document.getElementById('aiRows'), verdictEl = document.getElementById('aiVerdict'), scan = document.getElementById('aiScan');
+    var pileG = document.getElementById('pileGood'), pileB = document.getElementById('pileBad');
+    var playBtn = document.getElementById('aiPlay');
+    var CW = 240, CH = 180;
+
+    var ROWS = [
+      {k:'meta', es:'Nombre y datos', en:'Name and metadata'},
+      {k:'face', es:'UltraFace (CNN): caras', en:'UltraFace (CNN): faces', cnn:true},
+      {k:'dark', es:'Luz', en:'Light'},
+      {k:'scene', es:'MobileNetV2 (CNN): escena', en:'MobileNetV2 (CNN): scene', cnn:true},
+      {k:'sharp', es:'Nitidez', en:'Sharpness'}
+    ];
+    var SKY = '<rect width="240" height="180" fill="#BFD9EE"/>';
+    var ART = {
+      people: SKY + '<rect y="120" width="240" height="60" fill="#8DBE7A"/><circle cx="200" cy="34" r="16" fill="#F6D36B"/>' +
+        '<rect x="62" y="88" width="46" height="70" rx="18" fill="#2B59C3"/><circle cx="85" cy="70" r="20" fill="#E8B89A"/><path d="M74 67h4M92 67h4" stroke="#172033" stroke-width="2.4" stroke-linecap="round"/><path d="M77 78q8 7 16 0" fill="none" stroke="#172033" stroke-width="2.2" stroke-linecap="round"/><path d="M65 62q20-26 40 0" fill="#5A3A2A"/>' +
+        '<rect x="128" y="92" width="44" height="66" rx="18" fill="#E3A21A"/><circle cx="150" cy="74" r="19" fill="#C99273"/><path d="M140 71h4M156 71h4" stroke="#172033" stroke-width="2.4" stroke-linecap="round"/><path d="M142 81q8 7 16 0" fill="none" stroke="#172033" stroke-width="2.2" stroke-linecap="round"/><path d="M131 70q2-26 38-12q-6-10-20-10q-16 2-18 22z" fill="#1F1A17"/>' +
+        '<g class="fx"><rect x="60" y="46" width="50" height="52" rx="3" fill="none" stroke="#13896F" stroke-width="3"/><rect x="126" y="50" width="48" height="50" rx="3" fill="none" stroke="#13896F" stroke-width="3"/><text x="60" y="40" font-size="12" font-weight="700" fill="#13896F" font-family="system-ui">0,98</text><text x="126" y="44" font-size="12" font-weight="700" fill="#13896F" font-family="system-ui">0,96</text></g>',
+      ticket: '<rect width="240" height="180" fill="#9C8B78"/><g transform="rotate(-6 120 90)"><rect x="70" y="14" width="100" height="156" fill="#FBFAF6"/>' +
+        '<text x="120" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#333" font-family="monospace">CAFÉ CENTRAL</text>' +
+        [52,64,76,88,100,112].map(function(y, i){ return '<rect x="80" y="' + y + '" width="' + (50 + (i * 13) % 30) + '" height="5" fill="#9AA0A8"/><rect x="146" y="' + y + '" width="16" height="5" fill="#9AA0A8"/>'; }).join('') +
+        '<rect x="80" y="128" width="82" height="2" fill="#333"/><text x="80" y="146" font-size="11" font-weight="700" fill="#333" font-family="monospace">TOTAL</text><text x="162" y="146" text-anchor="end" font-size="11" font-weight="700" fill="#333" font-family="monospace">23,40</text></g>' +
+        '<g class="fx"><rect x="62" y="8" width="118" height="168" rx="4" fill="none" stroke="#C7365A" stroke-width="3" stroke-dasharray="7 4"/></g>',
+      shot: '<rect width="240" height="180" fill="#ECE5DD"/><rect width="240" height="22" fill="#075E54"/><text x="10" y="15" font-size="11" fill="#fff" font-family="system-ui" font-weight="600">9:41</text><rect x="196" y="7" width="22" height="9" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="198" y="9" width="14" height="5" fill="#fff"/>' +
+        '<rect x="12" y="34" width="130" height="30" rx="8" fill="#fff"/><rect x="20" y="42" width="100" height="5" fill="#9AA0A8"/><rect x="20" y="52" width="70" height="5" fill="#9AA0A8"/>' +
+        '<rect x="96" y="74" width="132" height="30" rx="8" fill="#DCF8C6"/><rect x="104" y="82" width="110" height="5" fill="#8FA68A"/><rect x="104" y="92" width="60" height="5" fill="#8FA68A"/>' +
+        '<rect x="12" y="114" width="110" height="22" rx="8" fill="#fff"/><rect x="20" y="122" width="80" height="5" fill="#9AA0A8"/><rect x="0" y="152" width="240" height="28" fill="#F7F7F7"/><rect x="10" y="158" width="190" height="16" rx="8" fill="#fff" stroke="#DDD"/>',
+      land: '<rect width="240" height="180" fill="#9CC7EA"/><circle cx="180" cy="40" r="20" fill="#F6D36B"/><path d="M0 120L60 54l40 40 46-58 94 84v60H0z" fill="#7C8DA6"/><path d="M128 52l18-16 18 18-12-4-8 8-6-6z" fill="#fff"/><path d="M0 130h240v50H0z" fill="#5E9E5A"/><path d="M0 150q60-12 120 0t120 0v30H0z" fill="#3F7FB3"/>' +
+        '<g class="fx"><rect x="4" y="4" width="232" height="172" rx="4" fill="none" stroke="#13896F" stroke-width="3" stroke-dasharray="7 4"/></g>',
+      blur: '<defs><filter id="aiBlurF" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7 1"/></filter></defs><g filter="url(#aiBlurF)"><rect width="240" height="180" fill="#C9D3DC"/><rect x="20" y="40" width="50" height="110" fill="#8A6B55"/><rect x="90" y="20" width="60" height="130" fill="#B5523B"/><rect x="170" y="50" width="50" height="100" fill="#6E7F92"/><rect y="150" width="240" height="30" fill="#55606B"/><rect x="100" y="40" width="14" height="18" fill="#F4E9C8"/><rect x="126" y="40" width="14" height="18" fill="#F4E9C8"/><rect x="100" y="80" width="14" height="18" fill="#F4E9C8"/><rect x="126" y="80" width="14" height="18" fill="#F4E9C8"/></g>',
+      dog: '<rect width="240" height="180" fill="#CFE6F5"/><rect y="118" width="240" height="62" fill="#8DBE7A"/><ellipse cx="118" cy="118" rx="52" ry="26" fill="#C98E52"/><rect x="78" y="126" width="12" height="34" rx="5" fill="#C98E52"/><rect x="138" y="126" width="12" height="34" rx="5" fill="#C98E52"/><circle cx="168" cy="92" r="24" fill="#C98E52"/><ellipse cx="184" cy="100" rx="13" ry="9" fill="#E3B98A"/><circle cx="192" cy="96" r="4" fill="#1F1A17"/><circle cx="168" cy="86" r="3.5" fill="#1F1A17"/><path d="M150 74q-10 6-8 26q10-4 14-20z" fill="#7A4E2A"/><path d="M68 112q-18-14-14-32" fill="none" stroke="#C98E52" stroke-width="9" stroke-linecap="round"/>' +
+        '<g class="fx"><rect x="46" y="60" width="160" height="104" rx="4" fill="none" stroke="#13896F" stroke-width="3" stroke-dasharray="7 4"/></g>',
+      dark: '<rect width="240" height="180" fill="#0E1116"/><circle cx="70" cy="60" r="30" fill="#1A1E25"/><rect x="120" y="90" width="80" height="50" fill="#161A20"/>'
+    };
+    // Cada foto: el valor que da cada comprobación y cuál decide. Valores ilustrativos.
+    var PHOTOS = [
+      {art:'people', good:true, at:'face',
+       v:{meta:{es:'IMG_2041.HEIC, de un móvil', en:'IMG_2041.HEIC, from a phone'}, face:{es:'2 caras (≥ 0,9)', en:'2 faces (≥ 0.9)'}},
+       why:{es:'Relevante: sale gente, así que es un recuerdo.', en:'Keep: there are people in it, so it is a keepsake.'}},
+      {art:'ticket', good:false, at:'scene',
+       v:{meta:{es:'IMG_2077.HEIC, de un móvil', en:'IMG_2077.HEIC, from a phone'}, face:{es:'0 caras', en:'0 faces'}, dark:{es:'normal', en:'normal'}, scene:{es:'documento 0,83 ≥ 0,5', en:'document 0.83 ≥ 0.5'}},
+       why:{es:'Posiblemente prescindible: un documento o un ticket.', en:'Possibly disposable: a document or a receipt.'}},
+      {art:'shot', good:false, at:'meta',
+       v:{meta:{es:'Screenshot_20260712.png', en:'Screenshot_20260712.png'}},
+       why:{es:'Posiblemente prescindible: es una captura de pantalla, lo dice su nombre.', en:'Possibly disposable: a screenshot, as its name says.'}},
+      {art:'land', good:true, at:'sharp',
+       v:{meta:{es:'IMG_1388.JPG, de una cámara', en:'IMG_1388.JPG, from a camera'}, face:{es:'0 caras', en:'0 faces'}, dark:{es:'normal', en:'normal'}, scene:{es:'paisaje 0,91, documento 0,02', en:'landscape 0.91, document 0.02'}, sharp:{es:'nítida', en:'sharp'}},
+       why:{es:'Relevante: un paisaje nítido. Ninguna regla la descarta.', en:'Keep: a sharp landscape. No rule discards it.'}},
+      {art:'blur', good:false, at:'sharp',
+       v:{meta:{es:'IMG_2102.HEIC, de un móvil', en:'IMG_2102.HEIC, from a phone'}, face:{es:'0 caras', en:'0 faces'}, dark:{es:'normal', en:'normal'}, scene:{es:'documento 0,04', en:'document 0.04'}, sharp:{es:'detalle / contraste 0,01 < 0,025', en:'detail / contrast 0.01 < 0.025'}},
+       why:{es:'Posiblemente prescindible: está movida, no hay ninguna zona nítida.', en:'Possibly disposable: it is shaken, no area is sharp.'}},
+      {art:'dog', good:true, at:'sharp',
+       v:{meta:{es:'IMG_2150.HEIC, de un móvil', en:'IMG_2150.HEIC, from a phone'}, face:{es:'0 caras', en:'0 faces'}, dark:{es:'normal', en:'normal'}, scene:{es:'animal 0,88, documento 0,01', en:'animal 0.88, document 0.01'}, sharp:{es:'nítida', en:'sharp'}},
+       why:{es:'Relevante: un animal y la foto es nítida.', en:'Keep: an animal, and the photo is sharp.'}},
+      {art:'dark', good:false, at:'dark',
+       v:{meta:{es:'IMG_2163.HEIC, de un móvil', en:'IMG_2163.HEIC, from a phone'}, face:{es:'0 caras', en:'0 faces'}, dark:{es:'casi negra', en:'almost black'}},
+       why:{es:'Posiblemente prescindible: hecha a oscuras o sin querer.', en:'Possibly disposable: taken in the dark or by accident.'}}
+    ];
+
+    var cards = [], cur = -1, row = -1, phase = 'idle', timer = null, playing = true, counts = {g:0, b:0};
+    PHOTOS.forEach(function(p, i){
+      var c = document.createElement('div'); c.className = 'ai-card';
+      c.innerHTML = '<svg viewBox="0 0 240 180" aria-hidden="true">' + ART[p.art].replace(/aiBlurF/g, 'aiBlurF' + i) + '</svg>';
+      stage.appendChild(c); cards.push({el:c, where:'queue', idx:i});
+    });
+
+    function box(el){ var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(); return {x:r.left - s.left, y:r.top - s.top, w:r.width, h:r.height}; }
+    function place(k, instant){
+      var c = cards[k], el = c.el, t, sc, rot = 0, op = 1, z = 10;
+      var sb = box(slot), slotScale = sb.w / CW;
+      if (c.where === 'queue'){
+        var q = box(queue);
+        if (q.w === 0){ t = {x:sb.x, y:sb.y}; sc = slotScale; op = 0; }
+        else { sc = Math.min(q.w / CW, 0.6); var off = (PHOTOS.length - k) * 5; t = {x:q.x + (q.w - CW * sc) / 2 + off * 0.4, y:q.y + 34 + off}; rot = (k % 2 ? 2 : -2); z = 20 - k; }
+      } else if (c.where === 'slot'){ t = {x:sb.x, y:sb.y}; sc = slotScale; z = 40; }
+      else {
+        var pEl = c.where === 'good' ? pileG : pileB, pile = box(pEl), n = c.n, head = pEl.querySelector('p').offsetHeight + 18;
+        sc = Math.min((pile.w - 40) / CW, (pile.h - head - 14) / CH, 0.55);
+        t = {x:pile.x + (pile.w - CW * sc) / 2 + (n % 3 - 1) * 10, y:pile.y + head + Math.max(0, (pile.h - head - 8 - CH * sc) / 2) + (n % 2 ? 4 : -4)};
+        rot = [-7, 5, -3, 8][n % 4]; z = 30 + n;
+      }
+      el.style.transition = instant || reduce ? 'none' : '';
+      el.style.transform = 'translate(' + t.x + 'px,' + t.y + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
+      el.style.opacity = op; el.style.zIndex = z;
+    }
+    function placeAll(instant){ cards.forEach(function(_, k){ place(k, instant); }); }
+
+    function renderRows(){
+      var p = PHOTOS[cur], stop = p ? ROWS.map(function(r){ return r.k; }).indexOf(p.at) : -1;
+      rowsEl.innerHTML = ROWS.map(function(r, i){
+        var state = !p || i > row ? 'wait' : (i === stop ? (p.good ? 'yes' : 'no') : 'pass');
+        if (p && i > stop && row >= stop) state = 'skip';
+        var val = p && i <= row && i <= stop && p.v[r.k] ? p.v[r.k][lang] : (state === 'skip' ? T('no hace falta', 'not needed') : '');
+        var mark = state === 'yes' ? '✓' : (state === 'no' ? '✗' : (state === 'pass' ? '·' : ''));
+        return '<li class="' + state + (r.cnn ? ' cnn-row' : '') + (p && i === row && phase === 'rows' ? ' now' : '') + '"><span class="k">' + r[lang] + '</span><span class="v">' + val + '</span><span class="m">' + mark + '</span></li>';
+      }).join('');
+      if (phase === 'verdict' || phase === 'fly'){ verdictEl.className = 'ai-verdict ' + (p.good ? 'yes' : 'no'); verdictEl.textContent = p.why[lang]; }
+      else if (phase === 'done'){ verdictEl.className = 'ai-verdict'; verdictEl.textContent = T(counts.g + ' recuerdos y ' + counts.b + ' fotos posiblemente prescindibles. Ninguna se borra sin que lo confirmes.', counts.g + ' keepsakes and ' + counts.b + ' possibly disposable photos. Nothing is deleted without your confirmation.'); }
+      else { verdictEl.className = 'ai-verdict'; verdictEl.textContent = ''; }
+      document.getElementById('cntGood').textContent = counts.g;
+      document.getElementById('cntBad').textContent = counts.b;
+    }
+    function setScan(on){ scan.classList.toggle('on', !!on && !reduce); }
+    function step(){
+      clearTimeout(timer);
+      if (phase === 'idle' || phase === 'fly'){
+        if (phase === 'fly'){ var p0 = PHOTOS[cur], c0 = cards[cur]; c0.where = p0.good ? 'good' : 'bad'; c0.n = p0.good ? counts.g : counts.b; if (p0.good) counts.g++; else counts.b++; c0.el.classList.remove('fx-on'); place(cur); }
+        cur++; row = -1;
+        if (cur >= PHOTOS.length){ phase = 'done'; renderRows(); setPlay(); return; }
+        phase = 'enter'; cards[cur].where = 'slot'; place(cur); renderRows();
+        return next(900);
+      }
+      if (phase === 'enter' || phase === 'rows'){
+        var p = PHOTOS[cur], stop = ROWS.map(function(r){ return r.k; }).indexOf(p.at);
+        row++; phase = 'rows';
+        setScan(ROWS[row].cnn);
+        if (row === stop){ if (p.at !== 'meta' && p.at !== 'dark') cards[cur].el.classList.add('fx-on'); renderRows(); phase = 'verdict'; return next(1100); }
+        renderRows(); return next(ROWS[row].cnn ? 850 : 550);
+      }
+      if (phase === 'verdict'){ setScan(false); row = ROWS.length; renderRows(); phase = 'fly'; return next(1800); }
+    }
+    function next(ms){ if (playing) timer = setTimeout(step, ms); }
+    function setPlay(){ playBtn.innerHTML = '<span>' + (playing && phase !== 'done' ? T('Pausa', 'Pause') : T('Reproducir', 'Play')) + '</span>'; }
+    function reset(){
+      clearTimeout(timer); cur = -1; row = -1; phase = 'idle'; counts = {g:0, b:0};
+      cards.forEach(function(c){ c.where = 'queue'; c.el.classList.remove('fx-on'); });
+      setScan(false); placeAll(true); renderRows();
+    }
+    function finishInstantly(){
+      reset();
+      PHOTOS.forEach(function(p, k){ cards[k].where = p.good ? 'good' : 'bad'; cards[k].n = p.good ? counts.g++ : counts.b++; });
+      cur = PHOTOS.length; phase = 'done'; placeAll(true); renderRows(); setPlay();
+    }
+    playBtn.addEventListener('click', function(){
+      if (phase === 'done'){ reset(); playing = true; setPlay(); return step(); }
+      playing = !playing; setPlay(); if (playing) step(); else clearTimeout(timer);
+    });
+    document.getElementById('aiReplay').addEventListener('click', function(){ reset(); playing = true; setPlay(); if (reduce) finishInstantly(); else step(); });
+    new ResizeObserver(function(){ placeAll(true); }).observe(stage);
+    onLang.push(function(){ renderRows(); setPlay(); });
+    reset();
+    if (reduce){ finishInstantly(); return; }
+    if ('IntersectionObserver' in window){
+      var aiIO = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ aiIO.disconnect(); setTimeout(step, 400); } }, {threshold:0.4});
+      aiIO.observe(stage);
+    } else step();
   })();
 
   /* ---------- Arranque ---------- */
