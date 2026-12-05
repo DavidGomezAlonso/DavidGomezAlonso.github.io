@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Gómez Alonso, optimización matemática y ciencia de datos</title>
-<meta name="description" content="Graduado en Matemáticas. Optimización matemática, investigación operativa, ciencia de datos y software con C++, Gurobi, Python, R y Rust.">
+<meta name="description" content="Graduado en Matemáticas. Optimización matemática, machine learning y ciencia de datos con C++, Python, R, Rust, Gurobi, CPLEX y OR-Tools.">
 <meta property="og:title" content="David Gómez Alonso">
-<meta property="og:description" content="Optimización matemática, investigación operativa, ciencia de datos y software.">
+<meta property="og:description" content="Optimización matemática, machine learning y ciencia de datos.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +166,64 @@
   .tour-note .go:hover{background:var(--cobalt)}
   .tour-note .tree{margin-top:6px; max-width:420px}
   @media (prefers-reduced-motion:reduce){ .spot.nav::after, .tour-screen .shot{animation:none} }
+  .widgets{display:grid; gap:28px; margin-top:44px}
+  .proofs-title{font-size:1.3rem; margin:30px 0 2px}
+  #energia .project.wide{padding-top:0}
+  .lab-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:4px}
+  .lab-col > canvas{display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--rule)}
+  .lab-h{font-family:var(--sans); font-weight:600; font-size:.95rem; margin:0 0 6px !important}
+  .lab-hash{display:flex; align-items:center; gap:12px; margin-top:10px; font-family:var(--sans); font-size:.85rem; color:var(--muted)}
+  .lab-hash canvas{width:96px; height:96px; image-rendering:pixelated; flex:none}
+  .lab-hash p{margin:0 !important}
+  #labOps{margin:0}
+  #labOps button{padding:6px 13px}
+  #labOps button[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .lab-own{margin:12px 0 0}
+  .filebtn{position:relative; cursor:pointer}
+  .filebtn input{position:absolute; opacity:0; width:1px; height:1px; overflow:hidden}
+  .filebtn:focus-within{outline:2px solid var(--cobalt); outline-offset:3px}
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .matrix{border-collapse:collapse; width:100%; min-width:520px; font-family:var(--sans); font-size:.93rem}
+  .matrix th, .matrix td{padding:9px 10px; border-bottom:1px solid var(--rule); text-align:center; vertical-align:middle}
+  .matrix thead th{width:13%; font-weight:600}
+  .matrix thead th:first-child{width:auto}
+  .matrix thead th a{color:var(--ink); text-decoration:none}
+  .matrix thead th a:hover{color:var(--cobalt)}
+  .matrix tbody th{text-align:left; font-weight:400}
+  .matrix .grp th{font-family:var(--serif); font-size:1.12rem; font-weight:600; padding-top:26px; border-bottom:1.5px solid var(--ink)}
+  .matrix td.out{text-align:left; color:var(--muted); font-style:italic}
+  .dot{display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--cobalt); position:relative; vertical-align:middle}
+  .dot:hover, .dot:focus-visible{background:var(--ink)}
+  .tip{position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; font-size:.8rem; line-height:1.35; padding:6px 9px; border-radius:6px; width:max-content; max-width:230px; text-align:left; opacity:0; pointer-events:none; transition:opacity .15s; z-index:5}
+  .dot:hover .tip, .dot:focus-visible .tip{opacity:1}
+  .matrix td:last-child .tip{left:auto; right:-8px; transform:none}
+  .hero-plot{position:relative; height:340px}
+  .hero-plot svg{position:absolute; inset:0; width:100%; height:100%}
+  .hero-fig .fig-bar a.again{text-decoration:none}
+  .tex-fallback{display:inline-grid; grid-template-columns:auto auto; gap:2px 14px}
+  .vars{font-size:1rem; color:var(--muted)}
+  .hlegend{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; font-family:var(--sans); font-size:.8rem}
+  .hchip{font:inherit; display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--rule); border-radius:999px; padding:3px 10px; color:var(--muted); opacity:.35; cursor:default; transition:opacity .3s}
+  .hchip.on{opacity:1; color:var(--ink); cursor:pointer}
+  .hchip.on[aria-pressed="false"]{color:var(--muted); background:var(--paper); text-decoration:line-through}
+  .hchip.on[aria-pressed="false"] i{background:var(--rule) !important}
+  .hchip:hover, .hchip:focus-visible{border-color:var(--ink)}
+  .hchip i{width:16px; height:3px; border-radius:2px; display:inline-block}
+  .cnn{margin:4px 0 18px; display:grid; gap:8px; font-family:var(--sans); font-size:.86rem}
+  .cnn-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+  .cnn-in, .cnn-net, .cnn-out{padding:5px 10px; border-radius:6px}
+  .cnn-in{background:var(--paper-2)}
+  .cnn-net{background:var(--cobalt); color:#fff; font-weight:600}
+  .cnn-out{border:1px solid var(--rule); background:#fff}
+  .cnn-arr{color:var(--muted)}
+  #stack{padding:64px 0}
+  .skills2{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; font-family:var(--sans); margin-top:20px}
+  .skills2 h3{font-family:var(--serif); font-size:1.15rem; margin:0 0 8px}
+  .skills2 ul{list-style:none; padding:0; margin:0}
+  .skills2 li{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:6px 0; border-top:1px solid var(--rule); font-size:.92rem}
+  .skills2 small{color:var(--muted); font-size:.78rem; white-space:nowrap}
+  .skills2 small a{color:var(--muted)}
+  .skills2 small a:hover{color:var(--cobalt)}
   .cfig{height:330px}
   .phases{list-style:none; counter-reset:ph; display:flex; flex-wrap:wrap; gap:8px 22px; padding:0; margin:0 0 6px; font-family:var(--sans); font-size:.9rem; color:var(--muted)}
   .phases li{counter-increment:ph; display:flex; align-items:center; gap:8px; transition:color .3s}
@@ -231,6 +289,7 @@
     .project, .project.wide{grid-template-columns:minmax(0,1fr) 320px; gap:28px 32px}
     .project.wide{grid-template-columns:minmax(0,1fr)}
     .project.wide > .widget{grid-column:1}
+    .skills2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .project .meta{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px 28px}
     .project .meta dt{margin-top:0}
     .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -251,6 +310,13 @@
     .daxis .tick:nth-child(even){display:none}
     .hfig{height:250px}
     .cfig{height:270px}
+    .hero-plot{height:260px}
+    #hSel{display:grid; grid-template-columns:repeat(3,1fr); width:100%}
+    #hSel button{white-space:normal; line-height:1.25; padding:6px}
+    #hSel button + button{border-left:1px solid var(--rule)}
+    .hchip{text-align:left}
+    .skills2{grid-template-columns:1fr}
+    .lab-grid{grid-template-columns:1fr}
     .spot .mk{width:20px; height:20px; font-size:11px; line-height:20px; top:-10px; right:-10px}
     #tourTabs{display:grid; grid-template-columns:repeat(3,1fr); width:100%}
     #tourTabs button{white-space:normal; line-height:1.25; padding:6px}
@@ -267,8 +333,8 @@
   <div class="wrap">
     <a class="brand" href="#">David Gómez Alonso</a>
     <nav class="nav" aria-label="Principal">
-      <a href="#proyectos" class="hide-sm"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
       <a href="#tfg" class="hide-sm"><span data-l="es">TFG</span><span data-l="en">Thesis</span></a>
+      <a href="#proyectos" class="hide-sm"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
       <a href="#contacto"><span data-l="es">Contacto</span><span data-l="en">Contact</span></a>
       <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
     </nav>
@@ -280,56 +346,82 @@
     <div class="wrap">
       <div>
         <h1>David Gómez&nbsp;Alonso</h1>
-        <p class="lede" data-l="es">Graduado en Matemáticas por la Universidad de Sevilla. Trabajo en optimización matemática, investigación operativa y ciencia de datos: plantear el modelo, demostrar lo que haga falta y escribir el código que lo resuelve.</p>
-        <p class="lede" data-l="en">Mathematics graduate from the University of Seville. I work on mathematical optimization, operations research and data science: setting up the model, proving what needs proving and writing the code that solves it.</p>
-        <p class="sub" data-l="es">C++ y Gurobi para los modelos de optimización, Python y R para los datos y la predicción, y Rust cuando hace falta una aplicación rápida.</p>
-        <p class="sub" data-l="en">C++ and Gurobi for optimization models, Python and R for data and forecasting, and Rust when an application needs to be fast.</p>
+        <p class="lede" data-l="es">Graduado en Matemáticas por la Universidad de Sevilla. Trabajo en optimización matemática, machine learning y ciencia de datos.</p>
+        <p class="lede" data-l="en">Mathematics graduate from the University of Seville. I work on mathematical optimization, machine learning and data science.</p>
+        <p class="sub" data-l="es">Desarrollo en C++, Python, R y Rust, y modelo con Gurobi, CPLEX y OR-Tools.</p>
+        <p class="sub" data-l="en">I develop in C++, Python, R and Rust, and build models with Gurobi, CPLEX and OR-Tools.</p>
         <div class="actions">
-          <a class="btn primary" href="#proyectos"><span data-l="es">Ver proyectos</span><span data-l="en">See projects</span></a>
+          <a class="btn primary" href="#tfg"><span data-l="es">Ver el TFG</span><span data-l="en">See the thesis</span></a>
           <a class="btn ghost" href="https://github.com/DavidGomezAlonso">GitHub</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/david-gomez-alonso">LinkedIn</a>
         </div>
       </div>
 
-      <figure class="graph-fig" aria-labelledby="graphCap">
-        <svg id="graph" viewBox="0 0 520 420" role="img" aria-labelledby="graphTitle">
-          <title id="graphTitle">Grafo aleatorio coloreado con DSATUR</title>
-        </svg>
+      <figure class="graph-fig hero-fig" aria-labelledby="heroCap">
+        <div class="hero-plot" id="heroFig"><svg id="heroSvg" role="img"><title>Aproximación exterior</title></svg></div>
         <div class="fig-bar">
-          <span class="status" id="status" aria-live="polite"></span>
-          <button class="again" id="againBtn" type="button"><span data-l="es">Otro grafo</span><span data-l="en">New graph</span></button>
+          <span class="status" id="heroStatus" aria-live="off"></span>
+          <a class="again" href="#tfg"><span data-l="es">Ver el TFG</span><span data-l="en">See the thesis</span></a>
         </div>
-        <figcaption id="graphCap">
-          <span data-l="es">DSATUR, la heurística de partida de mi proyecto de coloración de grafos. Elige siempre el vértice con más colores distintos entre sus vecinos y le da el menor color libre.</span>
-          <span data-l="en">DSATUR, the starting heuristic of my graph coloring project. It always picks the vertex whose neighbors use the most distinct colors and gives it the smallest free color.</span>
+        <figcaption id="heroCap">
+          <span data-l="es">El método de mi TFG en una dimensión: cada corte tangente a f (en azul) sube la cota inferior hasta que se encuentra con la superior y el óptimo queda demostrado.</span>
+          <span data-l="en">My thesis method in one dimension: every cut tangent to f (in blue) raises the lower bound until it meets the upper bound and optimality is proven.</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="block" id="proyectos" aria-labelledby="projTitle">
+  <section class="block feature" id="tfg" aria-labelledby="tfgTitle">
     <div class="wrap">
-      <h2 id="projTitle"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></h2>
-      <p class="intro" data-l="es">Una cartera con un número máximo de activos, el precio de la electricidad de mañana, el número mínimo de colores de un grafo y una aplicación de escritorio para ordenar fotos.</p>
-      <p class="intro" data-l="en">A portfolio with a maximum number of assets, tomorrow's electricity price, the minimum number of colors of a graph and a desktop app for organizing photos.</p>
+      <div class="thesis">
+        <div>
+          <h2 id="tfgTitle"><span data-l="es">Trabajo fin de grado</span><span data-l="en">Bachelor's thesis</span></h2>
+          <p class="thesis-title" data-l="es">Método de aproximación exterior para optimización de carteras dispersas</p>
+          <p class="thesis-title" data-l="en">Outer Approximation Method for Sparse Portfolio Optimization</p>
+          <p data-l="es">Una cartera de Markowitz equilibra rentabilidad y riesgo, pero en la práctica nadie compra cientos de activos: cada uno tiene costes de gestión y límites de inversión. Mi TFG estudia la versión del problema con un número máximo de activos y restricciones lineales, demuestra que es NP-duro y lo resuelve de forma exacta con un algoritmo de aproximación exterior, a partir del trabajo de Bertsimas y Cory-Wright.</p>
+          <p data-l="en">A Markowitz portfolio balances return and risk, but in practice nobody holds hundreds of assets: each one carries management costs and investment limits. My thesis studies the version of the problem with a maximum number of assets and linear constraints, proves that it is NP-hard and solves it exactly with an outer approximation algorithm, building on the work of Bertsimas and Cory-Wright.</p>
+          <div class="tex" data-l="es" data-tex="\begin{aligned}\min_{x\in\mathbb{R}^n_+}\quad & \frac{\sigma}{2}\,x^{\top}\Sigma x-\mu^{\top}x\\[4pt] \text{s.a.}\quad & l\le Ax\le u,\\ & e^{\top}x=1,\\ & \lVert x\rVert_0\le k.\end{aligned}"><span class="tex-fallback"><span>min<sub>x ∈ ℝⁿ₊</sub></span><span>(σ/2) xᵀΣx − μᵀx</span><span>s.a.</span><span>l ≤ Ax ≤ u,</span><span></span><span>eᵀx = 1,</span><span></span><span>‖x‖₀ ≤ k.</span></span></div>
+          <div class="tex" data-l="en" data-tex="\begin{aligned}\min_{x\in\mathbb{R}^n_+}\quad & \frac{\sigma}{2}\,x^{\top}\Sigma x-\mu^{\top}x\\[4pt] \text{s.t.}\quad & l\le Ax\le u,\\ & e^{\top}x=1,\\ & \lVert x\rVert_0\le k.\end{aligned}"><span class="tex-fallback"><span>min<sub>x ∈ ℝⁿ₊</sub></span><span>(σ/2) xᵀΣx − μᵀx</span><span>s.t.</span><span>l ≤ Ax ≤ u,</span><span></span><span>eᵀx = 1,</span><span></span><span>‖x‖₀ ≤ k.</span></span></div>
+          <p class="vars" data-l="es">Σ es la matriz de covarianzas, μ el retorno esperado, σ ≥ 0 la aversión al riesgo, l ≤ Ax ≤ u recoge límites prácticos como la liquidez y ‖x‖₀ ≤ k limita a <i>k</i> el número de activos.</p>
+          <p class="vars" data-l="en">Σ is the covariance matrix, μ the expected return, σ ≥ 0 the risk aversion, l ≤ Ax ≤ u captures practical limits such as liquidity and ‖x‖₀ ≤ k caps the number of assets at <i>k</i>.</p>
 
-      <!-- ===================== Outer Approximation ===================== -->
-      <article class="project wide">
-        <dl class="meta">
-          <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>C++20, Gurobi</dd></div>
-          <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><a href="https://github.com/DavidGomezAlonso/Outer-Approximation">Outer-Approximation</a></dd></div>
-          <div><dt><span data-l="es">Contexto</span><span data-l="en">Context</span></dt><dd><a href="#tfg"><span data-l="es">Trabajo fin de grado</span><span data-l="en">Bachelor's thesis</span></a></dd></div>
-        </dl>
-        <div class="body">
-          <h3><span data-l="es">Carteras dispersas por aproximación exterior</span><span data-l="en">Sparse portfolios by outer approximation</span></h3>
-          <p data-l="es">Elegir la mejor cartera de Markowitz cuando solo se pueden incluir <i>k</i> activos y hay límites lineales sobre cada inversión. El problema es NP-duro; se reescribe como una regresión regularizada (Bertsimas y Cory-Wright) y se resuelve con el esquema de aproximación exterior de Duran y Grossmann.</p>
-          <p data-l="en">Choosing the best Markowitz portfolio when only <i>k</i> assets may be held and every position has linear limits. The problem is NP-hard; it is rewritten as a regularized regression (Bertsimas and Cory-Wright) and solved with the outer approximation scheme of Duran and Grossmann.</p>
-          <div class="tex" data-l="es" data-tex="\min_{x\in\mathbb{R}^n}\ \tfrac12\lVert Xx-y\rVert^2+\tfrac{1}{2\gamma}\lVert x\rVert^2+d^\top x\quad\text{s.a.}\quad l\le Ax\le u,\ \ e^\top x=1,\ \ \lVert x\rVert_0\le k"><span class="tex-fallback">min ½‖Xx − y‖² + (1/2γ)‖x‖² + dᵀx, s.a. l ≤ Ax ≤ u, eᵀx = 1, ‖x‖₀ ≤ k</span></div>
-          <div class="tex" data-l="en" data-tex="\min_{x\in\mathbb{R}^n}\ \tfrac12\lVert Xx-y\rVert^2+\tfrac{1}{2\gamma}\lVert x\rVert^2+d^\top x\quad\text{s.t.}\quad l\le Ax\le u,\ \ e^\top x=1,\ \ \lVert x\rVert_0\le k"><span class="tex-fallback">min ½‖Xx − y‖² + (1/2γ)‖x‖² + dᵀx, s.t. l ≤ Ax ≤ u, eᵀx = 1, ‖x‖₀ ≤ k</span></div>
-          <p data-l="es">En cada iteración se resuelve el dual continuo para el soporte fijado, que da una cota superior <i>f(z)</i> y un subgradiente; el corte se añade al problema maestro MILP, que da la cota inferior <i>θ</i>. Cuando las dos cotas se tocan, el óptimo está demostrado. Abajo, primero un ejemplo sencillo para ver cómo se construyen los cortes y después la ejecución real del TFG con 500 activos del S&amp;P&nbsp;500 y <i>k</i>&nbsp;=&nbsp;10.</p>
-          <p data-l="en">Each iteration solves the continuous dual for the current support, which gives an upper bound <i>f(z)</i> and a subgradient; the cut goes into the master MILP, which gives the lower bound <i>θ</i>. When the two bounds meet, optimality is proven. Below, first a simple example showing how the cuts are built, then the actual run from the thesis with 500 assets of the S&amp;P&nbsp;500 and <i>k</i>&nbsp;=&nbsp;10.</p>
+          <p data-l="es">Lo implementé en C++ con Gurobi. El subproblema dual da el valor f(z) y un subgradiente sin coste extra, y un maestro entero mixto acumula los cortes. Con 500 activos del S&amp;P&nbsp;500 y <i>k</i>&nbsp;=&nbsp;10, el óptimo queda demostrado en torno a un segundo.</p>
+          <p data-l="en">I implemented it in C++ with Gurobi. The dual subproblem returns f(z) and a subgradient at no extra cost, and a mixed-integer master problem collects the cuts. With 500 S&amp;P&nbsp;500 assets and <i>k</i>&nbsp;=&nbsp;10, optimality is proven in about a second.</p>
+          <h3 class="proofs-title"><span data-l="es">Qué se demuestra</span><span data-l="en">What is proven</span></h3>
+          <ul class="facts">
+            <li data-l="es"><strong>Equivalencia con una regresión.</strong> Con la factorización de Cholesky Σ = XᵀX y la descomposición de μ en Col(Xᵀ) ⊕ Null(X), el problema de carteras pasa a ser una regresión dispersa con restricciones.</li>
+            <li data-l="en"><strong>Equivalence with a regression.</strong> Using the Cholesky factorization Σ = XᵀX and splitting μ over Col(Xᵀ) ⊕ Null(X), the portfolio problem becomes a constrained sparse regression.</li>
+            <li data-l="es"><strong>Dualidad y convexidad.</strong> Para un soporte z fijo hay dualidad fuerte, y f(z) es el máximo de funciones lineales en z, luego convexa, con subgradiente explícito g<sub>i</sub> = −γ/2 · ω<sub>i</sub>².</li>
+            <li data-l="en"><strong>Duality and convexity.</strong> For a fixed support z strong duality holds, and f(z) is a maximum of functions linear in z, hence convex, with the explicit subgradient g<sub>i</sub> = −γ/2 · ω<sub>i</sub>².</li>
+            <li data-l="es"><strong>Complejidad.</strong> El problema es NP-duro incluso sin las desigualdades lineales, por reducción desde la partición balanceada y la suma de subconjuntos de tamaño <i>k</i>.</li>
+            <li data-l="en"><strong>Complexity.</strong> The problem is NP-hard even without the linear inequalities, by reduction from balanced partition and the size-<i>k</i> subset sum.</li>
+            <li data-l="es"><strong>Sensibilidad.</strong> Existe un γ₀ a partir del cual el soporte óptimo ya no cambia, así que la regularización permite recuperar la cartera del problema original.</li>
+            <li data-l="en"><strong>Sensitivity.</strong> There is a γ₀ beyond which the optimal support no longer changes, so the regularization recovers the portfolio of the original problem.</li>
+          </ul>
         </div>
-
+        <aside class="card">
+          <dl>
+            <dt><span data-l="es">Centro</span><span data-l="en">Institution</span></dt>
+            <dd><span data-l="es">Facultad de Matemáticas, Universidad de Sevilla</span><span data-l="en">Faculty of Mathematics, University of Seville</span></dd>
+            <dt><span data-l="es">Departamento</span><span data-l="en">Department</span></dt>
+            <dd><span data-l="es">Estadística e Investigación Operativa</span><span data-l="en">Statistics and Operations Research</span></dd>
+            <dt><span data-l="es">Tutora</span><span data-l="en">Supervisor</span></dt>
+            <dd>Dra. María Cristina Molero del Río</dd>
+            <dt><span data-l="es">Fecha</span><span data-l="en">Date</span></dt>
+            <dd><span data-l="es">29 de mayo de 2026</span><span data-l="en">29 May 2026</span></dd>
+            <dt><span data-l="es">Implementación</span><span data-l="en">Implementation</span></dt>
+            <dd>C++20, Gurobi</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn primary" href="TFG-David-Gomez-Alonso-ES.pdf" hreflang="es"><span data-l="es">Leer el TFG (PDF)</span><span data-l="en">Read the original in Spanish (PDF)</span></a>
+            <a class="btn ghost" href="TFG-David-Gomez-Alonso-EN.pdf" hreflang="en"><span data-l="es">Versión en inglés (PDF)</span><span data-l="en">Read the English version (PDF)</span></a>
+            <a class="btn ghost" href="https://github.com/DavidGomezAlonso/Outer-Approximation"><span data-l="es">Código en GitHub</span><span data-l="en">Code on GitHub</span></a>
+          </div>
+          <p class="note" data-l="es">La versión en inglés es una traducción hecha con inteligencia artificial. La versión oficial es la original en español.</p>
+          <p class="note" data-l="en">The English version was translated from the Spanish original by an AI tool. The Spanish original is the official version.</p>
+        </aside>
+      </div>
+      <div class="widgets">
         <figure class="widget" id="cuts">
           <p class="w-title"><span data-l="es">Cómo funciona: los cortes, paso a paso</span><span data-l="en">How it works: the cuts, step by step</span></p>
           <div class="w-controls">
@@ -353,14 +445,9 @@
           <p class="c-text" id="cText" aria-live="polite"></p>
           <figcaption class="w-note"><span data-l="es">Ejemplo de una dimensión para ver la idea. En el TFG, z es un vector binario de 500 componentes (qué activos entran), f(z) se obtiene resolviendo un problema dual continuo y cada corte es un hiperplano en ese espacio.</span><span data-l="en">A one-dimensional example to show the idea. In the thesis, z is a binary vector with 500 components (which assets are in), f(z) comes from solving a continuous dual problem and each cut is a hyperplane in that space.</span></figcaption>
         </figure>
-
         <figure class="widget" id="oa">
-          <p class="w-title"><span data-l="es">La ejecución real del TFG: 500 activos y k = 10</span><span data-l="en">The actual run from the thesis: 500 assets and k = 10</span></p>
+          <p class="w-title"><span data-l="es">La ejecución real: 500 activos del S&amp;P 500, k = 10 y γ = 10</span><span data-l="en">The actual run: 500 S&amp;P 500 assets, k = 10 and γ = 10</span></p>
           <div class="w-controls">
-            <div class="seg" role="group" aria-label="γ">
-              <button type="button" data-g="10" aria-pressed="true">γ = 10</button>
-              <button type="button" data-g="4.48" aria-pressed="false">γ = <span class="num-448">4,48</span></button>
-            </div>
             <button type="button" class="again" id="oaPlay"><span data-l="es">Reproducir</span><span data-l="en">Play</span></button>
             <label class="slider"><span data-l="es">Iteración</span><span data-l="en">Iteration</span><input type="range" id="oaRange" min="1" max="33" value="33" step="1"></label>
           </div>
@@ -371,16 +458,19 @@
             <div><dt><span data-l="es">Cota inferior θ</span><span data-l="en">Lower bound θ</span></dt><dd class="lb" id="rLb"></dd></div>
             <div><dt>Gap f(z) − θ</dt><dd id="rGap"></dd></div>
           </dl>
-          <div class="support">
-            <div class="grid500" id="oaGrid" aria-hidden="true"></div>
-            <p id="oaText"></p>
-          </div>
-          <figcaption class="w-note"><span data-l="es">Valores del capítulo 4 del TFG. Cada casilla es un activo; las coloreadas forman la cartera y su tono indica el peso (pasa el ratón para verlo).</span><span data-l="en">Values from chapter 4 of the thesis. Each cell is an asset; the colored ones make up the portfolio and their shade shows the weight (hover to see it).</span></figcaption>
+          <p class="c-text" id="oaText"></p>
+          <figcaption class="w-note"><span data-l="es">Valores de la tabla de iteraciones del capítulo 4 del TFG.</span><span data-l="en">Values from the iteration table in chapter 4 of the thesis.</span></figcaption>
         </figure>
-      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="proyectos" aria-labelledby="projTitle">
+    <div class="wrap">
+      <h2 id="projTitle"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></h2>
 
       <!-- ===================== OMIE ===================== -->
-      <article class="project wide">
+      <article class="project wide" id="energia">
         <dl class="meta">
           <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>R</dd></div>
           <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><a href="https://github.com/DavidGomezAlonso/omie-price-forecasting">omie-price-forecasting</a></dd></div>
@@ -391,7 +481,7 @@
           <p data-l="es">Un flujo en R que descarga los precios del mercado diario de OMIE, ajusta un modelo para cada uno de los 96 cuartos de hora y predice los 96 precios de mañana. Cada día se describe con los 672 precios de los siete días anteriores.</p>
           <p data-l="en">An R pipeline that downloads OMIE day-ahead market prices, fits a model for each of the 96 quarter-hours and forecasts tomorrow's 96 prices. Each day is described by the 672 prices of the previous seven days.</p>
           <p data-l="es">Compara 16 modelos y combinaciones (LASSO con calendario e histórico, XGBoost, una red neuronal escrita en R base y varios promedios) con dos referencias: el precio de ayer y el LEAR-LASSO, el modelo de referencia de la literatura. Cada diferencia pasa un test de Diebold-Mariano.</p>
-          <p data-l="en">It compares 16 models and combinations (LASSO with calendar and history, XGBoost, a neural network written in base R and several averages) against two benchmarks: yesterday's price and LEAR-LASSO, the reference model in the literature. Every difference goes through a Diebold-Mariano test.</p>
+          <p data-l="en">It compares 16 models and combinations (LASSO with calendar and history, XGBoost, a deep neural network (DNN) written in base R and several averages) against two benchmarks: yesterday's price and LEAR-LASSO, the reference model in the literature. Every difference goes through a Diebold-Mariano test.</p>
         </div>
 
         <figure class="widget" id="omie">
@@ -411,27 +501,128 @@
             <span><i style="background:var(--ink)"></i><span data-l="es">LEAR-LASSO, línea de referencia</span><span data-l="en">LEAR-LASSO, reference line</span></span>
           </div>
           <p class="w-note" id="omieNote" aria-live="polite"></p>
-          <p class="w-note"><span data-l="es">Red+ es la red neuronal con la búsqueda de hiperparámetros ampliada; «histórico» añade al entrenamiento los precios horarios de 2024 a septiembre de 2025. El test y los porcentajes se calculan sobre el MAE diario.</span><span data-l="en">Net+ is the neural network with the wider hyperparameter search; "history" adds the hourly prices from 2024 to September 2025 to training. The test and the percentages are computed on the daily MAE.</span></p>
+          <p class="w-note"><span data-l="es">Red+ es la red neuronal con la búsqueda de hiperparámetros ampliada; «histórico» añade al entrenamiento los precios horarios de 2024 a septiembre de 2025. El test y los porcentajes se calculan sobre el MAE diario.</span><span data-l="en">DNN+ is the DNN with the wider hyperparameter search; "history" adds the hourly prices from 2024 to September 2025 to training. The test and the percentages are computed on the daily MAE.</span></p>
         </figure>
 
-        <figure class="widget" id="hourly">
-          <p class="w-title"><span data-l="es">Dónde gana la red: error a lo largo del día</span><span data-l="en">Where the network wins: error across the day</span></p>
-          <div class="legend hleg">
-            <span><i style="background:#172033"></i>LEAR-LASSO</span>
-            <span><i style="background:#6B4BC6"></i><span data-l="es">50/50 LASSO y red+ con histórico</span><span data-l="en">50/50 LASSO and net+ with history</span></span>
-            <span><i style="background:#2B59C3"></i><span data-l="es">Red+ con histórico horario</span><span data-l="en">Net+ with hourly history</span></span>
-            <span><i style="background:rgba(43,89,195,.25)"></i><span data-l="es">Ventaja de la red</span><span data-l="en">Network's advantage</span></span>
+        <figure class="widget" id="hourly" hidden>
+          <script type="text/csv" id="maeData">
+"","Naive d-1","LEAR-LASSO","LASSO + calendar","LASSO + calendar + history","XGBoost level","50/50 LASSO+cal & XGB level","50/50 LASSO+cal+hist & XGB level","DNN","DNN+ 15 min","DNN+ 15 min (3x3 members)","DNN+ 15 min (refit 7 days)","DNN+ 15 min (3x3, refit 7 days)","DNN+ history","DNN+ history (seed 2)","50/50 LASSO & DNN","50/50 LASSO & DNN+ history","1/3 LASSO, DNN+ 15 min, DNN+ history","1/2 LASSO, 1/4 each DNN+"
+"01",28.077,15.097,15.091,15.032,15.541,14.868,14.848,16.088,15.228,15.427,15.037,15.142,15.091,15.04,15.331,14.941,14.872,14.854
+"02",27.514,13.724,13.724,14.013,14.448,13.538,13.6,14.896,14.062,13.982,14.048,13.943,13.785,13.799,14.087,13.797,13.806,13.838
+"03",28.006,14.049,14.084,14.216,14.814,13.985,13.979,14.337,14.938,14.728,14.74,14.665,13.977,13.7,13.894,13.976,14.129,14.081
+"04",28.379,14.399,14.411,14.236,15.746,14.629,14.572,15.516,14.966,14.874,15.068,14.982,13.917,13.856,14.647,13.982,14.173,14.125
+"05",28.894,14.821,14.763,15.072,14.862,14.313,14.444,15.642,16.219,15.869,15.887,15.613,14.623,14.801,14.84,14.785,15.132,15.093
+"06",30.104,15.206,15.123,15.212,15.36,14.583,14.525,15.72,16.151,16.194,16.199,16.109,14.549,14.739,15.305,14.787,15.128,15.128
+"07",29.857,15.191,15.152,15.202,16.296,14.981,15.061,16.111,16.162,16.094,16.137,15.85,14.832,14.715,15.385,14.938,15.205,15.175
+"08",30.841,15.857,15.829,15.563,16.166,15.655,15.518,16.429,16.407,16.44,16.811,16.547,15.218,15.175,15.785,15.323,15.482,15.444
+"09",31.265,16.263,16.084,16.691,16.49,15.839,16.119,17.992,16.821,16.67,17.267,16.876,16.5,16.107,17.009,16.522,16.574,16.576
+"10",31.607,16.966,16.822,16.921,16.162,15.971,15.977,18.304,17.748,17.592,17.931,17.645,17.052,16.755,17.353,16.951,17.128,17.047
+"11",32.418,17.4,17.36,17.475,17.644,16.461,16.43,19.79,18.592,18.241,18.414,18.543,17.468,17.182,18.188,17.393,17.72,17.623
+"12",32.618,18.273,18.153,18.341,17.909,17.559,17.487,19.713,19.916,19.326,19.426,19.322,18.42,18.149,18.675,18.282,18.729,18.557
+"13",32.807,17.591,17.602,18.171,17.298,16.8,16.858,20.294,19.195,19.067,19.372,19.154,18.015,17.889,18.731,17.983,18.285,18.22
+"14",33.388,18.557,18.582,19.196,18.46,18.121,18.221,20.96,20.092,19.943,20.239,20.072,18.986,18.938,19.552,18.962,19.224,19.175
+"15",33.787,18.685,18.706,19.444,18.734,18.214,18.213,20.895,20.48,20.242,20.502,20.116,19.22,19.244,19.659,19.204,19.555,19.467
+"16",33.784,18.998,19.022,19.981,18.661,18.283,18.538,22.08,20.741,20.235,21.055,21.018,19.75,19.686,20.45,19.71,20.002,19.931
+"17",33.362,19.538,19.557,20.557,19.459,19.049,19.24,22.557,21.161,20.909,21.38,21.168,20.275,20.264,20.897,20.285,20.492,20.456
+"18",33.154,19.778,19.811,20.874,19.794,19.374,19.658,22.744,21.711,21.082,21.668,21.589,20.435,20.716,21.279,20.528,20.864,20.816
+"19",33.617,20.293,20.305,21.488,20.311,19.813,20.12,22.15,21.599,21.04,22.049,22.02,20.814,21.05,21.434,21.051,21.154,21.197
+"20",33.504,21.15,21.173,22.168,21.631,20.983,21.139,22.833,22.234,21.852,22.72,22.639,21.524,22.042,22.115,21.796,21.819,21.875
+"21",33.283,20.129,20.156,21.208,20.035,19.066,19.302,22.328,21.381,20.963,21.874,21.727,20.367,20.938,21.384,20.607,20.727,20.749
+"22",33.733,20.503,20.524,21.378,20.681,20.032,20.157,21.719,21.585,21.331,21.621,21.36,20.743,21.053,21.239,20.923,21.056,21.079
+"23",34.25,21.085,21.159,21.883,21.013,20.703,20.873,22.713,22.179,22.079,22.378,22.422,21.152,21.623,22.049,21.342,21.543,21.539
+"24",34.014,21.27,21.429,22.363,21.378,20.705,20.758,23.33,22.382,22.154,22.738,22.246,21.47,21.653,22.586,21.805,21.9,21.979
+"25",32.88,19.782,19.717,20.603,21.106,19.627,19.859,21.625,20.505,20.567,21.53,21.116,19.062,19.51,20.754,19.668,19.695,19.823
+"26",34.545,22.097,22.328,22.591,21.221,21.193,21.262,23.419,22.061,21.841,22.275,22.339,20.697,21.138,22.624,21.476,21.47,21.697
+"27",35.113,22.612,22.538,23.323,22.492,21.758,21.983,23.335,22.562,22.411,23.143,23.23,21.245,21.525,22.898,22.084,21.98,22.252
+"28",36.923,23.719,23.532,24.626,23.872,23.188,23.488,24.744,22.816,22.695,23.864,23.273,22.525,22.615,24.23,23.319,22.958,23.281
+"29",34.599,23.827,23.688,23.877,24.686,23.599,23.592,25.42,23.02,22.842,23.523,23.167,21.492,21.869,24.2,22.382,22.528,22.767
+"30",36.135,25.673,24.929,26.039,27.051,25.015,25.485,25.893,24.297,24.24,25.438,24.605,23.141,23.409,25.472,24.248,24.116,24.461
+"31",37.662,26.698,24.662,26.509,27.864,25.518,26.065,26.65,24.625,24.182,25.44,24.76,23.525,23.866,26.131,24.669,24.48,24.841
+"32",39.513,25.572,25.245,27.063,30.175,27.072,27.646,26.269,24.665,24.499,25.66,25.138,24.511,24.653,25.755,25.242,24.935,25.218
+"33",42.853,28.812,26.6,26.673,33.311,29.227,29.073,29.38,26.648,26.282,27.439,26.532,24.963,25.634,27.498,25.594,25.697,25.827
+"34",41.853,26.722,26.476,27.096,29.741,27.082,27.081,27.526,26.51,26.579,27.187,26.529,24.584,24.884,26.757,25.665,25.639,25.947
+"35",43.374,29.216,28.934,28.617,30.581,28.67,28.615,29.375,28.03,28.187,28.787,29.121,26.371,26.773,28.485,27.44,27.524,27.796
+"36",45.923,30.689,30.196,28.879,33.768,31.029,30.555,31.302,28.945,29.041,28.956,29.427,27.28,27.808,29.63,27.852,28.031,28.181
+"37",51.58,34.922,33.862,33.659,37.711,34.861,34.764,34.264,30.824,31.116,31.071,31.23,31.533,32.43,33.15,32.285,31.592,32.041
+"38",52.992,35.525,34.226,33.82,38.383,35.242,35.358,35.716,32.698,33.097,32.39,32.817,33.11,33.43,34.151,33.042,32.629,32.83
+"39",55.544,37.668,37.117,36.12,38.651,37.171,36.712,38.637,36.035,36.062,35.876,36.348,35.45,36.123,36.679,35.389,35.201,35.318
+"40",57.321,43.016,42.209,40.197,42.831,42.087,40.694,42.611,39.244,39.7,39.624,39.724,39.273,39.769,40.93,39.218,39.067,39.204
+"41",60.128,48.008,46.014,45.232,47.133,45.728,45.386,47.993,43.649,44.054,43.657,43.802,44.363,44.223,46.204,44.625,44.095,44.295
+"42",58.971,48.658,47.442,46.049,48.339,46.98,46.395,48.767,44.501,45.005,45.322,44.942,44.825,44.605,46.959,45.257,44.822,45.08
+"43",60.896,49.175,48.112,46.474,47.752,47.232,46.482,49.795,45.605,46.561,46.088,46.115,44.949,44.977,47.462,45.475,45.398,45.535
+"44",59.526,49.796,48.391,45.929,48.922,47.421,46.24,49.52,45.508,45.975,46.164,45.679,44.735,44.359,46.581,45.085,45.116,45.263
+"45",56.366,47.479,45.638,44.297,47.013,45.606,45.053,47.008,43.595,44.029,44.26,43.599,42.889,42.492,44.717,43.545,43.332,43.56
+"46",53.835,45.951,44.364,42.783,46.203,44.38,43.59,43.679,42.057,42.41,42.288,41.876,41.343,40.868,42.144,41.892,41.867,42.001
+"47",51.713,45.126,44.159,41.857,43.941,43.756,42.348,42.061,40.87,41.075,41.158,40.848,39.788,39.644,40.909,40.574,40.444,40.669
+"48",48.054,45.284,43.411,40.872,42.452,42.523,40.776,40.068,39.869,40.295,39.747,39.821,38.75,38.528,39.335,39.601,39.545,39.774
+"49",46.111,44.292,42.105,40.032,42.981,41.695,40.237,38.907,38.706,39.245,38.802,38.791,37.494,37.329,38.493,38.574,38.385,38.771
+"50",44.791,43.955,42.125,39.604,43.242,41.811,40.738,38.126,38.425,38.812,38.293,38.359,37.167,36.934,37.986,38.185,38.109,38.418
+"51",45.117,43.945,42.838,40.1,41.959,42.085,40.433,39.116,38.834,39.313,38.889,38.992,37.732,37.431,38.832,38.804,38.631,38.959
+"52",44.478,43.397,42.579,39.493,40.689,41.385,39.375,38.018,38.485,38.785,38.454,38.502,37.178,36.998,38.051,38.252,38.093,38.422
+"53",44.547,43.762,42.317,39.997,41.669,41.87,40.175,38.222,38.906,39.214,38.892,39.196,36.976,36.742,38.507,38.32,38.351,38.66
+"54",44.232,43.616,42.124,39.927,42.345,42.009,40.513,38.113,38.673,38.894,38.664,38.699,36.911,36.671,38.335,38.266,38.168,38.537
+"55",44.096,43.409,43.416,40.168,42.948,42.844,40.919,38.316,38.689,39.111,38.943,39.213,37.305,37.058,38.585,38.516,38.346,38.733
+"56",43.917,43.677,42.986,40.476,43.442,42.863,41.435,38.825,39.145,39.376,39.186,39.303,37.487,37.32,39.115,38.868,38.708,39.145
+"57",43.885,43.035,42.609,39.514,42.426,42.02,40.065,37.919,38.802,39.085,38.933,39.092,37.046,37.083,37.962,38.176,38.131,38.383
+"58",44.391,43.673,43.012,40.258,41.932,42.073,40.514,38.297,39.249,39.604,39.438,39.504,37.716,37.485,38.359,38.917,38.846,39.163
+"59",44.432,43.565,42.899,40.166,42.455,42.342,40.612,38.555,39.109,39.422,39.217,39.145,37.325,37.307,38.532,38.659,38.685,39.004
+"60",45.085,44.335,43.418,40.438,43.703,43.313,41.511,39.304,39.208,39.518,39.601,39.596,37.823,37.729,38.816,39.057,39.052,39.339
+"61",45.06,45.232,44.232,41.813,44.546,44.115,42.59,39.335,40.522,40.808,40.793,40.808,38.165,38.047,39.401,39.825,39.873,40.263
+"62",45.189,44.476,44.329,42.571,41.893,42.501,41.496,40.452,40.605,41.026,40.812,40.934,38.568,38.504,40.611,40.479,40.404,40.873
+"63",46.423,46.646,45.439,44.296,46.53,45.097,44.467,41.124,41.783,42.269,42.257,42.13,39.86,39.866,41.846,41.907,41.806,42.386
+"64",47.682,47.8,46.497,44.467,48.175,46.842,45.508,41.927,42.135,42.523,42.618,43.024,40.615,40.741,42.192,42.457,42.277,42.807
+"65",47.943,48.699,46.96,45.924,44.251,44.992,44.413,42.857,43.038,43.367,43.382,43.089,40.121,39.813,43.362,42.76,42.781,43.517
+"66",50.432,49.428,47.298,46.382,45.797,46.092,45.475,42.838,43.637,43.931,43.767,43.598,41.455,40.925,43.429,43.78,43.587,44.248
+"67",51.588,51.045,48.908,46.585,47.54,47.676,46.542,44.607,43.917,44.248,44.132,44.025,42.664,42.226,45.082,44.583,44.328,44.882
+"68",49.916,51.81,49.347,43.717,48.386,48.331,45.424,45.308,43.71,44.115,44.159,44.135,43.61,43.087,43.733,43.558,43.586,43.602
+"69",48.532,45.301,44.792,43.559,47.452,45.554,44.938,44.322,42.303,42.57,42.298,42.472,41.174,41.586,43.585,41.945,42.03,42.284
+"70",51.313,47.796,46.201,43.073,47.157,45.865,44.086,47.806,42.514,41.95,43.45,42.666,42.126,42.152,45.137,42.517,42.478,42.604
+"71",50.739,46.603,45.741,43.498,48.232,45.906,44.689,48.707,43.459,42.87,44.211,43.176,43.009,43.447,45.455,43.104,43.128,43.121
+"72",48.446,44.962,43.655,42.93,45.526,43.743,43.237,46.441,42.1,41.639,42.721,42.404,41.981,41.899,43.944,42.308,42.065,42.212
+"73",44.232,41.612,40.423,38.854,44.55,41.826,40.52,43.226,38.199,38.305,38.887,38.441,36.831,37.12,39.818,37.731,37.537,37.787
+"74",41.823,38.711,37.766,36.456,40.319,38.355,37.53,40.71,36.626,36.401,37.87,37.161,34.395,35.07,37.422,35.271,35.465,35.617
+"75",40.985,37.021,36.499,35.503,39.344,37.039,36.566,38.973,35.809,35.969,36.668,35.94,34.413,34.664,36.591,34.805,35.084,35.12
+"76",38.414,34.919,33.866,33.452,36.628,34.173,34.345,36.077,33.471,33.746,34.183,33.719,32.713,33.138,33.904,32.79,32.503,32.59
+"77",33.32,31.15,30.758,29.675,34.862,31.809,31.759,34.342,29.874,29.587,30.53,29.807,27.723,27.939,30.76,28.355,28.313,28.608
+"78",32.629,29.98,29.177,28.374,31.849,30.019,29.187,28.303,28.275,27.529,28.356,27.072,26.635,27.034,27.583,27.13,27.113,27.283
+"79",30.956,28.3,27.561,27.72,31.454,28.739,28.543,29.819,26.969,26.492,27.259,26.588,25.326,25.783,27.878,25.975,26.081,26.383
+"80",32.58,27.68,26.729,26.653,30.809,27.919,27.584,28.123,26.481,26.177,27.195,26.474,24.77,25.351,26.792,25.249,25.378,25.552
+"81",32.603,27.867,27.439,27.858,30.937,28.645,28.828,29.115,26.592,25.711,27.145,26.605,26.277,27.064,27.715,26.715,26.346,26.646
+"82",33.993,29.899,28.001,28.459,30.044,28.607,28.906,29.054,28.438,27.549,28.504,28.05,27.255,27.65,27.702,27.323,27.506,27.635
+"83",33.461,30.285,27.893,28.182,28.917,27.882,28.079,29.867,28.295,27.687,28.588,28.348,26.344,26.86,27.928,27.003,27.16,27.338
+"84",33.416,30.948,28.543,27.858,27.426,27.373,27.31,29.22,28.725,27.895,29.341,28.485,26.008,26.508,27.995,26.678,27.125,27.242
+"85",33.861,30.553,28.262,29.381,28.275,27.82,28.254,29.78,28.07,27.632,28.399,28.415,27.535,27.935,28.665,27.954,27.762,28.026
+"86",33.091,29.982,28.159,27.999,26.935,26.709,26.729,29.253,28.602,27.837,28.631,28.32,26.496,26.91,27.725,26.938,27.309,27.339
+"87",29.554,27.605,26.315,25.915,25.135,24.956,24.746,26.018,26.388,26.037,26.572,26.382,24.102,24.781,25.718,24.713,25.089,25.245
+"88",24.266,24.282,23.823,23.6,22.459,22.262,21.997,24.645,23.652,23.119,24.595,23.723,21.747,22.101,23.609,22.394,22.481,22.729
+"89",26.126,25.375,25.176,24.524,23.499,23.19,22.974,25.807,25.736,24.997,26.494,25.751,23.073,23.28,24.651,23.556,23.902,23.962
+"90",24.435,24.593,25.161,24.124,23.889,23.394,23.186,25.119,24.762,24.349,26.033,25.161,22.315,22.686,24.209,22.994,23.26,23.436
+"91",22.724,23.221,23.668,23.317,22.19,21.859,21.71,24.048,23.884,23.187,24.562,24.535,21.311,21.6,23.583,22.13,22.506,22.682
+"92",22.638,23.993,24.03,23.176,22.462,22.098,21.744,24.514,23.598,22.868,24.043,23.208,21.268,21.528,23.461,22.081,22.399,22.58
+"93",24.13,24.59,24.828,24.657,23.397,23.319,23.376,24.861,24.093,23.633,25.19,24.416,22.647,22.731,24.256,23.586,23.507,23.782
+"94",24.04,24.549,24.869,24.361,23.643,23.309,23.253,25.629,24.088,23.371,24.85,24.422,22.022,22.065,24.807,23.061,23.252,23.506
+"95",25.155,25.685,26.056,25.503,24.203,24.131,24.243,25.721,25.02,24.225,25.334,24.576,23.197,23.221,25.353,24.266,24.314,24.592
+"96",26.622,26.247,26.383,26.443,25.617,25.223,25.208,25.48,25.717,25.006,26.118,25.463,23.866,24.086,25.85,25.103,25.212,25.511
+          </script>
+          <p class="w-title"><span data-l="es">MAE por cuarto de hora de todos los modelos</span><span data-l="en">MAE by quarter-hour for every model</span></p>
+          <div class="w-controls">
+            <button type="button" class="again" id="hPlay"><span data-l="es">Repetir</span><span data-l="en">Replay</span></button>
+            <div class="seg" role="group" aria-label="Selección de modelos" id="hSel">
+              <button type="button" data-v="all"><span data-l="es">Todos</span><span data-l="en">All</span></button>
+              <button type="button" data-v="key"><span data-l="es">Referencias y mejor</span><span data-l="en">Benchmarks and best</span></button>
+              <button type="button" data-v="none"><span data-l="es">Ninguno</span><span data-l="en">None</span></button>
+            </div>
+            <span class="w-step" id="hStep" aria-live="polite"></span>
           </div>
-          <div class="hfig" id="hFig"><svg id="hSvg" role="img" aria-labelledby="hT"><title id="hT">Error medio absoluto por cuarto de hora</title></svg></div>
-          <dl class="readout" id="hRead" aria-live="polite">
-            <div><dt><span data-l="es">Tramo</span><span data-l="en">Slot</span></dt><dd id="hSlot"></dd></div>
-            <div><dt>LEAR-LASSO</dt><dd id="hLear"></dd></div>
-            <div><dt><span data-l="es">Red+ con histórico</span><span data-l="en">Net+ with history</span></dt><dd class="lb" id="hDnn"></dd></div>
-            <div><dt><span data-l="es">Diferencia</span><span data-l="en">Difference</span></dt><dd id="hDiff"></dd></div>
+          <div class="hfig" id="hFig"><svg id="hSvg" role="img" aria-labelledby="hT"><title id="hT">MAE por cuarto de hora</title></svg></div>
+          <dl class="readout">
+            <div><dt><span data-l="es">Tramo</span><span data-l="en">Slot</span></dt><dd id="hSlot">–</dd></div>
+            <div><dt><span data-l="es">Ingenuo</span><span data-l="en">Naive</span></dt><dd class="ub" id="hNaive">–</dd></div>
+            <div><dt>LEAR-LASSO</dt><dd id="hLear">–</dd></div>
+            <div><dt id="hBestName"><span data-l="es">Mejor modelo</span><span data-l="en">Best model</span></dt><dd class="lb" id="hBest">–</dd></div>
           </dl>
-          <p class="w-note" data-l="es">Casi toda la ventaja de la red está en las horas centrales del día: entre las 12 y las 16 h su error es unos 6 €/MWh menor que el del LEAR-LASSO, mientras que de madrugada los dos aciertan casi igual. Pasa el ratón o el dedo por la gráfica para ver cada cuarto de hora.</p>
-          <p class="w-note" data-l="en">Almost all of the network's advantage sits in the middle of the day: between 12:00 and 16:00 its error is about 6 €/MWh lower than LEAR-LASSO's, while overnight both are almost equally accurate. Move the pointer or your finger over the chart to read each quarter-hour.</p>
-          <figcaption class="w-note"><span data-l="es">Curvas leídas de las gráficas de R del proyecto, por lo que son aproximadas: la media de la red y la de la combinación coinciden con su MAE global con menos de 0,1 €/MWh de diferencia. Por encima de 45 €/MWh la curva del LEAR-LASSO quedaba tapada por la leyenda del original y se dibuja discontinua.</span><span data-l="en">Curves read off the project's R charts, so they are approximate: the averages of the network and the combination match their overall MAE to within 0.1 €/MWh. Above 45 €/MWh the LEAR-LASSO curve was hidden by the original chart's legend and is drawn dashed.</span></figcaption>
+          <div class="hlegend" id="hLegend"></div>
+          <p class="w-note" id="hNote"></p>
         </figure>
       </article>
 
@@ -459,7 +650,7 @@
           <ol class="phases" id="gPhases">
             <li data-p="0" style="--dot:var(--c1)"><b>DSATUR</b></li>
             <li data-p="1" style="--dot:var(--c2)"><b>TabuCol</b></li>
-            <li data-p="2" style="--dot:var(--c0)"><b><span data-l="es">Certificado</span><span data-l="en">Certificate</span></b></li>
+            <li data-p="2" style="--dot:var(--c0)"><b>Gurobi</b></li>
           </ol>
           <svg id="gSvg" viewBox="20 10 560 345" role="img" aria-labelledby="gT"><title id="gT">Coloración de un grafo de 16 vértices</title></svg>
           <dl class="readout">
@@ -469,51 +660,30 @@
             <div><dt><span data-l="es">Mínimo demostrado</span><span data-l="en">Proven minimum</span></dt><dd class="lb" id="gMin">–</dd></div>
           </dl>
           <p class="c-text" id="gText" aria-live="polite"></p>
-          <figcaption class="w-note"><span data-l="es">Ejecución real de DSATUR y de una búsqueda tabú con semilla fija sobre un grafo de ejemplo. En instancias grandes no hay un clique tan evidente y la garantía de optimalidad la da el modelo entero en Gurobi.</span><span data-l="en">A real run of DSATUR and of a seeded tabu search on an example graph. On large instances there is no such obvious clique, and the optimality guarantee comes from the integer model in Gurobi.</span></figcaption>
+          <figcaption class="w-note"><span data-l="es">Ejecución real de DSATUR, de la búsqueda tabú con semilla fija y del modelo entero del proyecto en Gurobi sobre un grafo de ejemplo.</span><span data-l="en">A real run of DSATUR, of the seeded tabu search and of the project's integer model in Gurobi on an example graph.</span></figcaption>
         </figure>
       </article>
 
       <!-- ===================== OrdenApp ===================== -->
-      <article class="project wide">
+      <article class="project wide" id="ordenapp">
         <dl class="meta">
           <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>Rust, Tauri 2, JavaScript</dd></div>
-          <div><dt><span data-l="es">IA</span><span data-l="en">AI</span></dt><dd>ONNX <span data-l="es">en local</span><span data-l="en">on device</span></dd></div>
+          <div><dt><span data-l="es">IA</span><span data-l="en">AI</span></dt><dd><span data-l="es">CNN en ONNX, en local</span><span data-l="en">CNNs in ONNX, on device</span></dd></div>
           <div><dt><span data-l="es">Plataformas</span><span data-l="en">Platforms</span></dt><dd>Windows, macOS, Linux</dd></div>
           <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><span data-l="es">Privado</span><span data-l="en">Private</span></dd></div>
         </dl>
         <div class="body">
           <h3><span data-l="es">OrdenApp: una aplicación de escritorio para tus fotos</span><span data-l="en">OrdenApp: a desktop app for your photos</span></h3>
-          <p data-l="es">Una aplicación completa, de la idea al instalador. Lee miles de fotos y vídeos, reconstruye los viajes a partir de fechas y lugares, enseña las fotos en un mapa y propone qué borrar (repetidas, capturas, fotos movidas) sin que ninguna foto salga del ordenador.</p>
-          <p data-l="en">A complete application, from idea to installer. It reads thousands of photos and videos, rebuilds trips from dates and places, shows the photos on a map and suggests what to delete (duplicates, screenshots, blurry shots) without a single photo leaving the computer.</p>
-          <p data-l="es">Empezó en Python y la reescribí en Rust, unas 6.000 líneas, con la misma interfaz y los mismos ajustes: quien la usaba puede cambiar de versión sin notar nada más que la velocidad.</p>
-          <p data-l="en">It started in Python and I rewrote it in Rust, about 6,000 lines, keeping the same interface and settings: existing users can switch versions and notice nothing but the speed.</p>
-          <ul class="facts">
-            <li data-l="es"><strong>Rendimiento.</strong> En las fotos HEIC lee la miniatura de 320 px que guarda el iPhone en vez de abrir 12 megapíxeles, reparte el trabajo entre los núcleos y recuerda lo ya analizado, así que al volver a abrirla solo mira lo nuevo.</li>
-            <li data-l="en"><strong>Performance.</strong> For HEIC photos it reads the 320 px thumbnail the iPhone stores instead of decoding 12 megapixels, spreads the work across cores and remembers what it already analyzed, so reopening it only looks at new files.</li>
-            <li data-l="es"><strong>IA dentro del programa.</strong> Dos modelos ONNX, MobileNetV2 para reconocer escenas y UltraFace para contar caras, ejecutados en Rust y sin internet.</li>
-            <li data-l="en"><strong>AI inside the app.</strong> Two ONNX models, MobileNetV2 to recognize scenes and UltraFace to count faces, run in Rust with no internet connection.</li>
-            <li data-l="es"><strong>Visión por computador propia.</strong> Una huella perceptiva de 256 bits con distancia de Hamming encuentra repetidas aunque estén recomprimidas o recortadas; la varianza de la laplaciana por zonas y la dirección del gradiente distinguen una foto movida de una desenfocada.</li>
-            <li data-l="en"><strong>Hand-written computer vision.</strong> A 256-bit perceptual hash with Hamming distance finds duplicates even when recompressed or cropped; per-region Laplacian variance and gradient direction tell a shaken photo from an out-of-focus one.</li>
-            <li data-l="es"><strong>Geografía sin conexión.</strong> Geocodificación inversa con una rejilla de 1° sobre una lista de ciudades incluida en el programa; un viaje son los días seguidos fuera de casa.</li>
-            <li data-l="en"><strong>Offline geography.</strong> Reverse geocoding with a 1° grid over a bundled list of cities; a trip is a run of consecutive days away from home.</li>
-            <li data-l="es"><strong>Pensada para no perder nada.</strong> Las fotos con personas y las favoritas nunca se proponen para borrar, lo dudoso sale sin marcar y todo va a la papelera.</li>
-            <li data-l="en"><strong>Built so nothing gets lost.</strong> Photos with people and favorites are never suggested for deletion, uncertain cases come unticked and everything goes to the recycle bin.</li>
-            <li data-l="es"><strong>Producto terminado.</strong> Instaladores para Windows (NSIS y MSI) con FFmpeg incluido para los vídeos de iPhone y fotos en movimiento.</li>
-            <li data-l="en"><strong>A finished product.</strong> Windows installers (NSIS and MSI) bundling FFmpeg for iPhone videos and Live Photos.</li>
-          </ul>
-          <figure class="side speedfig">
-            <div class="speed" role="img" aria-labelledby="speedCap">
-            <div>
-              <div class="bar-label"><span>Python</span><b><span data-l="es">1,4–2 s</span><span data-l="en">1.4–2 s</span></b></div>
-              <div class="bar-track"><div class="bar-fill" style="width:70%; background:var(--ns)"></div><div class="bar-fill" style="left:70%; width:30%; background:var(--ns); opacity:.5"></div></div>
-            </div>
-            <div>
-              <div class="bar-label"><span>Rust</span><b><span data-l="es">0,25 s</span><span data-l="en">0.25 s</span></b></div>
-              <div class="bar-track"><div class="bar-fill" style="width:12.5%; background:var(--cobalt)"></div></div>
-            </div>
+          <p data-l="es">Una aplicación completa, de la idea al instalador. Lee miles de fotos y vídeos, reconstruye los viajes a partir de fechas y lugares, enseña las fotos en un mapa y propone qué borrar sin que ninguna foto salga del ordenador.</p>
+          <p data-l="en">A complete application, from idea to installer. It reads thousands of photos and videos, rebuilds trips from dates and places, shows the photos on a map and suggests what to delete without a single photo leaving the computer.</p>
+          <p data-l="es">Para entender qué hay en cada foto usa dos redes neuronales convolucionales que se ejecutan en el propio ordenador, en Rust y sin conexión. MobileNetV2, una CNN ligera basada en convoluciones separables en profundidad, reparte cada foto entre las 1.000 clases de ImageNet, que agrupo en categorías útiles como documentos, capturas o paisajes. UltraFace, otra CNN pensada para detectar caras con muy poco cálculo, encuentra a las personas: una foto con alguien nunca se propone para borrar.</p>
+          <p data-l="en">To understand what is in each photo it uses two convolutional neural networks that run on the computer itself, in Rust and offline. MobileNetV2, a lightweight CNN built on depthwise separable convolutions, scores each photo over the 1,000 ImageNet classes, which I group into useful categories such as documents, screenshots or landscapes. UltraFace, another CNN designed to detect faces with very little computation, finds the people: a photo with someone in it is never suggested for deletion.</p>
+          <div class="cnn" aria-hidden="true">
+            <div class="cnn-row"><span class="cnn-in" data-l="es">Foto</span><span class="cnn-in" data-l="en">Photo</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-net">MobileNetV2 · CNN</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-out" data-l="es">1.000 clases → documento, captura, paisaje…</span><span class="cnn-out" data-l="en">1,000 classes → document, screenshot, landscape…</span></div>
+            <div class="cnn-row"><span class="cnn-in" data-l="es">Foto</span><span class="cnn-in" data-l="en">Photo</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-net">UltraFace · CNN</span><span class="cnn-arr" aria-hidden="true">→</span><span class="cnn-out" data-l="es">caras → nunca se propone borrar</span><span class="cnn-out" data-l="en">faces → never suggested for deletion</span></div>
           </div>
-          <figcaption id="speedCap"><span data-l="es">Tiempo para analizar 7.000 fotos de 12 megapíxeles en un ordenador de 2 núcleos.</span><span data-l="en">Time to analyze 7,000 photos of 12 megapixels on a 2-core computer.</span></figcaption>
-          </figure>
+          <p data-l="es">El resto es algoritmia propia: una huella perceptiva para encontrar fotos repetidas, la varianza de la laplaciana para detectar fotos movidas y geocodificación sin conexión. Empezó en Python y la reescribí en Rust: analizar 7.000 fotos pasó de 1,4–2 s a 0,25 s.</p>
+          <p data-l="en">The rest is hand-written algorithms: a perceptual hash to find duplicate photos, Laplacian variance to detect blurry shots and offline geocoding. It started in Python and I rewrote it in Rust: analyzing 7,000 photos went from 1.4–2 s to 0.25 s.</p>
         </div>
 
         <figure class="widget" id="tour">
@@ -535,73 +705,18 @@
     </div>
   </section>
 
-  <section class="block" id="tfg" aria-labelledby="tfgTitle">
-    <div class="wrap thesis">
-      <div>
-        <h2 id="tfgTitle"><span data-l="es">Trabajo fin de grado</span><span data-l="en">Bachelor's thesis</span></h2>
-        <p class="thesis-title" data-l="es">Método de aproximación exterior para optimización de carteras dispersas</p>
-        <p class="thesis-title" data-l="en">Outer Approximation Method for Sparse Portfolio Optimization</p>
-        <p data-l="es">Parte del modelo media-varianza de Markowitz y le añade dos tipos de restricción: desigualdades lineales que recogen límites prácticos, como la liquidez de cada activo, y un tope al número de activos elegidos, porque cada uno tiene costes de gestión.</p>
-        <p data-l="en">It starts from Markowitz's mean-variance model and adds two kinds of constraint: linear inequalities for practical limits, such as the liquidity of each asset, and a cap on the number of assets chosen, since each one carries management costs.</p>
-        <p data-l="es">El trabajo demuestra que el problema, aunque parezca sencillo, es NP-duro; estudia la dualidad y la convexidad que justifican el método; prueba que con una regularización adecuada se recupera la cartera del problema original y lo implementa en C++ con Gurobi, resolviendo carteras con 500 activos en segundos.</p>
-        <p data-l="en">The thesis proves that the problem, simple as it looks, is NP-hard; studies the duality and convexity that justify the method; shows that a suitable regularization recovers the portfolio of the original problem and implements it in C++ with Gurobi, solving 500-asset portfolios in seconds.</p>
-      </div>
-      <aside class="card">
-        <dl>
-          <dt><span data-l="es">Centro</span><span data-l="en">Institution</span></dt>
-          <dd><span data-l="es">Facultad de Matemáticas, Universidad de Sevilla</span><span data-l="en">Faculty of Mathematics, University of Seville</span></dd>
-          <dt><span data-l="es">Departamento</span><span data-l="en">Department</span></dt>
-          <dd><span data-l="es">Estadística e Investigación Operativa</span><span data-l="en">Statistics and Operations Research</span></dd>
-          <dt><span data-l="es">Tutora</span><span data-l="en">Supervisor</span></dt>
-          <dd>Dra. María Cristina Molero del Río</dd>
-          <dt><span data-l="es">Fecha</span><span data-l="en">Date</span></dt>
-          <dd><span data-l="es">29 de mayo de 2026</span><span data-l="en">29 May 2026</span></dd>
-        </dl>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/DavidGomezAlonso/Outer-Approximation/blob/master/Outer%20Approximation%20Method%20for%20Sparse%20Portfolio%20Optimization.pdf"><span data-l="es">Leer el TFG en español (PDF)</span><span data-l="en">Read the original in Spanish (PDF)</span></a>
-          <a class="btn ghost" href="TFG-David-Gomez-Alonso-EN.pdf" hreflang="en"><span data-l="es">Leer la versión en inglés (PDF)</span><span data-l="en">Read the English version (PDF)</span></a>
-        </div>
-        <p class="note" data-l="es">La versión en inglés es una traducción hecha con inteligencia artificial. La versión oficial es la original en español.</p>
-        <p class="note" data-l="en">The English version was translated from the Spanish original by an AI tool. The Spanish original is the official version.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="skillsTitle">
+  <section class="block" id="stack" aria-labelledby="skillsTitle">
     <div class="wrap">
-      <h2 id="skillsTitle"><span data-l="es">Con qué trabajo</span><span data-l="en">What I work with</span></h2>
-      <p class="intro" data-l="es">Lo que aparece en el código de estos proyectos.</p>
-      <p class="intro" data-l="en">What shows up in the code of these projects.</p>
-      <div class="skills">
-        <div>
-          <h3><span data-l="es">Optimización</span><span data-l="en">Optimization</span></h3>
-          <p data-l="es">Modelos lineales y enteros mixtos en Gurobi desde C++ y Python, planos de corte, dualidad, ruptura de simetrías y arranques en caliente.</p>
-          <p data-l="en">Linear and mixed-integer models in Gurobi from C++ and Python, cutting planes, duality, symmetry breaking and warm starts.</p>
-        </div>
-        <div>
-          <h3><span data-l="es">Heurísticas</span><span data-l="en">Heuristics</span></h3>
-          <p data-l="es">Algoritmos voraces y búsqueda tabú, con estructuras de datos pensadas para la velocidad y compilación con Numba.</p>
-          <p data-l="en">Greedy algorithms and tabu search, with data structures built for speed and compiled with Numba.</p>
-        </div>
-        <div>
-          <h3><span data-l="es">Predicción</span><span data-l="en">Forecasting</span></h3>
-          <p data-l="es">R con glmnet, xgboost y forecast: LASSO, boosting, ARIMA y redes neuronales, validados sin mirar el test y comparados con tests estadísticos.</p>
-          <p data-l="en">R with glmnet, xgboost and forecast: LASSO, boosting, ARIMA and neural networks, validated without touching the test set and compared with statistical tests.</p>
-        </div>
-        <div>
-          <h3>Software</h3>
-          <p data-l="es">Rust y Tauri para aplicaciones de escritorio, modelos ONNX en local, procesamiento de imagen, concurrencia e instaladores para Windows.</p>
-          <p data-l="en">Rust and Tauri for desktop apps, on-device ONNX models, image processing, concurrency and Windows installers.</p>
-        </div>
-      </div>
+      <h2 id="skillsTitle"><span data-l="es">Tecnologías</span><span data-l="en">Technologies</span></h2>
+      <div class="skills2" id="skills"></div>
     </div>
   </section>
 
   <section class="contact" id="contacto" aria-labelledby="contactTitle">
     <div class="wrap">
       <h2 id="contactTitle"><span data-l="es">Contacto</span><span data-l="en">Contact</span></h2>
-      <p data-l="es">Si trabajas en optimización, investigación operativa o ciencia de datos y crees que puedo aportar, escríbeme.</p>
-      <p data-l="en">If you work in optimization, operations research or data science and think I could help, get in touch.</p>
+      <p data-l="es">Si trabajas en optimización, machine learning o ciencia de datos y crees que puedo aportar, escríbeme.</p>
+      <p data-l="en">If you work in optimization, machine learning or data science and think I could help, get in touch.</p>
       <div class="actions">
         <a class="btn primary" href="https://www.linkedin.com/in/david-gomez-alonso"><span data-l="es">Escribirme por LinkedIn</span><span data-l="en">Message me on LinkedIn</span></a>
         <a class="btn ghost" href="https://github.com/DavidGomezAlonso"><span data-l="es">Ver mi GitHub</span><span data-l="en">See my GitHub</span></a>
@@ -633,7 +748,6 @@
     btn.textContent = l === 'es' ? 'EN' : 'ES';
     btn.setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
     document.title = T('David Gómez Alonso, optimización matemática y ciencia de datos', 'David Gómez Alonso, mathematical optimization and data science');
-    document.getElementById('graphTitle').textContent = T('Grafo aleatorio coloreado con DSATUR', 'Random graph colored with DSATUR');
     document.querySelectorAll('.num-448').forEach(function(s){ s.textContent = nf(4.48, 2); });
     try { localStorage.setItem('lang', l); } catch(e){}
     onLang.forEach(function(f){ f(); });
@@ -647,94 +761,6 @@
       try { katex.render(e.getAttribute('data-tex'), e, {displayMode:true, throwOnError:false}); } catch(err){}
     });
   });
-
-  /* =========================================================
-     Grafo DSATUR (portada)
-     ========================================================= */
-  (function(){
-    var svg = document.getElementById('graph');
-    var W = 520, H = 420, R = 11;
-    var palette = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)'];
-    var state = {n:0, m:0, done:0, used:0}, timer = null;
-
-    function makeGraph(){
-      var pts = [], tries = 0, n = 26;
-      while (pts.length < n && tries < 4000){
-        tries++;
-        var p = {x: 28 + Math.random()*(W-56), y: 28 + Math.random()*(H-56)};
-        if (pts.every(function(q){ return Math.hypot(p.x-q.x, p.y-q.y) > 58; })) pts.push(p);
-      }
-      var adj = pts.map(function(){ return []; }), edges = [];
-      for (var i=0;i<pts.length;i++) for (var j=i+1;j<pts.length;j++){
-        if (Math.hypot(pts[i].x-pts[j].x, pts[i].y-pts[j].y) < 122){ adj[i].push(j); adj[j].push(i); edges.push([i,j]); }
-      }
-      return {pts:pts, adj:adj, edges:edges};
-    }
-    function dsatur(adj){
-      var n = adj.length, color = new Array(n).fill(-1), order = [];
-      for (var step=0; step<n; step++){
-        var best = -1, bs = -1, bd = -1;
-        for (var v=0; v<n; v++){
-          if (color[v] !== -1) continue;
-          var seen = {}, s = 0;
-          adj[v].forEach(function(u){ if (color[u] !== -1 && !seen[color[u]]){ seen[color[u]] = 1; s++; } });
-          var d = adj[v].length;
-          if (s > bs || (s === bs && d > bd)){ best = v; bs = s; bd = d; }
-        }
-        var taken = {}; adj[best].forEach(function(u){ if (color[u] !== -1) taken[color[u]] = 1; });
-        var c = 0; while (taken[c]) c++;
-        color[best] = c; order.push([best, c]);
-      }
-      return order;
-    }
-    function renderStatus(){
-      var s = document.getElementById('status'); if (!s) return;
-      var sw = '<span class="swatches" aria-hidden="true">' + palette.slice(0, state.used).map(function(c){ return '<i style="background:'+c+'"></i>'; }).join('') + '</span>';
-      var txt;
-      if (state.done < state.n){
-        txt = T(state.done + ' de ' + state.n + ' vértices, ' + state.used + (state.used === 1 ? ' color' : ' colores'),
-                state.done + ' of ' + state.n + ' vertices, ' + state.used + (state.used === 1 ? ' color' : ' colors'));
-      } else {
-        txt = T(state.n + ' vértices y ' + state.m + ' aristas con ' + state.used + ' colores',
-                state.n + ' vertices and ' + state.m + ' edges with ' + state.used + ' colors');
-      }
-      s.innerHTML = txt + (state.used ? sw : '');
-    }
-    function run(){
-      if (timer) clearTimeout(timer);
-      var g, order;
-      do { g = makeGraph(); order = dsatur(g.adj); } while (Math.max.apply(null, order.map(function(o){return o[1];})) > 7);
-      while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
-      var eG = el('g', {}), nG = el('g', {});
-      var edgeEls = g.edges.map(function(e){
-        var l = el('line', {x1:g.pts[e[0]].x, y1:g.pts[e[0]].y, x2:g.pts[e[1]].x, y2:g.pts[e[1]].y, 'class':'edge'}, eG);
-        return {a:e[0], b:e[1], el:l};
-      });
-      var rings = [], nodes = g.pts.map(function(p){
-        rings.push(el('circle', {cx:p.x, cy:p.y, r:R+5, 'class':'ring'}, nG));
-        return el('circle', {cx:p.x, cy:p.y, r:R, 'class':'node'}, nG);
-      });
-      svg.appendChild(eG); svg.appendChild(nG);
-      state = {n:g.pts.length, m:g.edges.length, done:0, used:0};
-      renderStatus();
-      function paint(i){ var v = order[i][0], c = order[i][1]; nodes[v].style.fill = palette[c]; state.done = i+1; state.used = Math.max(state.used, c+1); }
-      if (reduce){ for (var i=0;i<order.length;i++) paint(i); renderStatus(); return; }
-      var k = 0, prev = -1;
-      function step(){
-        if (prev >= 0){ rings[prev].classList.remove('on'); edgeEls.forEach(function(e){ e.el.classList.remove('hot'); }); }
-        if (k >= order.length){ renderStatus(); return; }
-        var v = order[k][0];
-        rings[v].classList.add('on');
-        edgeEls.forEach(function(e){ if (e.a === v || e.b === v) e.el.classList.add('hot'); });
-        paint(k); renderStatus(); prev = v; k++;
-        timer = setTimeout(step, 260);
-      }
-      timer = setTimeout(step, 500);
-    }
-    document.getElementById('againBtn').addEventListener('click', run);
-    onLang.push(renderStatus);
-    run();
-  })();
 
   /* =========================================================
      Aproximación exterior en 1D: cómo se construyen los cortes (ejemplo ilustrativo)
@@ -902,31 +928,22 @@
         lb: [null,0.0199933,0.028848,0.0294014,0.0294953,0.0294969,0.0295011,0.0295128,0.0295176,0.0295312,0.029547,0.0295472,0.029556,0.0295819,0.0295862,0.0295873,0.0295895,0.0295915,0.0296146,0.0296186,0.0296217,0.0296227,0.0296228,0.0296338,0.0296387,0.0296403,0.0296461,0.0296537,0.0296537,0.0296537,0.0296556,0.0296607,0.0296616],
         dom: [0.02875, 0.02975],
         w: [0.092359,0.092918,0.088705,0.112192,0.086604,0.081886,0.164367,0.105753,0.099769,0.075447]
-      },
-      '4.48': {
-        gamma: 4.48, time: 0.436786, found: 2,
-        ub: [0.0492871,0.035979,0.035979],
-        lb: [null,0.0313741,0.035979],
-        dom: [0.0306, 0.0368],
-        w: [0.096584,0.096815,0.094922,0.105458,0.093991,0.091871,0.128867,0.102590,0.099919,0.088982]
       }
     };
     var ASSETS = [3,6,20,31,65,179,209,220,234,478];
     var svg = document.getElementById('oaChart'), range = document.getElementById('oaRange');
-    var playBtn = document.getElementById('oaPlay'), grid = document.getElementById('oaGrid');
+    var playBtn = document.getElementById('oaPlay');
     var cur = DATA['10'], t = cur.ub.length, timer = null, playing = false;
     var L = 70, R = 22, TOP = 40, B = 40, VW = 640, VH = 290, PW = VW - L - R, PH = VH - TOP - B, narrow = false;
     function layout(){
       var w = svg.getBoundingClientRect().width || 640;
-      VW = Math.round(Math.max(300, Math.min(640, w)));
+      VW = Math.round(Math.max(300, Math.min(1000, w)));
       narrow = VW < 460;
-      L = narrow ? 52 : 70; R = narrow ? 14 : 22; TOP = narrow ? 52 : 40; VH = narrow ? 300 : 290;
+      L = narrow ? 52 : 70; R = narrow ? 14 : 22; TOP = narrow ? 52 : 40; VH = narrow ? 300 : 330;
       PW = VW - L - R; PH = VH - TOP - B;
       svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH);
     }
 
-    var cells = [];
-    for (var i = 0; i < 500; i++){ var c = document.createElement('i'); grid.appendChild(c); cells.push(c); }
 
     function X(i){ var n = cur.ub.length; return L + (n === 1 ? 0 : (i - 1) / (n - 1)) * PW; }
     function Y(v){ var d = cur.dom; return TOP + (1 - (v - d[0]) / (d[1] - d[0])) * PH; }
@@ -1016,21 +1033,12 @@
       document.getElementById('rGap').textContent = fmtGap(gap);
 
       // cartera
-      var showSel = t >= cur.found, maxW = Math.max.apply(null, cur.w);
-      cells.forEach(function(c, idx){ c.style.background = ''; c.removeAttribute('title'); });
-      if (showSel){
-        ASSETS.forEach(function(a, j){
-          var op = 0.35 + 0.65 * cur.w[j] / maxW;
-          cells[a].style.background = 'rgba(43,89,195,' + op.toFixed(2) + ')';
-          cells[a].title = T('Activo ', 'Asset ') + a + ': ' + nf(cur.w[j] * 100, 1) + ' %';
-        });
-      }
-      var g = nf(cur.gamma, cur.gamma % 1 ? 2 : 0), txt;
+      var showSel = t >= cur.found, txt;
       if (!showSel) txt = T('Primera cartera de prueba. Todavía no hay cota inferior.', 'First trial portfolio. There is no lower bound yet.');
       else if (t < n) txt = T('La cartera óptima aparece ya en la iteración ' + cur.found + '. Las siguientes iteraciones sirven para demostrar que no hay otra mejor: el gap todavía es ' + fmtGap(gap) + '.',
                              'The optimal portfolio already shows up at iteration ' + cur.found + '. The following iterations prove that no better one exists: the gap is still ' + fmtGap(gap) + '.');
-      else txt = T('Óptimo demostrado en la iteración ' + n + ', en ' + nf(cur.time, 2) + ' s: 10 activos de 500 (' + ASSETS.join(', ') + '). Son los mismos con γ = ' + nf(4.48, 2) + ', 10 y 11; solo cambian los pesos.',
-                   'Optimality proven at iteration ' + n + ', in ' + nf(cur.time, 2) + ' s: 10 assets out of 500 (' + ASSETS.join(', ') + '). They are the same for γ = ' + nf(4.48, 2) + ', 10 and 11; only the weights change.');
+      else txt = T('Óptimo demostrado en la iteración ' + n + ', en ' + nf(cur.time, 2) + ' s: 10 activos de 500 (' + ASSETS.join(', ') + ').',
+                   'Optimality proven at iteration ' + n + ', in ' + nf(cur.time, 2) + ' s: 10 assets out of 500 (' + ASSETS.join(', ') + ').');
       document.getElementById('oaText').textContent = txt;
       range.value = t;
     }
@@ -1052,13 +1060,6 @@
     }
     playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
     range.addEventListener('input', function(){ stop(); t = +range.value; draw(); });
-    document.querySelectorAll('#oa [data-g]').forEach(function(b){
-      b.addEventListener('click', function(){
-        document.querySelectorAll('#oa [data-g]').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        stop(); cur = DATA[b.getAttribute('data-g')];
-        range.max = cur.ub.length; t = 1; draw(); play();
-      });
-    });
     onLang.push(function(){ draw(); setPlayLabel(); });
     var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(draw, 120); });
 
@@ -1082,21 +1083,21 @@
       {es:'Ingenuo: precio de ayer', en:'Naive: yesterday\'s price', mae:39.10, rmse:58.36, pct:22.9054, p:7.596e-4, c:'worse'},
       {es:'LEAR-LASSO', en:'LEAR-LASSO', mae:31.82, rmse:43.49, c:'ref'},
       {es:'XGBoost relativo al nivel', en:'XGBoost relative to level', mae:31.75, rmse:44.84, pct:-0.2012, p:0.9424, c:'ns'},
-      {es:'Red neuronal', en:'Neural net', mae:31.20, rmse:43.61, pct:-1.9319, p:0.4052, c:'ns'},
+      {es:'Red neuronal', en:'DNN', mae:31.20, rmse:43.61, pct:-1.9319, p:0.4052, c:'ns'},
       {es:'LASSO + calendario', en:'LASSO + calendar', mae:31.10, rmse:42.75, pct:-2.2500, p:8.865e-3, c:'better'},
       {es:'50/50 LASSO + calendario y XGBoost', en:'50/50 LASSO + calendar and XGBoost', mae:30.76, rmse:42.85, pct:-3.3128, p:3.503e-2, c:'better'},
       {es:'LASSO + calendario + histórico', en:'LASSO + calendar + history', mae:30.43, rmse:41.60, pct:-4.3693, p:1.851e-3, c:'better'},
-      {es:'Red+ cuartohoraria, reentreno cada 7 días', en:'Net+ 15-min, refit every 7 days', mae:30.34, rmse:42.66, pct:-4.6375, p:2.738e-2, c:'better'},
+      {es:'Red+ cuartohoraria, reentreno cada 7 días', en:'DNN+ 15-min, refit every 7 days', mae:30.34, rmse:42.66, pct:-4.6375, p:2.738e-2, c:'better'},
       {es:'50/50 LASSO + cal. + hist. y XGBoost', en:'50/50 LASSO + cal. + hist. and XGBoost', mae:30.31, rmse:42.22, pct:-4.7227, p:5.522e-3, c:'better'},
-      {es:'50/50 LASSO y red', en:'50/50 LASSO and net', mae:30.20, rmse:41.85, pct:-5.0910, p:2.460e-3, c:'better'},
-      {es:'Red+ cuartohoraria 3 × 3, reentreno cada 7 días', en:'Net+ 15-min 3 × 3, refit every 7 days', mae:30.09, rmse:42.73, pct:-5.4229, p:1.390e-2, c:'better'},
-      {es:'Red+ cuartohoraria', en:'Net+ 15-min', mae:29.98, rmse:42.40, pct:-5.7605, p:6.210e-3, c:'better'},
-      {es:'Red+ cuartohoraria, 3 × 3 miembros', en:'Net+ 15-min, 3 × 3 members', mae:29.90, rmse:42.55, pct:-6.0330, p:4.648e-3, c:'better'},
-      {es:'1/2 LASSO y 1/4 de cada red+', en:'1/2 LASSO and 1/4 of each net+', mae:29.60, rmse:41.19, pct:-6.9783, p:1.598e-5, c:'better'},
-      {es:'1/3 LASSO, red+ cuartohoraria y red+ con histórico', en:'1/3 LASSO, net+ 15-min and net+ with history', mae:29.41, rmse:41.20, pct:-7.5643, p:2.205e-5, c:'better'},
-      {es:'50/50 LASSO y red+ con histórico', en:'50/50 LASSO and net+ with history', mae:29.39, rmse:40.92, pct:-7.6361, p:1.795e-5, c:'better'},
-      {es:'Red+ con histórico horario (semilla 2)', en:'Net+ with hourly history (seed 2)', mae:28.85, rmse:41.01, pct:-9.3185, p:2.441e-4, c:'better'},
-      {es:'Red+ con histórico horario', en:'Net+ with hourly history', mae:28.73, rmse:40.95, pct:-9.6907, p:8.026e-5, c:'better'}
+      {es:'50/50 LASSO y red', en:'50/50 LASSO and DNN', mae:30.20, rmse:41.85, pct:-5.0910, p:2.460e-3, c:'better'},
+      {es:'Red+ cuartohoraria 3 × 3, reentreno cada 7 días', en:'DNN+ 15-min 3 × 3, refit every 7 days', mae:30.09, rmse:42.73, pct:-5.4229, p:1.390e-2, c:'better'},
+      {es:'Red+ cuartohoraria', en:'DNN+ 15-min', mae:29.98, rmse:42.40, pct:-5.7605, p:6.210e-3, c:'better'},
+      {es:'Red+ cuartohoraria, 3 × 3 miembros', en:'DNN+ 15-min, 3 × 3 members', mae:29.90, rmse:42.55, pct:-6.0330, p:4.648e-3, c:'better'},
+      {es:'1/2 LASSO y 1/4 de cada red+', en:'1/2 LASSO and 1/4 of each DNN+', mae:29.60, rmse:41.19, pct:-6.9783, p:1.598e-5, c:'better'},
+      {es:'1/3 LASSO, red+ cuartohoraria y red+ con histórico', en:'1/3 LASSO, DNN+ 15-min and DNN+ with history', mae:29.41, rmse:41.20, pct:-7.5643, p:2.205e-5, c:'better'},
+      {es:'50/50 LASSO y red+ con histórico', en:'50/50 LASSO and DNN+ with history', mae:29.39, rmse:40.92, pct:-7.6361, p:1.795e-5, c:'better'},
+      {es:'Red+ con histórico horario (semilla 2)', en:'DNN+ with hourly history (seed 2)', mae:28.85, rmse:41.01, pct:-9.3185, p:2.441e-4, c:'better'},
+      {es:'Red+ con histórico horario', en:'DNN+ with hourly history', mae:28.73, rmse:40.95, pct:-9.6907, p:8.026e-5, c:'better'}
     ];
     var DOM = {mae:[26, 40], rmse:[38, 60]}, TICKS = {mae:[26,28,30,32,34,36,38,40], rmse:[38,42,46,50,54,58]};
     var box = document.getElementById('omieDots'), note = document.getElementById('omieNote'), stepEl = document.getElementById('omieStep');
@@ -1138,7 +1139,7 @@
       else if (shown === 2) note.textContent = T('El LEAR-LASSO, el modelo de referencia de la literatura, baja el error a 31,82 €/MWh. La línea discontinua marca su posición: todo lo que quede a su izquierda la mejora.', 'LEAR-LASSO, the literature\'s reference model, brings the error down to 31.82 €/MWh. The dashed line marks it: anything to its left beats it.');
       else if (shown < ROWS.length) note.textContent = T('Añadiendo modelos de peor a mejor…', 'Adding models from worst to best…');
       else note.textContent = T('La red+ con histórico horario baja el error un 9,7 % respecto al LEAR-LASSO (' + fmtP(best.p) + '), y la misma red con otra semilla da un resultado casi idéntico. 14 de los 16 modelos mejoran la referencia de forma significativa; XGBoost y la red con los ajustes base, no.',
-                                'The net+ with hourly history cuts the error by 9.7% against LEAR-LASSO (' + fmtP(best.p) + '), and the same network with another seed gives almost the same result. 14 of the 16 models beat the benchmark significantly; XGBoost and the network with base settings do not.');
+                                'DNN+ with hourly history cuts the error by 9.7% against LEAR-LASSO (' + fmtP(best.p) + '), and the same DNN with another seed gives almost the same result. 14 of the 16 models beat the benchmark significantly; XGBoost and the DNN with base settings do not.');
       stepEl.textContent = shown < ROWS.length ? (shown + T(' de ', ' of ') + ROWS.length + T(' modelos', ' models')) : '';
     }
     function reveal(n){
@@ -1176,105 +1177,182 @@
   })();
 
   /* =========================================================
-     OMIE: error por cuarto de hora (curvas leídas de las gráficas de R)
+     OMIE: MAE por cuarto de hora de todos los modelos
+     Lee mae_por_tramo.csv (96 filas x modelos), exportado desde R con:
+     write.csv(round(sapply(metrics_eval, function(m) m$MAE_time), 3), "mae_por_tramo.csv")
      ========================================================= */
   (function(){
-    var LEAR = [14.9,13.9,14.0,14.3,14.8,15.2,15.2,15.7,16.2,16.9,17.5,18.2,17.7,18.4,18.7,19.0,19.5,19.7,20.3,21.0,20.2,20.4,21.0,21.1,20.1,21.9,22.5,23.6,24.0,25.6,26.5,25.8,28.3,27.0,29.1,30.3,34.3,35.7,38.1,43.0,44.9,45.0,45.1,45.2,45.3,45.4,45.2,45.2,44.4,44.0,43.9,43.4,43.8,43.6,43.4,43.6,43.1,43.6,43.6,44.1,45.1,44.7,45.2,45.3,45.3,45.3,45.3,45.3,45.4,45.4,45.4,44.8,42.4,38.9,37.0,34.7,32.1,30.3,28.5,27.7,28.1,29.4,30.2,30.8,30.5,29.7,28.2,24.8,25.3,24.5,23.5,23.8,24.5,24.7,25.6,26.1];
-    var DNN = [13.7,13.7,13.7,13.9,14.6,14.6,14.8,15.1,15.9,16.7,17.2,18.4,18.0,19.0,19.2,19.7,20.2,20.6,20.8,21.7,20.7,20.9,21.5,21.4,19.3,20.8,21.3,22.5,21.7,23.2,23.6,24.3,25.0,24.8,26.6,27.2,31.7,33.6,36.2,40.1,41.3,44.6,44.9,44.4,43.1,41.5,39.7,38.6,37.5,37.1,37.5,37.2,36.9,36.8,37.2,37.4,37.1,37.6,37.4,37.7,38.1,38.6,39.8,40.5,40.0,41.2,42.4,43.2,41.8,42.1,43.3,41.4,37.8,34.7,34.4,33.1,28.6,27.0,25.4,24.9,27.0,27.0,26.6,26.3,27.5,26.4,24.7,22.0,23.1,22.5,21.7,21.4,22.6,22.1,23.2,23.8];
-    var ENS = [14.0,14.0,14.0,14.0,14.5,14.8,15.0,15.2,15.8,16.6,17.4,18.1,18.1,18.9,19.2,19.8,20.3,20.5,21.0,21.5,20.6,20.9,21.2,21.6,21.8,22.0,22.2,23.1,22.4,24.2,24.5,25.0,25.6,26.4,27.3,27.7,32.3,33.2,35.8,39.9,43.8,45.2,45.4,45.3,44.0,42.6,41.3,39.9,38.6,38.2,38.8,38.2,38.3,38.3,38.4,38.8,38.4,38.9,38.7,39.2,39.7,40.6,41.9,42.4,42.7,43.8,44.5,44.0,41.9,42.4,42.8,42.4,40.6,35.3,34.7,32.9,32.2,26.6,25.9,25.3,26.8,27.3,27.1,26.8,27.8,26.8,25.2,22.4,23.5,23.0,22.3,22.1,23.6,23.1,24.1,24.8];
-    var CAP = 45; // por encima, la curva del LEAR-LASSO quedaba tapada por la leyenda
-    var fig = document.getElementById('hFig'), svg = document.getElementById('hSvg');
-    var sel = 52, drawn = false, geo = null;
-    var font = 'Schibsted Grotesk, system-ui, sans-serif';
+    var NAMES = {
+      'Naive d-1':{es:'Ingenuo: precio de ayer', en:'Naive: yesterday\'s price'},
+      'LEAR-LASSO':{es:'LEAR-LASSO', en:'LEAR-LASSO'},
+      'XGBoost level':{es:'XGBoost relativo al nivel', en:'XGBoost relative to level'},
+      'DNN':{es:'Red neuronal (DNN)', en:'DNN'},
+      'LASSO + calendar':{es:'LASSO + calendario', en:'LASSO + calendar'},
+      '50/50 LASSO+cal & XGB level':{es:'50/50 LASSO + calendario y XGBoost', en:'50/50 LASSO + calendar and XGBoost'},
+      'LASSO + calendar + history':{es:'LASSO + calendario + histórico', en:'LASSO + calendar + history'},
+      'DNN+ 15 min (refit 7 days)':{es:'DNN+ cuartohoraria, reentreno cada 7 días', en:'DNN+ 15-min, refit every 7 days'},
+      '50/50 LASSO+cal+hist & XGB level':{es:'50/50 LASSO + cal. + hist. y XGBoost', en:'50/50 LASSO + cal. + hist. and XGBoost'},
+      '50/50 LASSO & DNN':{es:'50/50 LASSO y DNN', en:'50/50 LASSO and DNN'},
+      'DNN+ 15 min (3x3, refit 7 days)':{es:'DNN+ cuartohoraria 3 × 3, reentreno cada 7 días', en:'DNN+ 15-min 3 × 3, refit every 7 days'},
+      'DNN+ 15 min':{es:'DNN+ cuartohoraria', en:'DNN+ 15-min'},
+      'DNN+ 15 min (3x3 members)':{es:'DNN+ cuartohoraria, 3 × 3 miembros', en:'DNN+ 15-min, 3 × 3 members'},
+      '1/2 LASSO, 1/4 each DNN+':{es:'1/2 LASSO y 1/4 de cada DNN+', en:'1/2 LASSO and 1/4 of each DNN+'},
+      '1/3 LASSO, DNN+ 15 min, DNN+ history':{es:'1/3 LASSO, DNN+ cuartohoraria y DNN+ con histórico', en:'1/3 LASSO, DNN+ 15-min and DNN+ with history'},
+      '50/50 LASSO & DNN+ history':{es:'50/50 LASSO y DNN+ con histórico', en:'50/50 LASSO and DNN+ with history'},
+      'DNN+ history (seed 2)':{es:'DNN+ con histórico horario (semilla 2)', en:'DNN+ with hourly history (seed 2)'},
+      'DNN+ history':{es:'DNN+ con histórico horario', en:'DNN+ with hourly history'}
+    };
+    var box = document.getElementById('hourly'), fig = document.getElementById('hFig'), svg = document.getElementById('hSvg');
+    var stepEl = document.getElementById('hStep'), legend = document.getElementById('hLegend'), noteEl = document.getElementById('hNote');
+    var M = [], shown = 0, hi = -1, sel = 52, timers = [], geo = null, font = 'Schibsted Grotesk, system-ui, sans-serif';
 
-    function slot(i){ function hm(k){ var h = Math.floor(k / 4), m = (k % 4) * 15; return (h < 10 ? '0' : '') + h + ':' + (m ? m : '00'); } return hm(i) + '–' + hm(i + 1).replace('24:00', '00:00'); }
-    function readout(){
-      var l = LEAR[sel], d = DNN[sel], hidden = l >= CAP;
-      document.getElementById('hSlot').textContent = slot(sel);
-      document.getElementById('hLear').textContent = (hidden ? '≥ ' : '') + nf(hidden ? CAP : l, 1);
-      document.getElementById('hDnn').textContent = nf(d, 1);
-      document.getElementById('hDiff').textContent = (hidden ? '≥ ' : '') + nf(Math.max(0, (hidden ? CAP : l) - d), 1) + ' €/MWh';
+    function name(m){ var n = NAMES[m.id]; return n ? n[lang] : m.id; }
+    function parseCSV(text){
+      var rows = [], row = [], cell = '', q = false;
+      for (var i = 0; i < text.length; i++){
+        var ch = text[i];
+        if (q){ if (ch === '"'){ if (text[i+1] === '"'){ cell += '"'; i++; } else q = false; } else cell += ch; }
+        else if (ch === '"') q = true;
+        else if (ch === ',' || ch === ';'){ row.push(cell); cell = ''; }
+        else if (ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; }
+        else if (ch !== '\r') cell += ch;
+      }
+      if (cell !== '' || row.length){ row.push(cell); rows.push(row); }
+      return rows.filter(function(r){ return r.some(function(c){ return c.trim() !== ''; }); });
     }
-    function draw(animate){
+    function num(c){ return parseFloat(String(c).replace(',', '.')); }
+    function load(rows){
+      var head = rows[0], body = rows.slice(1), models = [];
+      if (body.length >= 96){        // 96 filas (tramos) x modelos en columnas
+        var off = isNaN(num(body[0][0])) || head[0].trim() === '' ? 1 : 0;
+        for (var j = off; j < head.length; j++){
+          var d = body.slice(0, 96).map(function(r){ return num(r[j]); });
+          if (d.every(isFinite)) models.push({id: head[j].trim(), d: d});
+        }
+      } else {                        // modelos en filas x 96 tramos
+        body.forEach(function(r){ var d = r.slice(r.length - 96).map(num); if (d.length === 96 && d.every(isFinite)) models.push({id: r[0].trim(), d: d}); });
+      }
+      models.forEach(function(m){ m.on = true; m.mean = m.d.reduce(function(a, b){ return a + b; }, 0) / 96; });
+      models.sort(function(a, b){ return b.mean - a.mean; });   // de peor a mejor
+      var n = models.length;
+      models.forEach(function(m, i){
+        var t = n > 1 ? i / (n - 1) : 1;
+        m.isNaive = /^naive/i.test(m.id); m.isRef = m.id === 'LEAR-LASSO'; m.isBest = i === n - 1;
+        if (m.isNaive) m.color = '#C7365A';
+        else if (m.isRef) m.color = '#172033';
+        else { var a = [185,193,205], b = [43,89,195]; m.color = 'rgb(' + a.map(function(v, k){ return Math.round(v + (b[k] - v) * t); }).join(',') + ')'; }
+        m.w = m.isRef || m.isBest ? 2.6 : (m.isNaive ? 2 : 1.3);
+      });
+      return models;
+    }
+    function slot(i){ function hm(k){ var h = Math.floor(k / 4) % 24, m = (k % 4) * 15; return (h < 10 ? '0' : '') + h + ':' + (m ? m : '00'); } return hm(i) + '–' + hm(i + 1); }
+    function pick(f){ return M.filter(f)[0]; }
+
+    function draw(){
+      if (!M.length) return;
       var W = fig.clientWidth, H = fig.clientHeight, narrow = W < 520;
       var L = 40, R = 12, TOP = 12, B = 26, PW = W - L - R, PH = H - TOP - B;
-      geo = {L:L, PW:PW};
+      var ymax = Math.ceil(Math.max.apply(null, M.map(function(m){ return Math.max.apply(null, m.d); })) / 10) * 10;
       function X(i){ return L + (i + 0.5) / 96 * PW; }
-      function Y(v){ return TOP + (1 - (v - 10) / 40) * PH; }
+      function Y(v){ return TOP + (1 - v / ymax) * PH; }
+      geo = {L:L, PW:PW, X:X, Y:Y};
       var h = '';
-      [10, 20, 30, 40, 50].forEach(function(v){
+      for (var v = 0; v <= ymax; v += 10){
         h += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E3E7ED"/>';
         h += '<text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-family="' + font + '" font-size="11" fill="#566074">' + v + '</text>';
-      });
-      for (var hr = 0; hr <= 24; hr += (narrow ? 6 : 3)){
-        var x = L + hr / 24 * PW;
-        h += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="' + (hr === 0 ? 'start' : (hr === 24 ? 'end' : 'middle')) + '" font-family="' + font + '" font-size="11" fill="#566074">' + (hr < 10 ? '0' : '') + hr + ':00</text>';
       }
-      // zona de ventaja de la red
-      var area = '';
-      for (var i = 0; i < 96; i++) area += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.min(LEAR[i], CAP)).toFixed(1);
-      for (var j = 95; j >= 0; j--) area += ' L' + X(j).toFixed(1) + ' ' + Y(DNN[j]).toFixed(1);
-      h += '<path id="hArea" d="' + area + ' Z" fill="#2B59C3" fill-opacity=".12" style="transition:opacity .6s"' + (animate ? ' opacity="0"' : '') + '/>';
-      function path(arr){ var p = ''; for (var i = 0; i < 96; i++) p += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.min(arr[i], CAP)).toFixed(1); return p; }
-      h += '<path class="hl" d="' + path(LEAR) + '" fill="none" stroke="#172033" stroke-width="2" stroke-linejoin="round"/>';
-      // tramos tapados: discontinuo
-      for (var k = 0; k < 96; k++){
-        if (LEAR[k] >= CAP){
-          var a = k; while (k + 1 < 96 && LEAR[k + 1] >= CAP) k++;
-          h += '<line class="hcap" x1="' + X(a - 0.5) + '" x2="' + X(k + 0.5) + '" y1="' + Y(CAP) + '" y2="' + Y(CAP) + '" stroke="#fff" stroke-width="3"/>';
-          h += '<line class="hcap" x1="' + X(a - 0.5) + '" x2="' + X(k + 0.5) + '" y1="' + Y(CAP) + '" y2="' + Y(CAP) + '" stroke="#172033" stroke-width="2" stroke-dasharray="3 3"/>';
+      for (var hr = 0; hr <= 24; hr += (narrow ? 6 : 3)){
+        h += '<text x="' + (L + hr / 24 * PW) + '" y="' + (H - 6) + '" text-anchor="' + (hr === 0 ? 'start' : (hr === 24 ? 'end' : 'middle')) + '" font-family="' + font + '" font-size="11" fill="#566074">' + (hr < 10 ? '0' : '') + hr + ':00</text>';
+      }
+      h += '<text x="' + (L + 4) + '" y="' + (TOP + 12) + '" font-family="' + font + '" font-size="11" fill="#566074">MAE (€/MWh)</text>';
+      M.forEach(function(m, k){
+        var p = ''; for (var i = 0; i < 96; i++) p += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(m.d[i]).toFixed(1);
+        var op = (k >= shown || !m.on) ? 0 : (hi < 0 || hi === k ? 1 : 0.12);
+        h += '<path data-k="' + k + '" d="' + p + '" fill="none" stroke="' + m.color + '" stroke-width="' + m.w + '" stroke-linejoin="round"' + (m.isNaive ? ' stroke-dasharray="5 4"' : '') + ' opacity="' + op + '" style="transition:opacity .25s"/>';
+      });
+      h += '<line id="hCurL" y1="' + TOP + '" y2="' + (TOP + PH) + '" stroke="#172033" stroke-width="1" stroke-dasharray="3 3"/>';
+      svg.innerHTML = '<title>' + T('MAE por cuarto de hora de todos los modelos', 'MAE by quarter-hour for every model') + '</title>' + h;
+      // reordenar: referencia y mejor encima
+      M.forEach(function(m, k){ if (m.isRef || m.isBest || m.isNaive){ var el = svg.querySelector('path[data-k="' + k + '"]'); svg.insertBefore(el, svg.querySelector('#hCurL')); } });
+      moveCursor();
+    }
+    function moveCursor(){
+      if (!geo) return;
+      var c = svg.querySelector('#hCurL'), x = geo.X(sel); c.setAttribute('x1', x); c.setAttribute('x2', x);
+      var nv = pick(function(m){ return m.isNaive; }), lr = pick(function(m){ return m.isRef; }), bs = M[M.length - 1];
+      document.getElementById('hSlot').textContent = slot(sel);
+      document.getElementById('hNaive').textContent = nv ? nf(nv.d[sel], 1) : '–';
+      document.getElementById('hLear').textContent = lr ? nf(lr.d[sel], 1) : '–';
+      var target = hi >= 0 ? M[hi] : bs;
+      document.getElementById('hBestName').textContent = hi >= 0 ? name(target) : T('Mejor: ', 'Best: ') + name(bs);
+      document.getElementById('hBest').textContent = nf(target.d[sel], 1);
+    }
+    function paintLegend(){
+      legend.innerHTML = '';
+      M.forEach(function(m, k){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'hchip' + (k < shown ? ' on' : '');
+        b.setAttribute('aria-pressed', m.on ? 'true' : 'false');
+        b.title = T('Pulsa para mostrar u ocultar', 'Click to show or hide');
+        b.addEventListener('click', function(){ m.on = !m.on; draw(); paintLegend(); legend.children[k].focus(); });
+        b.innerHTML = '<i style="background:' + m.color + '"></i>';
+        b.appendChild(document.createTextNode(name(m) + ' (' + nf(m.mean, 2) + ')'));
+        b.addEventListener('mouseenter', function(){ hi = m.on ? k : -1; draw(); });
+        b.addEventListener('focus', function(){ hi = m.on ? k : -1; draw(); });
+        b.addEventListener('mouseleave', function(){ hi = -1; draw(); });
+        b.addEventListener('blur', function(){ hi = -1; draw(); });
+        legend.appendChild(b);
+      });
+    }
+    function note(){
+      var lr = pick(function(m){ return m.isRef; }), bs = M[M.length - 1]; if (!lr) { noteEl.textContent = ''; return; }
+      var best = -1, at = 0;
+      for (var i = 0; i + 16 <= 96; i++){ var s = 0; for (var j = i; j < i + 16; j++) s += lr.d[j] - bs.d[j]; if (s > best){ best = s; at = i; } }
+      noteEl.textContent = T('Los modelos se dibujan de peor a mejor según su MAE medio. La mayor ventaja del mejor modelo sobre el LEAR-LASSO está entre las ' + slot(at).split('–')[0] + ' y las ' + slot(at + 15).split('–')[1] + ': ' + nf(best / 16, 1) + ' €/MWh menos de error de media. Pasa el ratón por la gráfica o por la leyenda.',
+                             'Models are drawn from worst to best by mean MAE. The best model\'s largest advantage over LEAR-LASSO is between ' + slot(at).split('–')[0] + ' and ' + slot(at + 15).split('–')[1] + ': ' + nf(best / 16, 1) + ' €/MWh less error on average. Move the pointer over the chart or the legend.');
+    }
+    function status(){
+      stepEl.textContent = shown < M.length ? T('Modelo ', 'Model ') + shown + T(' de ', ' of ') + M.length + (shown ? ': ' + name(M[shown - 1]) : '') : M.length + T(' modelos', ' models');
+    }
+    function reveal(n){ shown = n; draw(); paintLegend(); status(); }
+    function play(){
+      timers.forEach(clearTimeout); timers = [];
+      if (reduce){ reveal(M.length); return; }
+      reveal(0); var t = 300;
+      for (var k = 1; k <= M.length; k++) (function(n){ timers.push(setTimeout(function(){ reveal(n); }, t)); t += n <= 2 ? 1500 : 450; })(k);
+    }
+    svg.addEventListener('pointermove', function(ev){ if (!geo) return; var r = svg.getBoundingClientRect(); sel = Math.max(0, Math.min(95, Math.floor((ev.clientX - r.left - geo.L) / geo.PW * 96))); moveCursor(); });
+    document.getElementById('hPlay').addEventListener('click', play);
+    document.querySelectorAll('#hSel [data-v]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-v');
+        M.forEach(function(m){ m.on = v === 'all' ? true : (v === 'none' ? false : (m.isNaive || m.isRef || m.isBest)); });
+        if (shown < M.length) { timers.forEach(clearTimeout); timers = []; shown = M.length; status(); }
+        hi = -1; draw(); paintLegend();
+      });
+    });
+    onLang.push(function(){ if (M.length){ draw(); paintLegend(); status(); note(); } });
+
+    var started = false;
+    function start(text){
+      var models = load(parseCSV(text)); if (models.length < 2) return false;
+      M = models; box.hidden = false; shown = M.length; hi = -1; draw(); paintLegend(); status(); note();
+      if (!started){
+        started = true;
+        new ResizeObserver(function(){ draw(); }).observe(fig);
+        if ('IntersectionObserver' in window && !reduce){
+          var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ play(); io.disconnect(); } }, {threshold:0.35});
+          io.observe(fig);
         }
       }
-      h += '<path class="hl" d="' + path(ENS) + '" fill="none" stroke="#6B4BC6" stroke-width="1.6" stroke-linejoin="round"/>';
-      h += '<path class="hl" d="' + path(DNN) + '" fill="none" stroke="#2B59C3" stroke-width="2.2" stroke-linejoin="round"/>';
-      h += '<text x="' + (L + 4) + '" y="' + (TOP + 12) + '" font-family="' + font + '" font-size="11" fill="#566074">MAE (€/MWh)</text>';
-      // cursor
-      h += '<g id="hCur"><line id="hCurL" y1="' + TOP + '" y2="' + (TOP + PH) + '" stroke="#172033" stroke-width="1" stroke-dasharray="3 3"/>' +
-           '<circle id="hCur1" r="4.5" fill="#172033"/><circle id="hCur2" r="4.5" fill="#2B59C3"/></g>';
-      svg.innerHTML = '<title>' + T('Error medio absoluto por cuarto de hora', 'Mean absolute error by quarter-hour') + '</title>' + h;
-      function moveCursor(){
-        var x = X(sel);
-        svg.querySelector('#hCurL').setAttribute('x1', x); svg.querySelector('#hCurL').setAttribute('x2', x);
-        svg.querySelector('#hCur1').setAttribute('cx', x); svg.querySelector('#hCur1').setAttribute('cy', Y(Math.min(LEAR[sel], CAP)));
-        svg.querySelector('#hCur2').setAttribute('cx', x); svg.querySelector('#hCur2').setAttribute('cy', Y(DNN[sel]));
-        readout();
-      }
-      geo.move = moveCursor; moveCursor();
-      if (animate){
-        var cur = svg.querySelector('#hCur'); cur.style.opacity = 0; cur.style.transition = 'opacity .4s';
-        var lines = svg.querySelectorAll('.hl'), caps = svg.querySelectorAll('.hcap');
-        caps.forEach(function(c){ c.style.opacity = 0; c.style.transition = 'opacity .4s'; });
-        lines.forEach(function(p, n){
-          var len = p.getTotalLength();
-          p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-          setTimeout(function(){
-            p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0;
-            if (n === 0) setTimeout(function(){ caps.forEach(function(c){ c.style.opacity = 1; }); }, 1300);
-          }, 150 + n * 1500);
-        });
-        setTimeout(function(){ var a = svg.querySelector('#hArea'); if (a) a.setAttribute('opacity', '1'); cur.style.opacity = 1; }, 150 + 3 * 1500);
-      }
+      return true;
     }
-    function pick(ev){
-      if (!geo) return;
-      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left;
-      sel = Math.max(0, Math.min(95, Math.floor((x - geo.L) / geo.PW * 96)));
-      geo.move();
-    }
-    svg.addEventListener('pointermove', pick);
-    svg.addEventListener('pointerdown', pick);
-    var roFirst = true;
-    var hRO = new ResizeObserver(function(){ if (roFirst){ roFirst = false; return; } draw(false); });
-    var first = true;
-    function start(){ draw(!reduce); drawn = true; hRO.observe(fig); }
-    onLang.push(function(){ if (drawn) draw(false); });
-    if ('IntersectionObserver' in window && !reduce){
-      var hIO = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting && !drawn){ start(); hIO.disconnect(); } });
-      }, {threshold:0.4});
-      hIO.observe(fig);
-      draw(false); svg.querySelectorAll('.hl, .hcap, #hArea, #hCur').forEach(function(n){ n.style.opacity = 0; });
-    } else { start(); }
+    // Los datos van incluidos en la página; si hay un mae_por_tramo.csv junto a ella, se usa ese.
+    start(document.getElementById('maeData').textContent);
+    try {
+      fetch('mae_por_tramo.csv', {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function(text){ if (text.trim() !== document.getElementById('maeData').textContent.trim()) start(text); })
+        .catch(function(){});
+    } catch(e){}
   })();
 
   /* =========================================================
@@ -1360,8 +1438,8 @@
         else tail = T('No mejora, pero se acepta para recorrer la meseta. Deshacerlo queda prohibido (tabú) durante unas iteraciones, así la búsqueda no vuelve atrás.', 'No gain, but it is accepted to walk across the plateau. Undoing it is forbidden (tabu) for a few iterations, so the search does not go back.');
         h = head + tail;
       }
-      else h = T('¿Se puede con menos? No: los vértices ' + G.clique.map(function(v){ return v + 1; }).join(', ') + ' están todos unidos entre sí, así que necesitan ' + G.clique.length + ' colores distintos. La coloración de TabuCol usa ' + nUsed + ', luego es óptima.',
-                 'Can it be done with fewer? No: vertices ' + G.clique.map(function(v){ return v + 1; }).join(', ') + ' are all joined to each other, so they need ' + G.clique.length + ' different colors. TabuCol\'s coloring uses ' + nUsed + ', so it is optimal.');
+      else h = T('Gurobi: el modelo entero del proyecto (68 variables y 204 restricciones) arranca desde la coloración de TabuCol y en el nodo raíz eleva la cota inferior hasta 4, así que 4 colores es el óptimo. Aquí se ve también a simple vista: los vértices ' + G.clique.map(function(v){ return v + 1; }).join(', ') + ' están todos unidos entre sí.',
+                 'Gurobi: the project\'s integer model (68 variables and 204 constraints) starts from the TabuCol coloring and, at the root node, raises the lower bound to 4, so 4 colors is optimal. Here you can also see it at a glance: vertices ' + G.clique.map(function(v){ return v + 1; }).join(', ') + ' are all joined to each other.');
       textEl.innerHTML = h;
       document.getElementById('gStep').disabled = s >= STEPS.length - 1;
       document.getElementById('gT').textContent = T('Coloración de un grafo de 16 vértices', 'Coloring of a 16-vertex graph');
@@ -1487,6 +1565,108 @@
     });
     onLang.push(function(){ render(false); });
     render(true);
+  })();
+
+  /* =========================================================
+     Tecnologías: versión compacta
+     ========================================================= */
+  (function(){
+    var P = {tfg:{id:'#tfg', es:'TFG', en:'Thesis'}, en:{id:'#energia', es:'Energía', en:'Energy'}, gc:{id:'#gc', es:'Grafos', en:'Graphs'}, oa:{id:'#ordenapp', es:'OrdenApp', en:'OrdenApp'}};
+    var G = [
+      {es:'Lenguajes', en:'Languages', items:[['C++',['tfg']],['Python',['gc']],['R',['en']],['Rust',['oa']]]},
+      {es:'Solvers', en:'Solvers', items:[['Gurobi',['tfg','gc']],['CPLEX',[]],['OR-Tools',[]]]},
+      {es:'Optimización', en:'Optimization', items:[[{es:'Programación entera mixta', en:'Mixed-integer programming'},['tfg','gc']],[{es:'Planos de corte y dualidad', en:'Cutting planes and duality'},['tfg']],[{es:'Complejidad (NP-dureza)', en:'Complexity (NP-hardness)'},['tfg']],[{es:'Búsqueda tabú', en:'Tabu search'},['gc']]]},
+      {es:'Machine learning', en:'Machine learning', items:[[{es:'Redes neuronales (DNN, CNN)', en:'Neural networks (DNN, CNN)'},['en','oa']],['LASSO, ridge',['en','tfg']],['XGBoost',['en']],[{es:'ARIMA y test de Diebold-Mariano', en:'ARIMA and Diebold-Mariano test'},['en']]]}
+    ];
+    var box = document.getElementById('skills');
+    function L(x){ return typeof x === 'string' ? x : x[lang]; }
+    function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function render(){
+      box.innerHTML = G.map(function(g){
+        return '<div><h3>' + esc(L(g)) + '</h3><ul>' + g.items.map(function(it){
+          var where = it[1].map(function(k){ return '<a href="' + P[k].id + '">' + esc(P[k][lang]) + '</a>'; }).join(', ');
+          return '<li><span>' + esc(L(it[0])) + '</span>' + (where ? '<small>' + where + '</small>' : '') + '</li>';
+        }).join('') + '</ul></div>';
+      }).join('');
+    }
+    onLang.push(render);
+    render();
+  })();
+
+  /* =========================================================
+     Portada: el método de aproximación exterior en bucle (ejemplo en una dimensión)
+     ========================================================= */
+  (function(){
+    function f(z){ return 0.11 * (z - 6.3) * (z - 6.3) + 0.9 + 0.35 * Math.exp(-0.6 * z); }
+    function g(z){ return 0.22 * (z - 6.3) - 0.21 * Math.exp(-0.6 * z); }
+    var ZS = [0,1,2,3,4,5,6,7,8,9,10], YD = [-1.2, 6.2], STARTS = [2, 10, 0, 4];
+    var fig = document.getElementById('heroFig'), svg = document.getElementById('heroSvg'), st = document.getElementById('heroStatus');
+    var font = 'Schibsted Grotesk, system-ui, sans-serif', run = 0, its = [], k = 0, timer = null;
+
+    function env(cuts, x){ var m = -Infinity; cuts.forEach(function(c){ m = Math.max(m, c.fz + c.g * (x - c.z)); }); return m; }
+    function plan(start){
+      var cuts = [], z = start, ub = Infinity, out = [];
+      for (var it = 1; it < 20; it++){
+        var fz = f(z); ub = Math.min(ub, fz); cuts.push({z:z, fz:fz, g:g(z)});
+        var best = 0, th = Infinity; ZS.forEach(function(x){ var e = env(cuts, x); if (e < th - 1e-12){ th = e; best = x; } });
+        out.push({z:z, fz:fz, ub:ub, lb:th, next:best, done: ub - th < 1e-9});
+        if (ub - th < 1e-9) break; z = best;
+      }
+      return out;
+    }
+    function draw(){
+      var W = fig.clientWidth, H = fig.clientHeight; if (!W || !H) return;
+      var L = 8, R = 8, TOP = 8, B = 26, PW = W - L - R, PH = H - TOP - B;
+      function X(z){ return L + z / 10 * PW; }
+      function Y(v){ return TOP + (1 - (v - YD[0]) / (YD[1] - YD[0])) * PH; }
+      var shown = its.slice(0, k), cuts = shown.map(function(s){ return {z:s.z, fz:s.fz, g:g(s.z)}; }), last = shown[shown.length - 1];
+      var h = '<defs><clipPath id="heroClip"><rect x="' + L + '" y="' + TOP + '" width="' + PW + '" height="' + PH + '"/></clipPath></defs><g clip-path="url(#heroClip)">';
+      if (last){
+        var yU = Y(last.ub), yL = Math.min(TOP + PH, Y(last.lb));
+        h += '<rect x="' + L + '" y="' + yU + '" width="' + PW + '" height="' + Math.max(0, yL - yU) + '" fill="#2B59C3" fill-opacity=".08"/>';
+        h += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + yU + '" y2="' + yU + '" stroke="#C7365A" stroke-width="1.3" stroke-dasharray="5 4"/>';
+        h += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(last.lb) + '" y2="' + Y(last.lb) + '" stroke="#2B59C3" stroke-width="1.3" stroke-dasharray="5 4"/>';
+      }
+      var fp = ''; for (var i = 0; i <= 120; i++){ var z = i / 12; fp += (i ? ' L' : 'M') + X(z).toFixed(1) + ' ' + Y(f(z)).toFixed(1); }
+      h += '<path d="' + fp + '" fill="none" stroke="#9AA4B4" stroke-width="2.2"/>';
+      cuts.forEach(function(c, n){
+        var newest = n === cuts.length - 1;
+        h += '<line class="' + (newest ? 'hcut' : '') + '" x1="' + X(-0.5) + '" y1="' + Y(c.fz + c.g * (-0.5 - c.z)) + '" x2="' + X(10.5) + '" y2="' + Y(c.fz + c.g * (10.5 - c.z)) + '" stroke="#2B59C3" stroke-width="' + (newest ? 1.8 : 1) + '" stroke-opacity="' + (newest ? 0.9 : 0.3) + '"/>';
+      });
+      if (cuts.length){
+        var ep = ''; for (var j = 0; j <= 200; j++){ var z2 = j / 20; ep += (j ? ' L' : 'M') + X(z2).toFixed(1) + ' ' + Y(env(cuts, z2)).toFixed(1); }
+        h += '<path d="' + ep + '" fill="none" stroke="#2B59C3" stroke-width="2.8" stroke-linejoin="round"/>';
+      }
+      h += '</g>';
+      ZS.forEach(function(z){ h += '<circle cx="' + X(z) + '" cy="' + (TOP + PH) + '" r="3" fill="#fff" stroke="#9AA4B4"/>'; });
+      h += '<text x="' + (L + PW) + '" y="' + (H - 6) + '" text-anchor="end" font-family="' + font + '" font-size="11" fill="#566074">z</text>';
+      shown.forEach(function(s, n){ h += '<circle cx="' + X(s.z) + '" cy="' + Y(s.fz) + '" r="' + (n === shown.length - 1 ? 6 : 4.5) + '" fill="#C7365A" stroke="#fff" stroke-width="1.5"/>'; });
+      if (last && last.done){
+        h += '<circle cx="' + X(last.next) + '" cy="' + Y(f(last.next)) + '" r="11" fill="none" stroke="#172033" stroke-width="1.6"/>';
+        h += '<text x="' + X(last.next) + '" y="' + (Y(f(last.next)) - 17) + '" text-anchor="middle" font-family="' + font + '" font-size="12" font-weight="600" fill="#172033" stroke="#fff" stroke-width="4" paint-order="stroke">' + T('óptimo', 'optimum') + '</text>';
+      } else if (last){
+        var lbIn = last.lb >= YD[0];
+        h += '<circle cx="' + X(last.next) + '" cy="' + (lbIn ? Y(last.lb) : TOP + PH - 4) + '" r="5" fill="#2B59C3" stroke="#fff" stroke-width="1.5"/>';
+      }
+      svg.innerHTML = '<title>' + T('Aproximación exterior: los cortes cierran el gap', 'Outer approximation: the cuts close the gap') + '</title>' + h;
+      var gap = last ? last.ub - last.lb : null;
+      st.textContent = !last ? T('Empieza en una cartera cualquiera', 'It starts from any portfolio')
+        : (last.done ? T('Óptimo demostrado en ' + k + ' iteraciones', 'Optimality proven in ' + k + ' iterations')
+                     : T('Iteración ' + k + ', gap ', 'Iteration ' + k + ', gap ') + (gap > 100 ? '∞' : nf(gap, 3)));
+    }
+    function cycle(){
+      its = plan(STARTS[run % STARTS.length]); run++; k = 0; draw();
+      (function tick(){
+        timer = setTimeout(function(){
+          if (k < its.length){ k++; draw(); tick(); }
+          else timer = setTimeout(cycle, 3200);
+        }, k === 0 ? 900 : 1300);
+      })();
+    }
+    new ResizeObserver(function(){ draw(); }).observe(fig);
+    onLang.push(draw);
+    if (reduce){ its = plan(2); k = its.length; draw(); }
+    else cycle();
   })();
 
   /* ---------- Arranque ---------- */
