@@ -229,7 +229,7 @@
   .ai-panel{border:1px solid var(--rule); border-radius:10px; padding:16px; background:var(--paper); min-width:0}
   .ai-slot{position:relative; width:240px; max-width:100%; aspect-ratio:4/3; margin:0 auto 12px; border:1.5px dashed var(--rule); border-radius:6px; background:#fff}
   .ai-scan{position:absolute; left:-4px; right:-4px; top:0; height:3px; background:linear-gradient(90deg,transparent,var(--cobalt),transparent); box-shadow:0 0 12px var(--cobalt); opacity:0; z-index:60; pointer-events:none}
-  .ai-scan.on{opacity:1; animation:aiScan 1s linear infinite}
+  .ai-scan.on{opacity:1; animation:aiScan var(--scan,1s) linear infinite}
   @keyframes aiScan{from{top:0}to{top:100%}}
   .ai-rows{list-style:none; padding:0; margin:0; font-family:var(--sans); font-size:.86rem}
   .ai-rows li{display:grid; grid-template-columns:minmax(0,1fr) auto 18px; gap:10px; align-items:center; padding:6px 8px; border-top:1px solid var(--rule); border-radius:4px; transition:background .25s, opacity .25s}
@@ -249,10 +249,27 @@
   .ai-pile p{font-family:var(--sans); font-size:.88rem; font-weight:600; margin:0 !important; display:flex; justify-content:space-between; gap:8px}
   .ai-pile.good{background:rgba(43,89,195,.07); border:1.5px solid rgba(43,89,195,.35)} .ai-pile.good p{color:var(--cobalt)}
   .ai-pile.bad{background:rgba(199,54,90,.06); border:1.5px solid rgba(199,54,90,.3)} .ai-pile.bad p{color:var(--rose)}
-  .ai-card{position:absolute; left:0; top:0; width:240px; height:180px; transform-origin:0 0; border:4px solid #fff; border-radius:4px; box-shadow:0 2px 8px rgba(23,32,51,.18); background:#fff; overflow:hidden; transition:transform .85s cubic-bezier(.4,.1,.2,1), opacity .4s; pointer-events:none}
+  .ai-card{position:absolute; left:0; top:0; width:240px; height:180px; transform-origin:0 0; border:4px solid #fff; border-radius:4px; box-shadow:0 2px 8px rgba(23,32,51,.18); background:#fff; overflow:hidden; transition:transform var(--fly,.85s) cubic-bezier(.4,.1,.2,1), opacity .4s; pointer-events:none}
   .ai-card svg{display:block; width:100%; height:100%}
   .ai-card .fx{opacity:0; transition:opacity .35s}
   .ai-card.fx-on .fx{opacity:1}
+  #ai{container-type:inline-size}
+  @container (max-width: 900px){
+    .ai-stage{grid-template-columns:minmax(0,1fr) 220px}
+    .ai-queue{display:none}
+    .ai-slot{width:300px}
+    .ai-rows li{grid-template-columns:minmax(0,1fr) 18px; row-gap:2px}
+    .ai-rows li .v{grid-column:1; grid-row:2; text-align:left}
+    .ai-rows li .m{grid-column:2; grid-row:1 / span 2}
+  }
+  @container (max-width: 560px){
+    .ai-stage{grid-template-columns:1fr 1fr}
+    .ai-panel{grid-column:1 / -1}
+    .ai-slot{width:240px}
+    .ai-piles{grid-column:1 / -1; grid-template-columns:1fr 1fr; grid-template-rows:auto}
+    .ai-pile{min-height:170px}
+    .ai-pile p{flex-direction:column; gap:0}
+  }
   @media (prefers-reduced-motion:reduce){ .ai-card{transition:none} .ai-scan.on{animation:none} }
   .cfig{height:330px}
   .phases{list-style:none; counter-reset:ph; display:flex; flex-wrap:wrap; gap:8px 22px; padding:0; margin:0 0 6px; font-family:var(--sans); font-size:.9rem; color:var(--muted)}
@@ -341,15 +358,6 @@
     .hfig{height:250px}
     .cfig{height:270px}
     .hero-plot{height:260px}
-    .ai-stage{grid-template-columns:1fr 1fr}
-    .ai-queue{display:none}
-    .ai-panel{grid-column:1 / -1}
-    .ai-piles{grid-column:1 / -1; grid-template-columns:1fr 1fr; grid-template-rows:auto}
-    .ai-pile{min-height:170px}
-    .ai-pile p{flex-direction:column; gap:0}
-    .ai-rows li{grid-template-columns:minmax(0,1fr) 18px}
-    .ai-rows li .v{grid-column:1; grid-row:2; text-align:left}
-    .ai-rows li .m{grid-column:2; grid-row:1 / span 2}
     #hSel{display:grid; grid-template-columns:repeat(3,1fr); width:100%}
     #hSel button{white-space:normal; line-height:1.25; padding:6px}
     #hSel button + button{border-left:1px solid var(--rule)}
@@ -1242,21 +1250,21 @@
       'Naive d-1':{es:'Ingenuo: precio de ayer', en:'Naive: yesterday\'s price'},
       'LEAR-LASSO':{es:'LEAR-LASSO', en:'LEAR-LASSO'},
       'XGBoost level':{es:'XGBoost relativo al nivel', en:'XGBoost relative to level'},
-      'DNN':{es:'Red neuronal (DNN)', en:'DNN'},
+      'DNN':{es:'Red neuronal', en:'DNN'},
       'LASSO + calendar':{es:'LASSO + calendario', en:'LASSO + calendar'},
       '50/50 LASSO+cal & XGB level':{es:'50/50 LASSO + calendario y XGBoost', en:'50/50 LASSO + calendar and XGBoost'},
       'LASSO + calendar + history':{es:'LASSO + calendario + histórico', en:'LASSO + calendar + history'},
-      'DNN+ 15 min (refit 7 days)':{es:'DNN+ cuartohoraria, reentreno cada 7 días', en:'DNN+ 15-min, refit every 7 days'},
+      'DNN+ 15 min (refit 7 days)':{es:'Red+ cuartohoraria, reentreno cada 7 días', en:'DNN+ 15-min, refit every 7 days'},
       '50/50 LASSO+cal+hist & XGB level':{es:'50/50 LASSO + cal. + hist. y XGBoost', en:'50/50 LASSO + cal. + hist. and XGBoost'},
-      '50/50 LASSO & DNN':{es:'50/50 LASSO y DNN', en:'50/50 LASSO and DNN'},
-      'DNN+ 15 min (3x3, refit 7 days)':{es:'DNN+ cuartohoraria 3 × 3, reentreno cada 7 días', en:'DNN+ 15-min 3 × 3, refit every 7 days'},
-      'DNN+ 15 min':{es:'DNN+ cuartohoraria', en:'DNN+ 15-min'},
-      'DNN+ 15 min (3x3 members)':{es:'DNN+ cuartohoraria, 3 × 3 miembros', en:'DNN+ 15-min, 3 × 3 members'},
-      '1/2 LASSO, 1/4 each DNN+':{es:'1/2 LASSO y 1/4 de cada DNN+', en:'1/2 LASSO and 1/4 of each DNN+'},
-      '1/3 LASSO, DNN+ 15 min, DNN+ history':{es:'1/3 LASSO, DNN+ cuartohoraria y DNN+ con histórico', en:'1/3 LASSO, DNN+ 15-min and DNN+ with history'},
-      '50/50 LASSO & DNN+ history':{es:'50/50 LASSO y DNN+ con histórico', en:'50/50 LASSO and DNN+ with history'},
-      'DNN+ history (seed 2)':{es:'DNN+ con histórico horario (semilla 2)', en:'DNN+ with hourly history (seed 2)'},
-      'DNN+ history':{es:'DNN+ con histórico horario', en:'DNN+ with hourly history'}
+      '50/50 LASSO & DNN':{es:'50/50 LASSO y red', en:'50/50 LASSO and DNN'},
+      'DNN+ 15 min (3x3, refit 7 days)':{es:'Red+ cuartohoraria 3 × 3, reentreno cada 7 días', en:'DNN+ 15-min 3 × 3, refit every 7 days'},
+      'DNN+ 15 min':{es:'Red+ cuartohoraria', en:'DNN+ 15-min'},
+      'DNN+ 15 min (3x3 members)':{es:'Red+ cuartohoraria, 3 × 3 miembros', en:'DNN+ 15-min, 3 × 3 members'},
+      '1/2 LASSO, 1/4 each DNN+':{es:'1/2 LASSO y 1/4 de cada red+', en:'1/2 LASSO and 1/4 of each DNN+'},
+      '1/3 LASSO, DNN+ 15 min, DNN+ history':{es:'1/3 LASSO, red+ cuartohoraria y red+ con histórico', en:'1/3 LASSO, DNN+ 15-min and DNN+ with history'},
+      '50/50 LASSO & DNN+ history':{es:'50/50 LASSO y red+ con histórico', en:'50/50 LASSO and DNN+ with history'},
+      'DNN+ history (seed 2)':{es:'Red+ con histórico horario (semilla 2)', en:'DNN+ with hourly history (seed 2)'},
+      'DNN+ history':{es:'Red+ con histórico horario', en:'DNN+ with hourly history'}
     };
     var box = document.getElementById('hourly'), fig = document.getElementById('hFig'), svg = document.getElementById('hSvg');
     var stepEl = document.getElementById('hStep'), legend = document.getElementById('hLegend'), noteEl = document.getElementById('hNote');
@@ -1736,6 +1744,11 @@
     var pileG = document.getElementById('pileGood'), pileB = document.getElementById('pileBad');
     var playBtn = document.getElementById('aiPlay');
     var CW = 240, CH = 180;
+    // En tabletas (pantalla táctil y grande) la animación va más despacio
+    var tablet = window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= 600;
+    var SLOW = tablet ? 1.7 : 1;
+    stage.style.setProperty('--fly', (0.85 * SLOW).toFixed(2) + 's');
+    stage.style.setProperty('--scan', (1 * SLOW).toFixed(2) + 's');
 
     var ROWS = [
       {k:'meta', es:'Nombre y datos', en:'Name and metadata'},
@@ -1853,7 +1866,7 @@
       }
       if (phase === 'verdict'){ setScan(false); row = ROWS.length; renderRows(); phase = 'fly'; return next(1800); }
     }
-    function next(ms){ if (playing) timer = setTimeout(step, ms); }
+    function next(ms){ if (playing) timer = setTimeout(step, ms * SLOW); }
     function setPlay(){ playBtn.innerHTML = '<span>' + (playing && phase !== 'done' ? T('Pausa', 'Pause') : T('Reproducir', 'Play')) + '</span>'; }
     function reset(){
       clearTimeout(timer); cur = -1; row = -1; phase = 'idle'; counts = {g:0, b:0};
