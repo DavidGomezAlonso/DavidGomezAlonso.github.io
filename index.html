@@ -59,7 +59,7 @@
   .btn.ghost{color:var(--ink)}
   .btn.ghost:hover{background:var(--paper-2)}
 
-  .graph-fig{margin:0; background:#fff; border:1px solid var(--rule); border-radius:14px; padding:18px 18px 16px}
+  .graph-fig{min-width:0; margin:0; background:#fff; border:1px solid var(--rule); border-radius:14px; padding:18px 18px 16px}
   .graph-fig svg{display:block; width:100%; height:auto}
   .graph-fig .edge{stroke:#B9C1CD; stroke-width:1.2; transition:stroke .2s, stroke-width .2s}
   .graph-fig .edge.hot{stroke:var(--ink); stroke-width:2}
@@ -197,6 +197,12 @@
   .tip{position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; font-size:.8rem; line-height:1.35; padding:6px 9px; border-radius:6px; width:max-content; max-width:230px; text-align:left; opacity:0; pointer-events:none; transition:opacity .15s; z-index:5}
   .dot:hover .tip, .dot:focus-visible .tip{opacity:1}
   .matrix td:last-child .tip{left:auto; right:-8px; transform:none}
+  .hero-fig .status{display:block; height:2.9em; line-height:1.45; overflow:hidden; flex:1 1 0; min-width:0}
+  .hero-fig .fig-bar{flex-wrap:nowrap}
+  #omieStep{white-space:nowrap; display:inline-block; min-width:9em; min-height:1.5em}
+  .hero-fig .status span{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #hourly .readout dt, #hourly .readout dd{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #hStep{flex:1 1 180px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .hero-plot{position:relative; height:340px}
   .hero-plot svg{position:absolute; inset:0; width:100%; height:100%}
   .hero-fig .fig-bar a.again{text-decoration:none}
@@ -351,7 +357,7 @@
   }
   @media (max-width:860px){
     .hero{padding:48px 0 64px}
-    .hero .wrap, .thesis{grid-template-columns:1fr; gap:40px}
+    .hero .wrap, .thesis{grid-template-columns:minmax(0,1fr); gap:40px}
     .project{grid-template-columns:1fr}
     section.block{padding:64px 0}
   }
@@ -812,6 +818,14 @@
 
   function nf(v, d){ return new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US', {minimumFractionDigits:d, maximumFractionDigits:d}).format(v); }
   function T(es, en){ return lang === 'es' ? es : en; }
+  // Fija la altura de un texto a la del más largo de sus estados, para que el recuadro no se mueva
+  var locks = [];
+  function lockHeight(elm, each){
+    function run(){ elm.style.minHeight = ''; var mx = 0; each(function(){ mx = Math.max(mx, elm.offsetHeight); }); elm.style.minHeight = mx + 'px'; }
+    locks.push(run); run(); return run;
+  }
+  var lockW = window.innerWidth, lockTimer = null;
+  window.addEventListener('resize', function(){ if (window.innerWidth === lockW) return; lockW = window.innerWidth; clearTimeout(lockTimer); lockTimer = setTimeout(function(){ locks.forEach(function(f){ f(); }); }, 200); });
   function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
   /* ---------- Idioma ---------- */
@@ -961,7 +975,7 @@
     }
     function setPlay(){ playBtn.innerHTML = '<span>' + (playing ? T('Pausa', 'Pause') : T('Reproducir', 'Play')) + '</span>'; }
     function stop(){ playing = false; clearTimeout(timer); setPlay(); }
-    function reset(){ stop(); steps = plan(z0); s = -1; draw(); }
+    function reset(){ stop(); steps = plan(z0); s = -1; draw(); if (typeof lockCuts === 'function') lockCuts(); }
     function step(){ if (s < steps.length - 1){ s++; draw(); } }
     function play(){
       if (s >= steps.length - 1){ s = -1; draw(); }
@@ -976,7 +990,8 @@
     playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
     document.getElementById('cStep').addEventListener('click', function(){ stop(); step(); });
     document.getElementById('cReset').addEventListener('click', reset);
-    onLang.push(function(){ draw(); setPlay(); });
+    function lockCuts(){ var keep = s; lockHeight(textEl, function(cb){ for (s = -1; s < steps.length; s++){ draw(); cb(); } }); s = keep; draw(); }
+    onLang.push(function(){ draw(); setPlay(); lockCuts(); });
     var cRO = new ResizeObserver(function(){ draw(); });
     cRO.observe(fig);
     reset();
@@ -1132,8 +1147,11 @@
     }
     playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
     range.addEventListener('input', function(){ stop(); t = +range.value; draw(); });
-    onLang.push(function(){ draw(); setPlayLabel(); });
+    var oaTextEl = document.getElementById('oaText');
+    function lockOa(){ var keep = t; lockHeight(oaTextEl, function(cb){ for (t = 1; t <= cur.ub.length; t++){ draw(); cb(); } }); t = keep; draw(); }
+    onLang.push(function(){ draw(); setPlayLabel(); lockOa(); });
     var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(draw, 120); });
+    lockOa();
 
     draw();
     // Se reproduce sola la primera vez que se ve
@@ -1237,8 +1255,9 @@
         paint();
       });
     });
-    onLang.push(paint);
-    build(); reveal(ROWS.length);
+    function lockOmie(){ var keep = shown; lockHeight(note, function(cb){ [0, 1, 2, 3, ROWS.length].forEach(function(n){ shown = n; paint(); cb(); }); }); shown = keep; paint(); }
+    onLang.push(function(){ paint(); lockOmie(); });
+    build(); reveal(ROWS.length); lockOmie();
     if ('IntersectionObserver' in window && !reduce){
       var omieSeen = false;
       var omieIO = new IntersectionObserver(function(entries){
@@ -1533,7 +1552,9 @@
     playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
     document.getElementById('gStep').addEventListener('click', function(){ stop(); step(); });
     document.getElementById('gReset').addEventListener('click', function(){ stop(); s = -1; render(); });
-    onLang.push(function(){ render(); setPlay(); });
+    function lockGc(){ var keep = s; lockHeight(textEl, function(cb){ for (s = -1; s < STEPS.length; s++){ render(); cb(); } }); s = keep; render(); }
+    onLang.push(function(){ render(); setPlay(); lockGc(); });
+    lockGc();
     render();
     if ('IntersectionObserver' in window && !reduce){
       var gSeen = false;
@@ -1712,8 +1733,11 @@
       });
       if (cur) h += '<circle cx="' + X(cur[0]) + '" cy="' + Y(cur[1]) + '" r="7" fill="#172033" stroke="#fff" stroke-width="2"/>';
       svg.innerHTML = '<title>' + T('Frontera eficiente media-varianza con y sin límite de activos', 'Mean-variance efficient frontier with and without an asset limit') + '</title>' + h;
-      if (!cur) st.textContent = ms < 1200 ? T('12 activos de ejemplo', '12 example assets') : (ms < 3200 ? T('Frontera eficiente de Markowitz', 'Markowitz efficient frontier') : T('La misma frontera con como mucho ' + D.k + ' activos', 'The same frontier with at most ' + D.k + ' assets'));
-      else st.textContent = T('Cartera con ', 'Portfolio with ') + sup.map(function(a){ return 'A' + (a + 1); }).join(', ') + T(': riesgo ', ': risk ') + pct(cur[0], 1) + T(', rentabilidad ', ', return ') + pct(cur[1], 1);
+      var l1, l2 = '';
+      if (!cur) l1 = ms < 1200 ? T('12 activos de ejemplo', '12 example assets') : (ms < 3200 ? T('Frontera eficiente de Markowitz', 'Markowitz efficient frontier') : T('La misma frontera con como mucho ' + D.k + ' activos', 'The same frontier with at most ' + D.k + ' assets'));
+      else { l1 = T('Cartera con ', 'Portfolio with ') + sup.map(function(a){ return 'A' + (a + 1); }).join(', '); l2 = T('riesgo ', 'risk ') + pct(cur[0], 1) + T(' y rentabilidad ', ' and return ') + pct(cur[1], 1); }
+      var html = '<span>' + l1 + '</span><span>' + (l2 || '&nbsp;') + '</span>';
+      if (st.innerHTML !== html) st.innerHTML = html;
     }
     function frame(ts){
       if (t0 === null) t0 = ts;
