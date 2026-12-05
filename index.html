@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Gómez Alonso, optimización matemática y ciencia de datos</title>
+<meta name="description" content="Graduado en Matemáticas. Optimización matemática, investigación operativa, ciencia de datos y software con C++, Gurobi, Python, R y Rust.">
+<meta property="og:title" content="David Gómez Alonso">
+<meta property="og:description" content="Optimización matemática, investigación operativa, ciencia de datos y software.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  :root{
+    --paper:#F2F4F7; --paper-2:#E7EBF0; --ink:#172033; --muted:#566074; --rule:#CDD4DE;
+    --cobalt:#2B59C3; --rose:#C7365A; --ns:#B9C1CD;
+    --c0:#2B59C3; --c1:#E3A21A; --c2:#13896F; --c3:#C7365A;
+    --c4:#6B4BC6; --c5:#3EA3D3; --c6:#7E8C1E; --c7:#D9622B;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:1.125rem; line-height:1.62; font-optical-sizing:auto; -webkit-font-smoothing:antialiased}
+  html[data-lang="es"] [data-l="en"], html[data-lang="en"] [data-l="es"]{display:none !important}
+  a{color:var(--cobalt); text-decoration-thickness:1px; text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:2px solid var(--cobalt); outline-offset:3px; border-radius:2px}
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 28px}
+  .skip{position:absolute; left:-999px; top:8px; background:var(--ink); color:#fff; padding:8px 12px; font-family:var(--sans)}
+  .skip:focus{left:8px}
+
+  /* Header */
+  .top{border-bottom:1px solid var(--rule)}
+  .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px; height:64px; font-family:var(--sans); font-size:.95rem}
+  .brand{font-weight:600; color:var(--ink); text-decoration:none}
+  .nav{display:flex; align-items:center; gap:26px}
+  .nav a{color:var(--muted); text-decoration:none}
+  .nav a:hover{color:var(--ink)}
+  .lang{font:inherit; font-weight:500; color:var(--ink); background:transparent; border:1px solid var(--rule); border-radius:999px; padding:4px 12px; cursor:pointer}
+  .lang:hover{border-color:var(--ink)}
+  @media (max-width:640px){ .nav a.hide-sm{display:none} }
+
+  /* Hero */
+  .hero{padding:72px 0 88px}
+  .hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:56px; align-items:center}
+  h1{font-size:clamp(2.7rem,6.2vw,4.8rem); line-height:1.02; font-weight:700; letter-spacing:-.025em; margin:0 0 28px; font-variation-settings:"opsz" 60}
+  .lede{font-size:1.3rem; line-height:1.55; margin:0 0 20px; max-width:34em}
+  .sub{color:var(--muted); margin:0 0 32px; max-width:34em}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; font-family:var(--sans); font-size:1rem}
+  .btn{display:inline-block; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:500; border:1px solid var(--ink)}
+  .btn.primary{background:var(--ink); color:var(--paper)}
+  .btn.primary:hover{background:var(--cobalt); border-color:var(--cobalt)}
+  .btn.ghost{color:var(--ink)}
+  .btn.ghost:hover{background:var(--paper-2)}
+
+  .graph-fig{margin:0; background:#fff; border:1px solid var(--rule); border-radius:14px; padding:18px 18px 16px}
+  .graph-fig svg{display:block; width:100%; height:auto}
+  .graph-fig .edge{stroke:#B9C1CD; stroke-width:1.2; transition:stroke .2s, stroke-width .2s}
+  .graph-fig .edge.hot{stroke:var(--ink); stroke-width:2}
+  .graph-fig .node{stroke:var(--ink); stroke-width:1.5; fill:#fff; transition:fill .25s ease}
+  .graph-fig .ring{fill:none; stroke:var(--ink); stroke-width:1.5; opacity:0; transition:opacity .2s}
+  .graph-fig .ring.on{opacity:1}
+  .fig-bar{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:12px; font-family:var(--sans); font-size:.92rem}
+  .status{color:var(--ink); font-variant-numeric:tabular-nums}
+  .swatches{display:inline-flex; gap:4px; vertical-align:-2px; margin-left:6px}
+  .swatches i{width:12px; height:12px; border-radius:50%; display:inline-block; border:1px solid rgba(23,32,51,.35)}
+  .again{font:inherit; font-weight:500; background:transparent; color:var(--cobalt); border:1px solid var(--cobalt); border-radius:6px; padding:6px 12px; cursor:pointer; white-space:nowrap}
+  .again:hover{background:var(--cobalt); color:#fff}
+  .graph-fig figcaption{font-family:var(--sans); font-size:.88rem; color:var(--muted); margin-top:10px; line-height:1.45}
+
+  /* Sections */
+  section.block{padding:88px 0; border-top:1px solid var(--rule)}
+  h2{font-size:2.25rem; line-height:1.1; letter-spacing:-.015em; margin:0 0 12px; font-weight:700}
+  .intro{color:var(--muted); max-width:38em; margin:0 0 48px}
+  h3{font-size:1.55rem; line-height:1.2; margin:0 0 14px; font-weight:600; letter-spacing:-.01em}
+
+  /* Projects */
+  .project{display:grid; grid-template-columns:170px minmax(0,1fr) 360px; gap:44px; padding:56px 0; border-top:1px solid var(--rule)}
+  .project:first-of-type{border-top:0; padding-top:8px}
+  .project.wide{grid-template-columns:170px minmax(0,1fr)}
+  .project.wide > .body{max-width:44em}
+  .project.wide > .widget{grid-column:2}
+  .meta{font-family:var(--sans); font-size:.92rem; margin:0}
+  .meta dt{color:var(--muted); margin-top:14px}
+  .meta div:first-child dt{margin-top:0}
+  .meta dd{margin:2px 0 0}
+  .project p{margin:0 0 14px; max-width:36em}
+  .project .tex{margin:18px 0 18px; overflow-x:auto; overflow-y:hidden; font-size:1.02rem}
+  .project .tex-fallback{font-family:var(--serif); font-style:italic}
+  .facts{list-style:none; padding:0; margin:18px 0 0; font-family:var(--sans); font-size:.95rem; max-width:40em}
+  .facts li{padding:9px 0; border-top:1px solid var(--rule); line-height:1.5}
+  .facts li:last-child{border-bottom:1px solid var(--rule)}
+  .facts strong{font-weight:600}
+  .side{margin:0}
+  .side figcaption, .w-note{font-family:var(--sans); font-size:.86rem; color:var(--muted); margin-top:10px; line-height:1.45}
+
+  /* Interactive widgets */
+  .widget{background:#fff; border:1px solid var(--rule); border-radius:12px; padding:20px 22px 18px; margin:0; min-width:0}
+  .w-controls{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; font-family:var(--sans); font-size:.92rem; margin-bottom:14px}
+  .seg{display:inline-flex; border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+  .seg button{font:inherit; background:transparent; border:0; padding:6px 12px; cursor:pointer; color:var(--muted)}
+  .seg button + button{border-left:1px solid var(--rule)}
+  .seg button:hover{color:var(--ink); background:var(--paper)}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:#fff}
+  .slider{display:inline-flex; align-items:center; gap:10px; flex:1 1 220px; color:var(--muted)}
+  .slider input{flex:1; accent-color:var(--cobalt); min-width:120px}
+  .widget svg{display:block; width:100%; height:auto}
+  .readout{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; font-family:var(--sans); font-size:.86rem; border-top:1px solid var(--rule); padding-top:12px; margin:8px 0 0}
+  .readout dt{color:var(--muted)}
+  .readout dd{margin:2px 0 0; font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums}
+  .readout .ub{color:var(--rose)} .readout .lb{color:var(--cobalt)}
+  .support{border-top:1px solid var(--rule); margin-top:14px; padding-top:14px}
+  .grid500{display:grid; grid-template-columns:repeat(50,1fr); gap:2px; margin:0 0 10px; max-width:640px}
+  .grid500 i{aspect-ratio:1; background:var(--paper-2); border-radius:1px; transition:background .35s}
+  .support p{font-family:var(--sans); font-size:.92rem; margin:0; max-width:52em}
+
+  .w-step{font-family:var(--sans); font-size:.88rem; color:var(--muted)}
+  .w-title{font-family:var(--sans); font-weight:600; font-size:1rem; margin:0 0 10px !important}
+  .dots{display:grid; gap:2px; font-family:var(--sans); font-size:.86rem}
+  .drow{display:grid; grid-template-columns:minmax(0,270px) minmax(0,1fr) 128px; gap:14px; align-items:center; padding:3px 0; opacity:0; transform:translateY(4px); transition:opacity .35s ease, transform .35s ease}
+  .drow.on{opacity:1; transform:none}
+  .drow .lab{line-height:1.25}
+  .drow.ref .lab{font-weight:600}
+  .dtrack{position:relative; height:22px; background:linear-gradient(var(--paper-2),var(--paper-2)) center/100% 1px no-repeat}
+  .dref{position:absolute; top:-3px; bottom:-3px; width:0; border-left:1.5px dashed var(--ink); opacity:0; transition:opacity .4s, left .5s ease}
+  .dots.has-ref .dref{opacity:.55}
+  .dlink{position:absolute; top:50%; height:3px; margin-top:-1.5px; border-radius:2px; transition:left .5s ease, width .5s ease}
+  .ddot{position:absolute; top:50%; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(23,32,51,.25); transition:left .5s ease}
+  .better .ddot, .better .dlink{background:var(--cobalt)}
+  .ns .ddot, .ns .dlink{background:var(--ns)}
+  .worse .ddot, .worse .dlink{background:var(--rose)}
+  .ref .ddot{background:var(--ink)}
+  .dval{font-variant-numeric:tabular-nums; line-height:1.2; white-space:nowrap}
+  .dval b{font-weight:600}
+  .dval span{display:block; color:var(--muted); font-size:.78rem}
+  .daxis .dtrack{background:none; height:18px; border-top:1px solid var(--rule)}
+  .daxis .tick{position:absolute; top:3px; transform:translateX(-50%); color:var(--muted); font-size:.76rem; font-variant-numeric:tabular-nums}
+  .daxis .unit{color:var(--muted); font-size:.76rem}
+  #hourly{margin-top:4px}
+  .speedfig{margin-top:28px; max-width:440px}
+  .tour-screen{position:relative; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--paper)}
+  .tour-screen img{display:block; width:100%; height:auto}
+  .tour-screen .shot{animation:shotIn .35s ease}
+  @keyframes shotIn{from{opacity:.2}to{opacity:1}}
+  .spot{position:absolute; border:2px solid transparent; border-radius:8px; background:transparent; padding:0; cursor:pointer}
+  .spot:hover, .spot.sel{border-color:var(--c1); background:rgba(227,162,26,.08)}
+  .spot .mk{position:absolute; top:-12px; right:-12px; width:24px; height:24px; border-radius:50%; background:var(--c1); color:var(--ink); font:600 12px/24px var(--sans); text-align:center; box-shadow:0 0 0 2px #fff}
+  .spot.sel .mk{background:var(--ink); color:#fff}
+  .spot.nav::after{content:""; position:absolute; inset:-5px; border-radius:11px; border:2px solid var(--c1); animation:spotPulse 1.8s ease-out infinite; pointer-events:none}
+  @keyframes spotPulse{0%{opacity:.9; transform:scale(1)}100%{opacity:0; transform:scale(1.05)}}
+  .tour-chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; font-family:var(--sans); font-size:.88rem}
+  .tour-chips button{font:inherit; display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--ink); border:1px solid var(--rule); border-radius:999px; padding:5px 12px 5px 5px; cursor:pointer}
+  .tour-chips button i{font-style:normal; width:22px; height:22px; border-radius:50%; background:var(--c1); display:grid; place-items:center; font-weight:600; font-size:.78rem}
+  .tour-chips button[aria-pressed="true"]{border-color:var(--ink)}
+  .tour-chips button[aria-pressed="true"] i{background:var(--ink); color:#fff}
+  .tour-note{font-family:var(--sans); margin-top:14px; min-height:6.5em}
+  .tour-note h4{font-size:1.05rem; margin:0 0 4px; font-weight:600}
+  .tour-note p{font-size:.95rem; line-height:1.5; margin:0 0 8px; max-width:none}
+  .tour-note .go{font:inherit; font-size:.9rem; font-weight:500; background:var(--ink); color:#fff; border:0; border-radius:6px; padding:7px 14px; cursor:pointer}
+  .tour-note .go:hover{background:var(--cobalt)}
+  .tour-note .tree{margin-top:6px; max-width:420px}
+  @media (prefers-reduced-motion:reduce){ .spot.nav::after, .tour-screen .shot{animation:none} }
+  .cfig{height:330px}
+  .phases{list-style:none; counter-reset:ph; display:flex; flex-wrap:wrap; gap:8px 22px; padding:0; margin:0 0 6px; font-family:var(--sans); font-size:.9rem; color:var(--muted)}
+  .phases li{counter-increment:ph; display:flex; align-items:center; gap:8px; transition:color .3s}
+  .phases li::before{content:counter(ph); width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-weight:600; font-size:.8rem; color:var(--muted); border:1.5px solid var(--rule); background:#fff; transition:all .3s}
+  .phases li b{font-weight:600}
+  .phases li.on{color:var(--ink)}
+  .phases li.on::before, .phases li.done::before{background:var(--dot); border-color:var(--dot); color:#fff}
+  #gSvg{max-height:440px}
+  .gsw{display:inline-block; width:.85em; height:.85em; border-radius:50%; vertical-align:-1px; border:1px solid rgba(23,32,51,.35)}
+  .c-text{font-family:var(--sans); font-size:.95rem; line-height:1.5; min-height:4.5em; margin:12px 0 0 !important; max-width:none !important}
+  .again:disabled{opacity:.4; cursor:default}
+  .again:disabled:hover{background:transparent; color:var(--cobalt)}
+  .hleg{border-top:0; padding-top:0; margin:0 0 10px}
+  .hfig{position:relative; height:300px; touch-action:pan-y}
+  .hfig svg{position:absolute; inset:0; width:100%; height:100%; cursor:crosshair}
+  @media (prefers-reduced-motion:reduce){ .drow, .dref, .dlink, .ddot{transition:none} }
+  .widget .w-note{margin:12px 0 0; max-width:none}
+  .seg button{white-space:nowrap}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--sans); font-size:.82rem; color:var(--muted); margin-top:14px; padding-top:12px; border-top:1px solid var(--rule)}
+  .legend i{display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-1px; margin-right:6px}
+  @media (prefers-reduced-motion:reduce){ .grid500 i{transition:none} }
+
+  .speed{font-family:var(--sans); font-size:.88rem; display:grid; gap:10px}
+  .speed .bar-label{display:flex; justify-content:space-between; gap:10px}
+  .speed .bar-label b{font-weight:600; font-variant-numeric:tabular-nums}
+  .speed .bar-track{height:12px; background:var(--paper-2); border-radius:2px; position:relative}
+  .speed .bar-fill{position:absolute; top:0; bottom:0; left:0; border-radius:2px}
+  .tree{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:.8rem; line-height:1.55; background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:12px 14px; margin:18px 0 0; overflow-x:auto; color:var(--ink)}
+
+  /* Pipeline */
+  .pipeline{list-style:none; counter-reset:step; padding:0; margin:0; font-family:var(--sans); font-size:.95rem}
+  .pipeline li{position:relative; padding:0 0 22px 46px; counter-increment:step}
+  .pipeline li::before{content:counter(step); position:absolute; left:0; top:-2px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:600; color:#fff; background:var(--dot)}
+  .pipeline li::after{content:""; position:absolute; left:14.5px; top:32px; bottom:4px; width:1px; background:var(--rule)}
+  .pipeline li:last-child{padding-bottom:0}
+  .pipeline li:last-child::after{display:none}
+  .pipeline b{display:block; font-weight:600}
+  .pipeline span{color:var(--muted)}
+
+  /* Thesis */
+  .thesis{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:64px; align-items:start}
+  .thesis-title{font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.15; font-weight:600; font-style:italic; margin:0 0 24px; letter-spacing:-.01em}
+  .thesis p{max-width:36em; margin:0 0 16px}
+  .card{background:#fff; border:1px solid var(--rule); border-radius:10px; padding:24px 26px; font-family:var(--sans); font-size:.95rem}
+  .card dl{margin:0 0 22px}
+  .card dt{color:var(--muted); margin-top:12px}
+  .card dt:first-child{margin-top:0}
+  .card dd{margin:2px 0 0}
+  .card .actions{flex-direction:column; align-items:flex-start}
+  .card .note{color:var(--muted); font-size:.84rem; margin:12px 0 0; line-height:1.45}
+
+  /* Skills */
+  .skills{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px}
+  .skills h3{font-size:1.25rem}
+  .skills p{margin:0; max-width:30em}
+
+  /* Contact */
+  .contact{padding:96px 0 72px; border-top:1px solid var(--rule)}
+  .contact p{max-width:34em; font-size:1.25rem; margin:0 0 28px}
+  footer{font-family:var(--sans); font-size:.85rem; color:var(--muted); padding:28px 0 40px}
+
+  @media (max-width:980px){
+    .project, .project.wide{grid-template-columns:minmax(0,1fr) 320px; gap:28px 32px}
+    .project.wide{grid-template-columns:minmax(0,1fr)}
+    .project.wide > .widget{grid-column:1}
+    .project .meta{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px 28px}
+    .project .meta dt{margin-top:0}
+    .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .hero{padding:48px 0 64px}
+    .hero .wrap, .thesis{grid-template-columns:1fr; gap:40px}
+    .project{grid-template-columns:1fr}
+    section.block{padding:64px 0}
+  }
+  @media (max-width:640px){
+    .skills{grid-template-columns:1fr; gap:28px}
+    .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid500{grid-template-columns:repeat(25,1fr)}
+    .drow{grid-template-columns:minmax(0,1fr) 104px; gap:2px 10px; padding:5px 0}
+    .drow .lab{grid-column:1 / -1}
+    .daxis .unit{display:none}
+    .daxis .tick:nth-child(even){display:none}
+    .hfig{height:250px}
+    .cfig{height:270px}
+    .spot .mk{width:20px; height:20px; font-size:11px; line-height:20px; top:-10px; right:-10px}
+    #tourTabs{display:grid; grid-template-columns:repeat(3,1fr); width:100%}
+    #tourTabs button{white-space:normal; line-height:1.25; padding:6px}
+    .c-text{min-height:7.5em}
+    .widget{padding:16px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){ .graph-fig .node, .graph-fig .edge, .graph-fig .ring{transition:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">David Gómez Alonso</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#proyectos" class="hide-sm"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></a>
+      <a href="#tfg" class="hide-sm"><span data-l="es">TFG</span><span data-l="en">Thesis</span></a>
+      <a href="#contacto"><span data-l="es">Contacto</span><span data-l="en">Contact</span></a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>David Gómez&nbsp;Alonso</h1>
+        <p class="lede" data-l="es">Graduado en Matemáticas por la Universidad de Sevilla. Trabajo en optimización matemática, investigación operativa y ciencia de datos: plantear el modelo, demostrar lo que haga falta y escribir el código que lo resuelve.</p>
+        <p class="lede" data-l="en">Mathematics graduate from the University of Seville. I work on mathematical optimization, operations research and data science: setting up the model, proving what needs proving and writing the code that solves it.</p>
+        <p class="sub" data-l="es">C++ y Gurobi para los modelos de optimización, Python y R para los datos y la predicción, y Rust cuando hace falta una aplicación rápida.</p>
+        <p class="sub" data-l="en">C++ and Gurobi for optimization models, Python and R for data and forecasting, and Rust when an application needs to be fast.</p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos"><span data-l="es">Ver proyectos</span><span data-l="en">See projects</span></a>
+          <a class="btn ghost" href="https://github.com/DavidGomezAlonso">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/david-gomez-alonso">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="graph-fig" aria-labelledby="graphCap">
+        <svg id="graph" viewBox="0 0 520 420" role="img" aria-labelledby="graphTitle">
+          <title id="graphTitle">Grafo aleatorio coloreado con DSATUR</title>
+        </svg>
+        <div class="fig-bar">
+          <span class="status" id="status" aria-live="polite"></span>
+          <button class="again" id="againBtn" type="button"><span data-l="es">Otro grafo</span><span data-l="en">New graph</span></button>
+        </div>
+        <figcaption id="graphCap">
+          <span data-l="es">DSATUR, la heurística de partida de mi proyecto de coloración de grafos. Elige siempre el vértice con más colores distintos entre sus vecinos y le da el menor color libre.</span>
+          <span data-l="en">DSATUR, the starting heuristic of my graph coloring project. It always picks the vertex whose neighbors use the most distinct colors and gives it the smallest free color.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="proyectos" aria-labelledby="projTitle">
+    <div class="wrap">
+      <h2 id="projTitle"><span data-l="es">Proyectos</span><span data-l="en">Projects</span></h2>
+      <p class="intro" data-l="es">Una cartera con un número máximo de activos, el precio de la electricidad de mañana, el número mínimo de colores de un grafo y una aplicación de escritorio para ordenar fotos.</p>
+      <p class="intro" data-l="en">A portfolio with a maximum number of assets, tomorrow's electricity price, the minimum number of colors of a graph and a desktop app for organizing photos.</p>
+
+      <!-- ===================== Outer Approximation ===================== -->
+      <article class="project wide">
+        <dl class="meta">
+          <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>C++20, Gurobi</dd></div>
+          <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><a href="https://github.com/DavidGomezAlonso/Outer-Approximation">Outer-Approximation</a></dd></div>
+          <div><dt><span data-l="es">Contexto</span><span data-l="en">Context</span></dt><dd><a href="#tfg"><span data-l="es">Trabajo fin de grado</span><span data-l="en">Bachelor's thesis</span></a></dd></div>
+        </dl>
+        <div class="body">
+          <h3><span data-l="es">Carteras dispersas por aproximación exterior</span><span data-l="en">Sparse portfolios by outer approximation</span></h3>
+          <p data-l="es">Elegir la mejor cartera de Markowitz cuando solo se pueden incluir <i>k</i> activos y hay límites lineales sobre cada inversión. El problema es NP-duro; se reescribe como una regresión regularizada (Bertsimas y Cory-Wright) y se resuelve con el esquema de aproximación exterior de Duran y Grossmann.</p>
+          <p data-l="en">Choosing the best Markowitz portfolio when only <i>k</i> assets may be held and every position has linear limits. The problem is NP-hard; it is rewritten as a regularized regression (Bertsimas and Cory-Wright) and solved with the outer approximation scheme of Duran and Grossmann.</p>
+          <div class="tex" data-l="es" data-tex="\min_{x\in\mathbb{R}^n}\ \tfrac12\lVert Xx-y\rVert^2+\tfrac{1}{2\gamma}\lVert x\rVert^2+d^\top x\quad\text{s.a.}\quad l\le Ax\le u,\ \ e^\top x=1,\ \ \lVert x\rVert_0\le k"><span class="tex-fallback">min ½‖Xx − y‖² + (1/2γ)‖x‖² + dᵀx, s.a. l ≤ Ax ≤ u, eᵀx = 1, ‖x‖₀ ≤ k</span></div>
+          <div class="tex" data-l="en" data-tex="\min_{x\in\mathbb{R}^n}\ \tfrac12\lVert Xx-y\rVert^2+\tfrac{1}{2\gamma}\lVert x\rVert^2+d^\top x\quad\text{s.t.}\quad l\le Ax\le u,\ \ e^\top x=1,\ \ \lVert x\rVert_0\le k"><span class="tex-fallback">min ½‖Xx − y‖² + (1/2γ)‖x‖² + dᵀx, s.t. l ≤ Ax ≤ u, eᵀx = 1, ‖x‖₀ ≤ k</span></div>
+          <p data-l="es">En cada iteración se resuelve el dual continuo para el soporte fijado, que da una cota superior <i>f(z)</i> y un subgradiente; el corte se añade al problema maestro MILP, que da la cota inferior <i>θ</i>. Cuando las dos cotas se tocan, el óptimo está demostrado. Abajo, primero un ejemplo sencillo para ver cómo se construyen los cortes y después la ejecución real del TFG con 500 activos del S&amp;P&nbsp;500 y <i>k</i>&nbsp;=&nbsp;10.</p>
+          <p data-l="en">Each iteration solves the continuous dual for the current support, which gives an upper bound <i>f(z)</i> and a subgradient; the cut goes into the master MILP, which gives the lower bound <i>θ</i>. When the two bounds meet, optimality is proven. Below, first a simple example showing how the cuts are built, then the actual run from the thesis with 500 assets of the S&amp;P&nbsp;500 and <i>k</i>&nbsp;=&nbsp;10.</p>
+        </div>
+
+        <figure class="widget" id="cuts">
+          <p class="w-title"><span data-l="es">Cómo funciona: los cortes, paso a paso</span><span data-l="en">How it works: the cuts, step by step</span></p>
+          <div class="w-controls">
+            <button type="button" class="again" id="cPlay"><span data-l="es">Reproducir</span><span data-l="en">Play</span></button>
+            <button type="button" class="again" id="cStep"><span data-l="es">Paso siguiente</span><span data-l="en">Next step</span></button>
+            <button type="button" class="again" id="cReset"><span data-l="es">Reiniciar</span><span data-l="en">Reset</span></button>
+            <span class="w-step"><span data-l="es">Haz clic en una z del eje para empezar desde ahí.</span><span data-l="en">Click a z on the axis to start from there.</span></span>
+          </div>
+          <div class="legend hleg">
+            <span><i style="background:#9AA4B4"></i><span data-l="es">f(z), el problema real (el algoritmo no lo ve entero)</span><span data-l="en">f(z), the real problem (the algorithm never sees all of it)</span></span>
+            <span><i style="background:var(--cobalt)"></i><span data-l="es">Cortes y modelo lineal del maestro</span><span data-l="en">Cuts and the master's linear model</span></span>
+            <span><i style="background:var(--rose)"></i><span data-l="es">Puntos evaluados</span><span data-l="en">Evaluated points</span></span>
+          </div>
+          <div class="hfig cfig" id="cFig"><svg id="cSvg" role="img" aria-labelledby="cT"><title id="cT">Aproximación exterior en una dimensión</title></svg></div>
+          <dl class="readout">
+            <div><dt><span data-l="es">Iteración</span><span data-l="en">Iteration</span></dt><dd id="cIt">0</dd></div>
+            <div><dt><span data-l="es">Cota superior</span><span data-l="en">Upper bound</span></dt><dd class="ub" id="cUb">∞</dd></div>
+            <div><dt><span data-l="es">Cota inferior θ</span><span data-l="en">Lower bound θ</span></dt><dd class="lb" id="cLb">−∞</dd></div>
+            <div><dt>Gap</dt><dd id="cGap">∞</dd></div>
+          </dl>
+          <p class="c-text" id="cText" aria-live="polite"></p>
+          <figcaption class="w-note"><span data-l="es">Ejemplo de una dimensión para ver la idea. En el TFG, z es un vector binario de 500 componentes (qué activos entran), f(z) se obtiene resolviendo un problema dual continuo y cada corte es un hiperplano en ese espacio.</span><span data-l="en">A one-dimensional example to show the idea. In the thesis, z is a binary vector with 500 components (which assets are in), f(z) comes from solving a continuous dual problem and each cut is a hyperplane in that space.</span></figcaption>
+        </figure>
+
+        <figure class="widget" id="oa">
+          <p class="w-title"><span data-l="es">La ejecución real del TFG: 500 activos y k = 10</span><span data-l="en">The actual run from the thesis: 500 assets and k = 10</span></p>
+          <div class="w-controls">
+            <div class="seg" role="group" aria-label="γ">
+              <button type="button" data-g="10" aria-pressed="true">γ = 10</button>
+              <button type="button" data-g="4.48" aria-pressed="false">γ = <span class="num-448">4,48</span></button>
+            </div>
+            <button type="button" class="again" id="oaPlay"><span data-l="es">Reproducir</span><span data-l="en">Play</span></button>
+            <label class="slider"><span data-l="es">Iteración</span><span data-l="en">Iteration</span><input type="range" id="oaRange" min="1" max="33" value="33" step="1"></label>
+          </div>
+          <svg id="oaChart" viewBox="0 0 640 270" role="img" aria-labelledby="oaChartT"><title id="oaChartT">Cotas superior e inferior por iteración</title></svg>
+          <dl class="readout" aria-live="polite">
+            <div><dt><span data-l="es">Iteración</span><span data-l="en">Iteration</span></dt><dd id="rIt"></dd></div>
+            <div><dt><span data-l="es">Cota superior f(z)</span><span data-l="en">Upper bound f(z)</span></dt><dd class="ub" id="rUb"></dd></div>
+            <div><dt><span data-l="es">Cota inferior θ</span><span data-l="en">Lower bound θ</span></dt><dd class="lb" id="rLb"></dd></div>
+            <div><dt>Gap f(z) − θ</dt><dd id="rGap"></dd></div>
+          </dl>
+          <div class="support">
+            <div class="grid500" id="oaGrid" aria-hidden="true"></div>
+            <p id="oaText"></p>
+          </div>
+          <figcaption class="w-note"><span data-l="es">Valores del capítulo 4 del TFG. Cada casilla es un activo; las coloreadas forman la cartera y su tono indica el peso (pasa el ratón para verlo).</span><span data-l="en">Values from chapter 4 of the thesis. Each cell is an asset; the colored ones make up the portfolio and their shade shows the weight (hover to see it).</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- ===================== OMIE ===================== -->
+      <article class="project wide">
+        <dl class="meta">
+          <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>R</dd></div>
+          <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><a href="https://github.com/DavidGomezAlonso/omie-price-forecasting">omie-price-forecasting</a></dd></div>
+          <div><dt><span data-l="es">Datos</span><span data-l="en">Data</span></dt><dd><a href="https://www.omie.es">OMIE</a></dd></div>
+        </dl>
+        <div class="body">
+          <h3><span data-l="es">Predicción del precio de la luz en el mercado ibérico</span><span data-l="en">Day-ahead electricity price forecasting for the Iberian market</span></h3>
+          <p data-l="es">Un flujo en R que descarga los precios del mercado diario de OMIE, ajusta un modelo para cada uno de los 96 cuartos de hora y predice los 96 precios de mañana. Cada día se describe con los 672 precios de los siete días anteriores.</p>
+          <p data-l="en">An R pipeline that downloads OMIE day-ahead market prices, fits a model for each of the 96 quarter-hours and forecasts tomorrow's 96 prices. Each day is described by the 672 prices of the previous seven days.</p>
+          <p data-l="es">Compara 16 modelos y combinaciones (LASSO con calendario e histórico, XGBoost, una red neuronal escrita en R base y varios promedios) con dos referencias: el precio de ayer y el LEAR-LASSO, el modelo de referencia de la literatura. Cada diferencia pasa un test de Diebold-Mariano.</p>
+          <p data-l="en">It compares 16 models and combinations (LASSO with calendar and history, XGBoost, a neural network written in base R and several averages) against two benchmarks: yesterday's price and LEAR-LASSO, the reference model in the literature. Every difference goes through a Diebold-Mariano test.</p>
+        </div>
+
+        <figure class="widget" id="omie">
+          <div class="w-controls">
+            <button type="button" class="again" id="omiePlay"><span data-l="es">Repetir</span><span data-l="en">Replay</span></button>
+            <div class="seg" role="group" aria-label="Métrica" id="omieMetric">
+              <button type="button" data-m="mae" aria-pressed="true">MAE</button>
+              <button type="button" data-m="rmse" aria-pressed="false">RMSE</button>
+            </div>
+            <span class="w-step" id="omieStep" aria-live="polite"></span>
+          </div>
+          <div class="dots" id="omieDots"></div>
+          <div class="legend">
+            <span><i style="background:var(--cobalt)"></i><span data-l="es">Mejor que el LEAR-LASSO (p &lt; 0,05)</span><span data-l="en">Better than LEAR-LASSO (p &lt; 0.05)</span></span>
+            <span><i style="background:var(--ns)"></i><span data-l="es">Diferencia no significativa</span><span data-l="en">Difference not significant</span></span>
+            <span><i style="background:var(--rose)"></i><span data-l="es">Peor (p &lt; 0,05)</span><span data-l="en">Worse (p &lt; 0.05)</span></span>
+            <span><i style="background:var(--ink)"></i><span data-l="es">LEAR-LASSO, línea de referencia</span><span data-l="en">LEAR-LASSO, reference line</span></span>
+          </div>
+          <p class="w-note" id="omieNote" aria-live="polite"></p>
+          <p class="w-note"><span data-l="es">Red+ es la red neuronal con la búsqueda de hiperparámetros ampliada; «histórico» añade al entrenamiento los precios horarios de 2024 a septiembre de 2025. El test y los porcentajes se calculan sobre el MAE diario.</span><span data-l="en">Net+ is the neural network with the wider hyperparameter search; "history" adds the hourly prices from 2024 to September 2025 to training. The test and the percentages are computed on the daily MAE.</span></p>
+        </figure>
+
+        <figure class="widget" id="hourly">
+          <p class="w-title"><span data-l="es">Dónde gana la red: error a lo largo del día</span><span data-l="en">Where the network wins: error across the day</span></p>
+          <div class="legend hleg">
+            <span><i style="background:#172033"></i>LEAR-LASSO</span>
+            <span><i style="background:#6B4BC6"></i><span data-l="es">50/50 LASSO y red+ con histórico</span><span data-l="en">50/50 LASSO and net+ with history</span></span>
+            <span><i style="background:#2B59C3"></i><span data-l="es">Red+ con histórico horario</span><span data-l="en">Net+ with hourly history</span></span>
+            <span><i style="background:rgba(43,89,195,.25)"></i><span data-l="es">Ventaja de la red</span><span data-l="en">Network's advantage</span></span>
+          </div>
+          <div class="hfig" id="hFig"><svg id="hSvg" role="img" aria-labelledby="hT"><title id="hT">Error medio absoluto por cuarto de hora</title></svg></div>
+          <dl class="readout" id="hRead" aria-live="polite">
+            <div><dt><span data-l="es">Tramo</span><span data-l="en">Slot</span></dt><dd id="hSlot"></dd></div>
+            <div><dt>LEAR-LASSO</dt><dd id="hLear"></dd></div>
+            <div><dt><span data-l="es">Red+ con histórico</span><span data-l="en">Net+ with history</span></dt><dd class="lb" id="hDnn"></dd></div>
+            <div><dt><span data-l="es">Diferencia</span><span data-l="en">Difference</span></dt><dd id="hDiff"></dd></div>
+          </dl>
+          <p class="w-note" data-l="es">Casi toda la ventaja de la red está en las horas centrales del día: entre las 12 y las 16 h su error es unos 6 €/MWh menor que el del LEAR-LASSO, mientras que de madrugada los dos aciertan casi igual. Pasa el ratón o el dedo por la gráfica para ver cada cuarto de hora.</p>
+          <p class="w-note" data-l="en">Almost all of the network's advantage sits in the middle of the day: between 12:00 and 16:00 its error is about 6 €/MWh lower than LEAR-LASSO's, while overnight both are almost equally accurate. Move the pointer or your finger over the chart to read each quarter-hour.</p>
+          <figcaption class="w-note"><span data-l="es">Curvas leídas de las gráficas de R del proyecto, por lo que son aproximadas: la media de la red y la de la combinación coinciden con su MAE global con menos de 0,1 €/MWh de diferencia. Por encima de 45 €/MWh la curva del LEAR-LASSO quedaba tapada por la leyenda del original y se dibuja discontinua.</span><span data-l="en">Curves read off the project's R charts, so they are approximate: the averages of the network and the combination match their overall MAE to within 0.1 €/MWh. Above 45 €/MWh the LEAR-LASSO curve was hidden by the original chart's legend and is drawn dashed.</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- ===================== Graph coloring ===================== -->
+      <article class="project wide">
+        <dl class="meta">
+          <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>Python, Numba, Gurobi</dd></div>
+          <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><a href="https://github.com/DavidGomezAlonso/Graph-Coloring">Graph-Coloring</a></dd></div>
+        </dl>
+        <div class="body">
+          <h3><span data-l="es">Coloración de grafos: heurística, búsqueda tabú y modelo exacto</span><span data-l="en">Graph coloring: heuristic, tabu search and exact model</span></h3>
+          <p data-l="es">Colorear los vértices de un grafo sin que dos vecinos compartan color y con el menor número de colores posible. El proyecto encadena tres métodos, cada uno partiendo de la mejor solución del anterior, sobre instancias de hasta 1.000 vértices y casi 450.000 aristas: DSATUR da una coloración válida en un instante, TabuCol intenta quitarle colores uno a uno y un modelo entero en Gurobi mejora el resultado o certifica que es óptimo.</p>
+          <p data-l="en">Coloring the vertices of a graph so that no two neighbors share a color, using as few colors as possible. The project chains three methods, each starting from the best solution of the previous one, on instances of up to 1,000 vertices and almost 450,000 edges: DSATUR gives a valid coloring instantly, TabuCol tries to remove colors one at a time and an integer model in Gurobi either improves the result or certifies that it is optimal.</p>
+          <p data-l="es">La búsqueda tabú está compilada con Numba sobre el grafo en formato CSR y evalúa cada movimiento de forma incremental. El modelo entero rompe simetrías y arranca desde la coloración heurística.</p>
+          <p data-l="en">The tabu search is compiled with Numba over the graph in CSR form and evaluates each move incrementally. The integer model breaks symmetries and is warm-started from the heuristic coloring.</p>
+        </div>
+
+        <figure class="widget" id="gc">
+          <p class="w-title"><span data-l="es">De DSATUR al óptimo, en un grafo pequeño</span><span data-l="en">From DSATUR to the optimum, on a small graph</span></p>
+          <div class="w-controls">
+            <button type="button" class="again" id="gPlay"><span data-l="es">Reproducir</span><span data-l="en">Play</span></button>
+            <button type="button" class="again" id="gStep"><span data-l="es">Paso siguiente</span><span data-l="en">Next step</span></button>
+            <button type="button" class="again" id="gReset"><span data-l="es">Reiniciar</span><span data-l="en">Reset</span></button>
+          </div>
+          <ol class="phases" id="gPhases">
+            <li data-p="0" style="--dot:var(--c1)"><b>DSATUR</b></li>
+            <li data-p="1" style="--dot:var(--c2)"><b>TabuCol</b></li>
+            <li data-p="2" style="--dot:var(--c0)"><b><span data-l="es">Certificado</span><span data-l="en">Certificate</span></b></li>
+          </ol>
+          <svg id="gSvg" viewBox="20 10 560 345" role="img" aria-labelledby="gT"><title id="gT">Coloración de un grafo de 16 vértices</title></svg>
+          <dl class="readout">
+            <div><dt><span data-l="es">Colores</span><span data-l="en">Colors</span></dt><dd id="gCol">0</dd></div>
+            <div><dt><span data-l="es">Aristas en conflicto</span><span data-l="en">Conflicting edges</span></dt><dd class="ub" id="gConf">0</dd></div>
+            <div><dt><span data-l="es">Movimientos tabú</span><span data-l="en">Tabu moves</span></dt><dd id="gMoves">0</dd></div>
+            <div><dt><span data-l="es">Mínimo demostrado</span><span data-l="en">Proven minimum</span></dt><dd class="lb" id="gMin">–</dd></div>
+          </dl>
+          <p class="c-text" id="gText" aria-live="polite"></p>
+          <figcaption class="w-note"><span data-l="es">Ejecución real de DSATUR y de una búsqueda tabú con semilla fija sobre un grafo de ejemplo. En instancias grandes no hay un clique tan evidente y la garantía de optimalidad la da el modelo entero en Gurobi.</span><span data-l="en">A real run of DSATUR and of a seeded tabu search on an example graph. On large instances there is no such obvious clique, and the optimality guarantee comes from the integer model in Gurobi.</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- ===================== OrdenApp ===================== -->
+      <article class="project wide">
+        <dl class="meta">
+          <div><dt><span data-l="es">Lenguaje</span><span data-l="en">Language</span></dt><dd>Rust, Tauri 2, JavaScript</dd></div>
+          <div><dt><span data-l="es">IA</span><span data-l="en">AI</span></dt><dd>ONNX <span data-l="es">en local</span><span data-l="en">on device</span></dd></div>
+          <div><dt><span data-l="es">Plataformas</span><span data-l="en">Platforms</span></dt><dd>Windows, macOS, Linux</dd></div>
+          <div><dt><span data-l="es">Código</span><span data-l="en">Code</span></dt><dd><span data-l="es">Privado</span><span data-l="en">Private</span></dd></div>
+        </dl>
+        <div class="body">
+          <h3><span data-l="es">OrdenApp: una aplicación de escritorio para tus fotos</span><span data-l="en">OrdenApp: a desktop app for your photos</span></h3>
+          <p data-l="es">Una aplicación completa, de la idea al instalador. Lee miles de fotos y vídeos, reconstruye los viajes a partir de fechas y lugares, enseña las fotos en un mapa y propone qué borrar (repetidas, capturas, fotos movidas) sin que ninguna foto salga del ordenador.</p>
+          <p data-l="en">A complete application, from idea to installer. It reads thousands of photos and videos, rebuilds trips from dates and places, shows the photos on a map and suggests what to delete (duplicates, screenshots, blurry shots) without a single photo leaving the computer.</p>
+          <p data-l="es">Empezó en Python y la reescribí en Rust, unas 6.000 líneas, con la misma interfaz y los mismos ajustes: quien la usaba puede cambiar de versión sin notar nada más que la velocidad.</p>
+          <p data-l="en">It started in Python and I rewrote it in Rust, about 6,000 lines, keeping the same interface and settings: existing users can switch versions and notice nothing but the speed.</p>
+          <ul class="facts">
+            <li data-l="es"><strong>Rendimiento.</strong> En las fotos HEIC lee la miniatura de 320 px que guarda el iPhone en vez de abrir 12 megapíxeles, reparte el trabajo entre los núcleos y recuerda lo ya analizado, así que al volver a abrirla solo mira lo nuevo.</li>
+            <li data-l="en"><strong>Performance.</strong> For HEIC photos it reads the 320 px thumbnail the iPhone stores instead of decoding 12 megapixels, spreads the work across cores and remembers what it already analyzed, so reopening it only looks at new files.</li>
+            <li data-l="es"><strong>IA dentro del programa.</strong> Dos modelos ONNX, MobileNetV2 para reconocer escenas y UltraFace para contar caras, ejecutados en Rust y sin internet.</li>
+            <li data-l="en"><strong>AI inside the app.</strong> Two ONNX models, MobileNetV2 to recognize scenes and UltraFace to count faces, run in Rust with no internet connection.</li>
+            <li data-l="es"><strong>Visión por computador propia.</strong> Una huella perceptiva de 256 bits con distancia de Hamming encuentra repetidas aunque estén recomprimidas o recortadas; la varianza de la laplaciana por zonas y la dirección del gradiente distinguen una foto movida de una desenfocada.</li>
+            <li data-l="en"><strong>Hand-written computer vision.</strong> A 256-bit perceptual hash with Hamming distance finds duplicates even when recompressed or cropped; per-region Laplacian variance and gradient direction tell a shaken photo from an out-of-focus one.</li>
+            <li data-l="es"><strong>Geografía sin conexión.</strong> Geocodificación inversa con una rejilla de 1° sobre una lista de ciudades incluida en el programa; un viaje son los días seguidos fuera de casa.</li>
+            <li data-l="en"><strong>Offline geography.</strong> Reverse geocoding with a 1° grid over a bundled list of cities; a trip is a run of consecutive days away from home.</li>
+            <li data-l="es"><strong>Pensada para no perder nada.</strong> Las fotos con personas y las favoritas nunca se proponen para borrar, lo dudoso sale sin marcar y todo va a la papelera.</li>
+            <li data-l="en"><strong>Built so nothing gets lost.</strong> Photos with people and favorites are never suggested for deletion, uncertain cases come unticked and everything goes to the recycle bin.</li>
+            <li data-l="es"><strong>Producto terminado.</strong> Instaladores para Windows (NSIS y MSI) con FFmpeg incluido para los vídeos de iPhone y fotos en movimiento.</li>
+            <li data-l="en"><strong>A finished product.</strong> Windows installers (NSIS and MSI) bundling FFmpeg for iPhone videos and Live Photos.</li>
+          </ul>
+          <figure class="side speedfig">
+            <div class="speed" role="img" aria-labelledby="speedCap">
+            <div>
+              <div class="bar-label"><span>Python</span><b><span data-l="es">1,4–2 s</span><span data-l="en">1.4–2 s</span></b></div>
+              <div class="bar-track"><div class="bar-fill" style="width:70%; background:var(--ns)"></div><div class="bar-fill" style="left:70%; width:30%; background:var(--ns); opacity:.5"></div></div>
+            </div>
+            <div>
+              <div class="bar-label"><span>Rust</span><b><span data-l="es">0,25 s</span><span data-l="en">0.25 s</span></b></div>
+              <div class="bar-track"><div class="bar-fill" style="width:12.5%; background:var(--cobalt)"></div></div>
+            </div>
+          </div>
+          <figcaption id="speedCap"><span data-l="es">Tiempo para analizar 7.000 fotos de 12 megapíxeles en un ordenador de 2 núcleos.</span><span data-l="en">Time to analyze 7,000 photos of 12 megapixels on a 2-core computer.</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="widget" id="tour">
+          <p class="w-title"><span data-l="es">Recorrido por la aplicación</span><span data-l="en">A tour of the app</span></p>
+          <div class="w-controls">
+            <div class="seg" role="group" aria-label="Pantalla" id="tourTabs">
+              <button type="button" data-s="inicio" aria-pressed="true"><span data-l="es">Inicio</span><span data-l="en">Home</span></button>
+              <button type="button" data-s="fotos" aria-pressed="false"><span data-l="es">Tus fotos</span><span data-l="en">Your photos</span></button>
+              <button type="button" data-s="mapa" aria-pressed="false"><span data-l="es">Mapa de viajes</span><span data-l="en">Trip map</span></button>
+            </div>
+            <span class="w-step"><span data-l="es">Pulsa los números o las zonas que parpadean, como en la aplicación.</span><span data-l="en">Press the numbers or the blinking areas, just like in the app.</span></span>
+          </div>
+          <div class="tour-screen" id="tourScreen"></div>
+          <div class="tour-chips" id="tourChips"></div>
+          <div class="tour-note" id="tourNote" aria-live="polite"></div>
+          <figcaption class="w-note"><span data-l="es">Capturas de la aplicación en Windows con una biblioteca real.</span><span data-l="en">Screenshots of the app on Windows with a real photo library.</span></figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="tfg" aria-labelledby="tfgTitle">
+    <div class="wrap thesis">
+      <div>
+        <h2 id="tfgTitle"><span data-l="es">Trabajo fin de grado</span><span data-l="en">Bachelor's thesis</span></h2>
+        <p class="thesis-title" data-l="es">Método de aproximación exterior para optimización de carteras dispersas</p>
+        <p class="thesis-title" data-l="en">Outer Approximation Method for Sparse Portfolio Optimization</p>
+        <p data-l="es">Parte del modelo media-varianza de Markowitz y le añade dos tipos de restricción: desigualdades lineales que recogen límites prácticos, como la liquidez de cada activo, y un tope al número de activos elegidos, porque cada uno tiene costes de gestión.</p>
+        <p data-l="en">It starts from Markowitz's mean-variance model and adds two kinds of constraint: linear inequalities for practical limits, such as the liquidity of each asset, and a cap on the number of assets chosen, since each one carries management costs.</p>
+        <p data-l="es">El trabajo demuestra que el problema, aunque parezca sencillo, es NP-duro; estudia la dualidad y la convexidad que justifican el método; prueba que con una regularización adecuada se recupera la cartera del problema original y lo implementa en C++ con Gurobi, resolviendo carteras con 500 activos en segundos.</p>
+        <p data-l="en">The thesis proves that the problem, simple as it looks, is NP-hard; studies the duality and convexity that justify the method; shows that a suitable regularization recovers the portfolio of the original problem and implements it in C++ with Gurobi, solving 500-asset portfolios in seconds.</p>
+      </div>
+      <aside class="card">
+        <dl>
+          <dt><span data-l="es">Centro</span><span data-l="en">Institution</span></dt>
+          <dd><span data-l="es">Facultad de Matemáticas, Universidad de Sevilla</span><span data-l="en">Faculty of Mathematics, University of Seville</span></dd>
+          <dt><span data-l="es">Departamento</span><span data-l="en">Department</span></dt>
+          <dd><span data-l="es">Estadística e Investigación Operativa</span><span data-l="en">Statistics and Operations Research</span></dd>
+          <dt><span data-l="es">Tutora</span><span data-l="en">Supervisor</span></dt>
+          <dd>Dra. María Cristina Molero del Río</dd>
+          <dt><span data-l="es">Fecha</span><span data-l="en">Date</span></dt>
+          <dd><span data-l="es">29 de mayo de 2026</span><span data-l="en">29 May 2026</span></dd>
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/DavidGomezAlonso/Outer-Approximation/blob/master/Outer%20Approximation%20Method%20for%20Sparse%20Portfolio%20Optimization.pdf"><span data-l="es">Leer el TFG en español (PDF)</span><span data-l="en">Read the original in Spanish (PDF)</span></a>
+          <a class="btn ghost" href="TFG-David-Gomez-Alonso-EN.pdf" hreflang="en"><span data-l="es">Leer la versión en inglés (PDF)</span><span data-l="en">Read the English version (PDF)</span></a>
+        </div>
+        <p class="note" data-l="es">La versión en inglés es una traducción hecha con inteligencia artificial. La versión oficial es la original en español.</p>
+        <p class="note" data-l="en">The English version was translated from the Spanish original by an AI tool. The Spanish original is the official version.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="skillsTitle">
+    <div class="wrap">
+      <h2 id="skillsTitle"><span data-l="es">Con qué trabajo</span><span data-l="en">What I work with</span></h2>
+      <p class="intro" data-l="es">Lo que aparece en el código de estos proyectos.</p>
+      <p class="intro" data-l="en">What shows up in the code of these projects.</p>
+      <div class="skills">
+        <div>
+          <h3><span data-l="es">Optimización</span><span data-l="en">Optimization</span></h3>
+          <p data-l="es">Modelos lineales y enteros mixtos en Gurobi desde C++ y Python, planos de corte, dualidad, ruptura de simetrías y arranques en caliente.</p>
+          <p data-l="en">Linear and mixed-integer models in Gurobi from C++ and Python, cutting planes, duality, symmetry breaking and warm starts.</p>
+        </div>
+        <div>
+          <h3><span data-l="es">Heurísticas</span><span data-l="en">Heuristics</span></h3>
+          <p data-l="es">Algoritmos voraces y búsqueda tabú, con estructuras de datos pensadas para la velocidad y compilación con Numba.</p>
+          <p data-l="en">Greedy algorithms and tabu search, with data structures built for speed and compiled with Numba.</p>
+        </div>
+        <div>
+          <h3><span data-l="es">Predicción</span><span data-l="en">Forecasting</span></h3>
+          <p data-l="es">R con glmnet, xgboost y forecast: LASSO, boosting, ARIMA y redes neuronales, validados sin mirar el test y comparados con tests estadísticos.</p>
+          <p data-l="en">R with glmnet, xgboost and forecast: LASSO, boosting, ARIMA and neural networks, validated without touching the test set and compared with statistical tests.</p>
+        </div>
+        <div>
+          <h3>Software</h3>
+          <p data-l="es">Rust y Tauri para aplicaciones de escritorio, modelos ONNX en local, procesamiento de imagen, concurrencia e instaladores para Windows.</p>
+          <p data-l="en">Rust and Tauri for desktop apps, on-device ONNX models, image processing, concurrency and Windows installers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <h2 id="contactTitle"><span data-l="es">Contacto</span><span data-l="en">Contact</span></h2>
+      <p data-l="es">Si trabajas en optimización, investigación operativa o ciencia de datos y crees que puedo aportar, escríbeme.</p>
+      <p data-l="en">If you work in optimization, operations research or data science and think I could help, get in touch.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/david-gomez-alonso"><span data-l="es">Escribirme por LinkedIn</span><span data-l="en">Message me on LinkedIn</span></a>
+        <a class="btn ghost" href="https://github.com/DavidGomezAlonso"><span data-l="es">Ver mi GitHub</span><span data-l="en">See my GitHub</span></a>
+        <!-- Para añadir un correo: <a class="btn ghost" href="mailto:tu@correo.com">Correo</a> -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 David Gómez Alonso</div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('langBtn');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var lang = 'es';
+  var onLang = [];
+
+  function nf(v, d){ return new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US', {minimumFractionDigits:d, maximumFractionDigits:d}).format(v); }
+  function T(es, en){ return lang === 'es' ? es : en; }
+  function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  /* ---------- Idioma ---------- */
+  function setLang(l){
+    lang = l; root.setAttribute('data-lang', l); root.setAttribute('lang', l);
+    btn.textContent = l === 'es' ? 'EN' : 'ES';
+    btn.setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
+    document.title = T('David Gómez Alonso, optimización matemática y ciencia de datos', 'David Gómez Alonso, mathematical optimization and data science');
+    document.getElementById('graphTitle').textContent = T('Grafo aleatorio coloreado con DSATUR', 'Random graph colored with DSATUR');
+    document.querySelectorAll('.num-448').forEach(function(s){ s.textContent = nf(4.48, 2); });
+    try { localStorage.setItem('lang', l); } catch(e){}
+    onLang.forEach(function(f){ f(); });
+  }
+  btn.addEventListener('click', function(){ setLang(lang === 'es' ? 'en' : 'es'); });
+
+  /* ---------- Fórmulas ---------- */
+  window.addEventListener('load', function(){
+    if (!window.katex) return;
+    document.querySelectorAll('.tex[data-tex]').forEach(function(e){
+      try { katex.render(e.getAttribute('data-tex'), e, {displayMode:true, throwOnError:false}); } catch(err){}
+    });
+  });
+
+  /* =========================================================
+     Grafo DSATUR (portada)
+     ========================================================= */
+  (function(){
+    var svg = document.getElementById('graph');
+    var W = 520, H = 420, R = 11;
+    var palette = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)'];
+    var state = {n:0, m:0, done:0, used:0}, timer = null;
+
+    function makeGraph(){
+      var pts = [], tries = 0, n = 26;
+      while (pts.length < n && tries < 4000){
+        tries++;
+        var p = {x: 28 + Math.random()*(W-56), y: 28 + Math.random()*(H-56)};
+        if (pts.every(function(q){ return Math.hypot(p.x-q.x, p.y-q.y) > 58; })) pts.push(p);
+      }
+      var adj = pts.map(function(){ return []; }), edges = [];
+      for (var i=0;i<pts.length;i++) for (var j=i+1;j<pts.length;j++){
+        if (Math.hypot(pts[i].x-pts[j].x, pts[i].y-pts[j].y) < 122){ adj[i].push(j); adj[j].push(i); edges.push([i,j]); }
+      }
+      return {pts:pts, adj:adj, edges:edges};
+    }
+    function dsatur(adj){
+      var n = adj.length, color = new Array(n).fill(-1), order = [];
+      for (var step=0; step<n; step++){
+        var best = -1, bs = -1, bd = -1;
+        for (var v=0; v<n; v++){
+          if (color[v] !== -1) continue;
+          var seen = {}, s = 0;
+          adj[v].forEach(function(u){ if (color[u] !== -1 && !seen[color[u]]){ seen[color[u]] = 1; s++; } });
+          var d = adj[v].length;
+          if (s > bs || (s === bs && d > bd)){ best = v; bs = s; bd = d; }
+        }
+        var taken = {}; adj[best].forEach(function(u){ if (color[u] !== -1) taken[color[u]] = 1; });
+        var c = 0; while (taken[c]) c++;
+        color[best] = c; order.push([best, c]);
+      }
+      return order;
+    }
+    function renderStatus(){
+      var s = document.getElementById('status'); if (!s) return;
+      var sw = '<span class="swatches" aria-hidden="true">' + palette.slice(0, state.used).map(function(c){ return '<i style="background:'+c+'"></i>'; }).join('') + '</span>';
+      var txt;
+      if (state.done < state.n){
+        txt = T(state.done + ' de ' + state.n + ' vértices, ' + state.used + (state.used === 1 ? ' color' : ' colores'),
+                state.done + ' of ' + state.n + ' vertices, ' + state.used + (state.used === 1 ? ' color' : ' colors'));
+      } else {
+        txt = T(state.n + ' vértices y ' + state.m + ' aristas con ' + state.used + ' colores',
+                state.n + ' vertices and ' + state.m + ' edges with ' + state.used + ' colors');
+      }
+      s.innerHTML = txt + (state.used ? sw : '');
+    }
+    function run(){
+      if (timer) clearTimeout(timer);
+      var g, order;
+      do { g = makeGraph(); order = dsatur(g.adj); } while (Math.max.apply(null, order.map(function(o){return o[1];})) > 7);
+      while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
+      var eG = el('g', {}), nG = el('g', {});
+      var edgeEls = g.edges.map(function(e){
+        var l = el('line', {x1:g.pts[e[0]].x, y1:g.pts[e[0]].y, x2:g.pts[e[1]].x, y2:g.pts[e[1]].y, 'class':'edge'}, eG);
+        return {a:e[0], b:e[1], el:l};
+      });
+      var rings = [], nodes = g.pts.map(function(p){
+        rings.push(el('circle', {cx:p.x, cy:p.y, r:R+5, 'class':'ring'}, nG));
+        return el('circle', {cx:p.x, cy:p.y, r:R, 'class':'node'}, nG);
+      });
+      svg.appendChild(eG); svg.appendChild(nG);
+      state = {n:g.pts.length, m:g.edges.length, done:0, used:0};
+      renderStatus();
+      function paint(i){ var v = order[i][0], c = order[i][1]; nodes[v].style.fill = palette[c]; state.done = i+1; state.used = Math.max(state.used, c+1); }
+      if (reduce){ for (var i=0;i<order.length;i++) paint(i); renderStatus(); return; }
+      var k = 0, prev = -1;
+      function step(){
+        if (prev >= 0){ rings[prev].classList.remove('on'); edgeEls.forEach(function(e){ e.el.classList.remove('hot'); }); }
+        if (k >= order.length){ renderStatus(); return; }
+        var v = order[k][0];
+        rings[v].classList.add('on');
+        edgeEls.forEach(function(e){ if (e.a === v || e.b === v) e.el.classList.add('hot'); });
+        paint(k); renderStatus(); prev = v; k++;
+        timer = setTimeout(step, 260);
+      }
+      timer = setTimeout(step, 500);
+    }
+    document.getElementById('againBtn').addEventListener('click', run);
+    onLang.push(renderStatus);
+    run();
+  })();
+
+  /* =========================================================
+     Aproximación exterior en 1D: cómo se construyen los cortes (ejemplo ilustrativo)
+     ========================================================= */
+  (function(){
+    function f(z){ return 0.11 * (z - 6.3) * (z - 6.3) + 0.9 + 0.35 * Math.exp(-0.6 * z); }
+    function g(z){ return 0.22 * (z - 6.3) - 0.21 * Math.exp(-0.6 * z); }
+    var ZS = [0,1,2,3,4,5,6,7,8,9,10], YD = [-1.2, 6.2];
+    var fig = document.getElementById('cFig'), svg = document.getElementById('cSvg');
+    var textEl = document.getElementById('cText'), playBtn = document.getElementById('cPlay');
+    var z0 = 2, steps = [], s = -1, timer = null, playing = false, geo = null;
+    var font = 'Schibsted Grotesk, system-ui, sans-serif';
+
+    function plan(start){
+      var cuts = [], z = start, ub = Infinity, out = [], it = 0;
+      while (it < 20){
+        it++;
+        var fz = f(z); ub = Math.min(ub, fz);
+        out.push({t:'eval', it:it, z:z, fz:fz, ub:ub});
+        cuts.push({z:z, fz:fz, g:g(z)});
+        out.push({t:'cut', it:it, z:z, fz:fz, g:g(z)});
+        var best = null, th = Infinity;
+        ZS.forEach(function(x){ var e = env(cuts, x); if (e < th - 1e-12){ th = e; best = x; } });
+        var done = ub - th < 1e-9;
+        out.push({t:'master', it:it, z:best, th:th, ub:ub, done:done});
+        if (done) break;
+        z = best;
+      }
+      return out;
+    }
+    function env(cuts, x){ var m = -Infinity; cuts.forEach(function(c){ m = Math.max(m, c.fz + c.g * (x - c.z)); }); return m; }
+
+    function state(){
+      var cuts = [], evals = [], ub = Infinity, lb = -Infinity, master = null, it = 0, last = null;
+      for (var i = 0; i <= s; i++){
+        var st = steps[i]; last = st; it = st.it;
+        if (st.t === 'eval'){ evals.push(st); ub = st.ub; master = null; }
+        if (st.t === 'cut') cuts.push(st);
+        if (st.t === 'master'){ lb = st.th; master = st; }
+      }
+      return {cuts:cuts, evals:evals, ub:ub, lb:lb, master:master, it:it, last:last};
+    }
+    function fmtB(v){ return v === Infinity ? '∞' : (v === -Infinity ? '−∞' : (v < 0 ? '−' : '') + nf(Math.abs(v), 3)); }
+
+    function draw(){
+      var W = fig.clientWidth, H = fig.clientHeight; if (!W || !H) return;
+      var L = 40, R = 14, TOP = 10, B = 34, PW = W - L - R, PH = H - TOP - B;
+      function X(z){ return L + z / 10 * PW; }
+      function Y(v){ return TOP + (1 - (v - YD[0]) / (YD[1] - YD[0])) * PH; }
+      geo = {L:L, PW:PW, X:X};
+      var st = state(), h = '';
+      h += '<defs><clipPath id="cClip"><rect x="' + L + '" y="' + TOP + '" width="' + PW + '" height="' + PH + '"/></clipPath></defs>';
+      [0, 2, 4, 6].forEach(function(v){
+        h += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E3E7ED"/>';
+        h += '<text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-family="' + font + '" font-size="11" fill="#566074">' + v + '</text>';
+      });
+      // banda del gap
+      var g = '<g clip-path="url(#cClip)">';
+      if (st.ub < Infinity){
+        var yU = Y(st.ub), yL = st.lb === -Infinity ? TOP + PH : Math.min(TOP + PH, Y(st.lb));
+        g += '<rect x="' + L + '" y="' + yU + '" width="' + PW + '" height="' + Math.max(0, yL - yU) + '" fill="#2B59C3" fill-opacity=".07"/>';
+        g += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + yU + '" y2="' + yU + '" stroke="#C7365A" stroke-dasharray="5 4" stroke-width="1.3"/>';
+        if (st.lb > -Infinity) g += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(st.lb) + '" y2="' + Y(st.lb) + '" stroke="#2B59C3" stroke-dasharray="5 4" stroke-width="1.3"/>';
+      }
+      // f(z)
+      var fp = ''; for (var k = 0; k <= 120; k++){ var z = k / 12; fp += (k ? ' L' : 'M') + X(z).toFixed(1) + ' ' + Y(f(z)).toFixed(1); }
+      g += '<path d="' + fp + '" fill="none" stroke="#9AA4B4" stroke-width="2"/>';
+      // cortes
+      st.cuts.forEach(function(c, i){
+        var newest = i === st.cuts.length - 1 && st.last && st.last.t === 'cut';
+        g += '<line x1="' + X(-0.5) + '" y1="' + Y(c.fz + c.g * (-0.5 - c.z)) + '" x2="' + X(10.5) + '" y2="' + Y(c.fz + c.g * (10.5 - c.z)) + '" stroke="#2B59C3" stroke-width="' + (newest ? 2 : 1) + '" stroke-opacity="' + (newest ? 1 : 0.35) + '"/>';
+      });
+      // envolvente (modelo del maestro)
+      if (st.cuts.length){
+        var ep = ''; for (var k2 = 0; k2 <= 200; k2++){ var z2 = k2 / 20; ep += (k2 ? ' L' : 'M') + X(z2).toFixed(1) + ' ' + Y(env(st.cuts, z2)).toFixed(1); }
+        g += '<path d="' + ep + '" fill="none" stroke="#2B59C3" stroke-width="2.6" stroke-linejoin="round"/>';
+      }
+      g += '</g>';
+      h += g;
+      // eje z con los puntos posibles
+      var yA = TOP + PH;
+      h += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + yA + '" y2="' + yA + '" stroke="#CDD4DE"/>';
+      ZS.forEach(function(z){
+        var on = z === z0 && s < 0;
+        h += '<g class="zpick" data-z="' + z + '" style="cursor:pointer"><rect x="' + (X(z) - 12) + '" y="' + (yA - 8) + '" width="24" height="' + (B + 8) + '" fill="transparent"/>' +
+             '<circle cx="' + X(z) + '" cy="' + yA + '" r="' + (on ? 5.5 : 3.5) + '" fill="' + (on ? '#C7365A' : '#fff') + '" stroke="#566074" stroke-width="1.2"/>' +
+             '<text x="' + X(z) + '" y="' + (yA + 18) + '" text-anchor="middle" font-family="' + font + '" font-size="11" fill="#566074">' + z + '</text></g>';
+      });
+      h += '<text x="' + (L + PW) + '" y="' + (H - 2) + '" text-anchor="end" font-family="' + font + '" font-size="11" fill="#566074">z</text>';
+      // puntos evaluados
+      st.evals.forEach(function(e, i){
+        var last = i === st.evals.length - 1;
+        h += '<circle cx="' + X(e.z) + '" cy="' + Y(e.fz) + '" r="' + (last ? 5.5 : 4) + '" fill="#C7365A" stroke="#fff" stroke-width="1.5"/>';
+      });
+      // decisión del maestro
+      if (st.master){
+        var m = st.master, inside = m.th >= YD[0], ym = inside ? Y(m.th) : TOP + PH - 2;
+        h += '<line x1="' + X(m.z) + '" x2="' + X(m.z) + '" y1="' + Y(f(m.z)) + '" y2="' + ym + '" stroke="#172033" stroke-dasharray="2 3"/>';
+        if (inside) h += '<circle cx="' + X(m.z) + '" cy="' + ym + '" r="5.5" fill="#2B59C3" stroke="#fff" stroke-width="1.5"/>';
+        else h += '<path d="M' + (X(m.z) - 6) + ' ' + (ym - 8) + ' L' + (X(m.z) + 6) + ' ' + (ym - 8) + ' L' + X(m.z) + ' ' + ym + ' Z" fill="#2B59C3"/>';
+        var lab = 'θ = ' + fmtB(m.th), ax = X(m.z) > L + PW - 90 ? 'end' : 'start', dx = ax === 'end' ? -9 : 9;
+        h += '<text x="' + (X(m.z) + dx) + '" y="' + (inside ? (ym > TOP + PH - 24 ? ym - 9 : ym + 16) : ym - 10) + '" text-anchor="' + ax + '" font-family="' + font + '" font-size="11.5" font-weight="600" fill="#2B59C3" stroke="#fff" stroke-width="4" paint-order="stroke">' + lab + '</text>';
+      }
+      svg.innerHTML = '<title>' + T('Aproximación exterior en una dimensión', 'Outer approximation in one dimension') + '</title>' + h;
+      svg.querySelectorAll('.zpick').forEach(function(n){
+        n.addEventListener('click', function(){ z0 = +n.getAttribute('data-z'); reset(); play(); });
+      });
+
+      // lectura y explicación
+      document.getElementById('cIt').textContent = st.it;
+      document.getElementById('cUb').textContent = fmtB(st.ub);
+      document.getElementById('cLb').textContent = fmtB(st.lb);
+      document.getElementById('cGap').textContent = st.ub === Infinity || st.lb === -Infinity ? '∞' : (st.ub - st.lb < 1e-9 ? '0' : nf(st.ub - st.lb, 3));
+      var e = st.last, txt;
+      if (!e) txt = T('Se empieza con una cartera cualquiera, aquí z = ' + z0 + '. Pulsa «Paso siguiente» o «Reproducir».', 'It starts from any portfolio, here z = ' + z0 + '. Press "Next step" or "Play".');
+      else if (e.t === 'eval') txt = T('Subproblema: con z = ' + e.z + ' fija, se resuelve un problema continuo y se obtiene f(' + e.z + ') = ' + nf(e.fz, 3) + '. Es una cartera válida, así que la mejor encontrada hasta ahora es la cota superior.',
+                                       'Subproblem: with z = ' + e.z + ' fixed, a continuous problem is solved, giving f(' + e.z + ') = ' + nf(e.fz, 3) + '. It is a valid portfolio, so the best one found so far is the upper bound.');
+      else if (e.t === 'cut') txt = T('Corte: la recta tangente a f en z = ' + e.z + ' (su pendiente sale del mismo subproblema). Como f es convexa, la recta nunca pasa por encima de f, así que no elimina ninguna solución buena. Se añade al problema maestro.',
+                                      'Cut: the line tangent to f at z = ' + e.z + ' (its slope comes from the same subproblem). Since f is convex, the line never goes above f, so it rules out no good solution. It is added to the master problem.');
+      else if (e.done) txt = T('Problema maestro: el punto más bajo del modelo lineal vuelve a estar en z = ' + e.z + ' y vale lo mismo que f. Las dos cotas coinciden, así que z = ' + e.z + ' es óptimo, demostrado en ' + e.it + ' iteraciones sin evaluar todas las z.',
+                               'Master problem: the lowest point of the linear model is again at z = ' + e.z + ' and equals f there. The two bounds meet, so z = ' + e.z + ' is optimal, proven in ' + e.it + ' iterations without evaluating every z.');
+      else txt = T('Problema maestro: busca la z posible donde el máximo de los cortes es más bajo. Elige z = ' + e.z + ' con θ = ' + fmtB(e.th) + ': ninguna z puede ser mejor que eso, así que θ es la cota inferior. La siguiente iteración evaluará z = ' + e.z + '.',
+                   'Master problem: it looks for the feasible z where the maximum of the cuts is lowest. It picks z = ' + e.z + ' with θ = ' + fmtB(e.th) + ': no z can do better than that, so θ is the lower bound. The next iteration will evaluate z = ' + e.z + '.');
+      textEl.textContent = txt;
+      document.getElementById('cStep').disabled = s >= steps.length - 1;
+    }
+    function setPlay(){ playBtn.innerHTML = '<span>' + (playing ? T('Pausa', 'Pause') : T('Reproducir', 'Play')) + '</span>'; }
+    function stop(){ playing = false; clearTimeout(timer); setPlay(); }
+    function reset(){ stop(); steps = plan(z0); s = -1; draw(); }
+    function step(){ if (s < steps.length - 1){ s++; draw(); } }
+    function play(){
+      if (s >= steps.length - 1){ s = -1; draw(); }
+      if (reduce){ s = steps.length - 1; draw(); return; }
+      playing = true; setPlay();
+      (function tick(){
+        if (!playing) return;
+        if (s >= steps.length - 1){ stop(); return; }
+        timer = setTimeout(function(){ step(); tick(); }, s < 0 ? 400 : 1800);
+      })();
+    }
+    playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
+    document.getElementById('cStep').addEventListener('click', function(){ stop(); step(); });
+    document.getElementById('cReset').addEventListener('click', reset);
+    onLang.push(function(){ draw(); setPlay(); });
+    var cRO = new ResizeObserver(function(){ draw(); });
+    cRO.observe(fig);
+    reset();
+    if ('IntersectionObserver' in window && !reduce){
+      var cSeen = false;
+      var cIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting && !cSeen){ cSeen = true; play(); cIO.disconnect(); } });
+      }, {threshold:0.5});
+      cIO.observe(fig);
+    }
+  })();
+
+  /* =========================================================
+     Aproximación exterior: cierre del gap (datos reales del TFG, cap. 4)
+     ========================================================= */
+  (function(){
+    var DATA = {
+      '10': {
+        gamma: 10, time: 1.012413, found: 2,
+        ub: [0.0429354,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616,0.0296616],
+        lb: [null,0.0199933,0.028848,0.0294014,0.0294953,0.0294969,0.0295011,0.0295128,0.0295176,0.0295312,0.029547,0.0295472,0.029556,0.0295819,0.0295862,0.0295873,0.0295895,0.0295915,0.0296146,0.0296186,0.0296217,0.0296227,0.0296228,0.0296338,0.0296387,0.0296403,0.0296461,0.0296537,0.0296537,0.0296537,0.0296556,0.0296607,0.0296616],
+        dom: [0.02875, 0.02975],
+        w: [0.092359,0.092918,0.088705,0.112192,0.086604,0.081886,0.164367,0.105753,0.099769,0.075447]
+      },
+      '4.48': {
+        gamma: 4.48, time: 0.436786, found: 2,
+        ub: [0.0492871,0.035979,0.035979],
+        lb: [null,0.0313741,0.035979],
+        dom: [0.0306, 0.0368],
+        w: [0.096584,0.096815,0.094922,0.105458,0.093991,0.091871,0.128867,0.102590,0.099919,0.088982]
+      }
+    };
+    var ASSETS = [3,6,20,31,65,179,209,220,234,478];
+    var svg = document.getElementById('oaChart'), range = document.getElementById('oaRange');
+    var playBtn = document.getElementById('oaPlay'), grid = document.getElementById('oaGrid');
+    var cur = DATA['10'], t = cur.ub.length, timer = null, playing = false;
+    var L = 70, R = 22, TOP = 40, B = 40, VW = 640, VH = 290, PW = VW - L - R, PH = VH - TOP - B, narrow = false;
+    function layout(){
+      var w = svg.getBoundingClientRect().width || 640;
+      VW = Math.round(Math.max(300, Math.min(640, w)));
+      narrow = VW < 460;
+      L = narrow ? 52 : 70; R = narrow ? 14 : 22; TOP = narrow ? 52 : 40; VH = narrow ? 300 : 290;
+      PW = VW - L - R; PH = VH - TOP - B;
+      svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH);
+    }
+
+    var cells = [];
+    for (var i = 0; i < 500; i++){ var c = document.createElement('i'); grid.appendChild(c); cells.push(c); }
+
+    function X(i){ var n = cur.ub.length; return L + (n === 1 ? 0 : (i - 1) / (n - 1)) * PW; }
+    function Y(v){ var d = cur.dom; return TOP + (1 - (v - d[0]) / (d[1] - d[0])) * PH; }
+    function clampY(v){ return Math.max(TOP, Math.min(TOP + PH, Y(v))); }
+    function out(v){ return v > cur.dom[1] ? 1 : (v < cur.dom[0] ? -1 : 0); }
+    function fmtV(v){ return v == null ? '−∞' : nf(v, 7); }
+    function fmtGap(g){
+      if (g == null) return '∞';
+      if (g <= 1e-12) return '0';
+      if (g >= 1e-3) return nf(g, 6);
+      var e = Math.floor(Math.log10(g)), m = g / Math.pow(10, e);
+      return nf(m, 2) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, function(d){ return '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]; });
+    }
+
+    function draw(){
+      layout();
+      while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
+      var n = cur.ub.length, font = 'Schibsted Grotesk, system-ui, sans-serif';
+      // ejes y rejilla
+      var d = cur.dom, ticks = 4;
+      for (var k = 0; k <= ticks; k++){
+        var v = d[0] + (d[1] - d[0]) * k / ticks, y = Y(v);
+        el('line', {x1:L, x2:L+PW, y1:y, y2:y, stroke:'#E3E7ED'}, svg);
+        var tx = el('text', {x:L-8, y:y+4, 'text-anchor':'end', 'font-family':font, 'font-size':11, fill:'#566074'}, svg); tx.textContent = nf(v, 4);
+      }
+      var stepX = n > 10 ? (narrow ? 10 : 5) : 1;
+      for (var i = 1; i <= n; i++){
+        if (i !== 1 && (i % stepX !== 0 || n - i < 4) && i !== n) continue;
+        var lx = el('text', {x:X(i), y:TOP+PH+18, 'text-anchor':'middle', 'font-family':font, 'font-size':11, fill:'#566074'}, svg); lx.textContent = i;
+      }
+      var xl = el('text', {x:L+PW, y:VH-4, 'text-anchor':'end', 'font-family':font, 'font-size':11, fill:'#566074'}, svg); xl.textContent = T('iteración', 'iteration');
+
+      // área del gap (desde la iteración 2)
+      if (t >= 2){
+        var up = [], dn = [];
+        for (var i = 2; i <= t; i++){
+          var x0 = X(i), x1 = i < t ? X(i+1) : X(i);
+          up.push([x0, clampY(cur.ub[i-1])], [x1, clampY(cur.ub[i-1])]);
+          dn.push([x0, clampY(cur.lb[i-1])], [x1, clampY(cur.lb[i-1])]);
+        }
+        var pts = up.concat(dn.reverse()).map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ');
+        el('polygon', {points:pts, fill:'#2B59C3', 'fill-opacity':0.1}, svg);
+      }
+      function stepPath(arr, from){
+        var dd = '', started = false;
+        for (var i = from; i <= t; i++){
+          var v = arr[i-1]; if (v == null) continue;
+          var x0 = X(i), x1 = i < t ? X(i+1) : X(i), y = clampY(v);
+          dd += (started ? ' L' : 'M') + x0.toFixed(1) + ' ' + y.toFixed(1) + ' L' + x1.toFixed(1) + ' ' + y.toFixed(1);
+          started = true;
+        }
+        return dd;
+      }
+      el('path', {d:stepPath(cur.ub, 1), fill:'none', stroke:'#C7365A', 'stroke-width':2.2}, svg);
+      el('path', {d:stepPath(cur.lb, 2), fill:'none', stroke:'#2B59C3', 'stroke-width':2.2}, svg);
+
+      // valores fuera de escala
+      function offMark(i, v, color){
+        var o = out(v); if (!o || i > t) return;
+        var x = X(i), y = o > 0 ? TOP : TOP + PH, s = o > 0 ? -1 : 1;
+        el('path', {d:'M'+(x-5)+' '+(y - s*1)+' L'+(x+5)+' '+(y - s*1)+' L'+x+' '+(y + s*7)+' Z', fill:color}, svg);
+        var lab = el('text', {x:x+9, y:o > 0 ? y-3 : y-4, 'font-family':font, 'font-size':10.5, fill:color}, svg);
+        lab.textContent = nf(v, 4);
+      }
+      offMark(1, cur.ub[0], '#C7365A');
+      if (cur.lb[1] != null) offMark(2, cur.lb[1], '#2B59C3');
+
+      // iteración actual
+      var cx = X(t);
+      el('line', {x1:cx, x2:cx, y1:TOP, y2:TOP+PH, stroke:'#172033', 'stroke-dasharray':'3 3', 'stroke-width':1}, svg);
+      el('circle', {cx:cx, cy:clampY(cur.ub[t-1]), r:4.5, fill:'#C7365A'}, svg);
+      if (cur.lb[t-1] != null) el('circle', {cx:cx, cy:clampY(cur.lb[t-1]), r:4.5, fill:'#2B59C3'}, svg);
+
+      // leyenda
+      var lg = el('g', {'font-family':font, 'font-size':11.5}, svg);
+      var ly1 = narrow ? 12 : 16, ly2 = narrow ? 32 : 16, lx2 = narrow ? L : L + 170;
+      el('line', {x1:L, x2:L+18, y1:ly1-4, y2:ly1-4, stroke:'#C7365A', 'stroke-width':2.2}, lg);
+      var a = el('text', {x:L+24, y:ly1, fill:'#172033'}, lg); a.textContent = T('f(z), cota superior', 'f(z), upper bound');
+      el('line', {x1:lx2, x2:lx2+18, y1:ly2-4, y2:ly2-4, stroke:'#2B59C3', 'stroke-width':2.2}, lg);
+      var b = el('text', {x:lx2+24, y:ly2, fill:'#172033'}, lg); b.textContent = T('θ, cota inferior', 'θ, lower bound');
+
+      // lectura
+      var ub = cur.ub[t-1], lb = cur.lb[t-1], gap = lb == null ? null : ub - lb;
+      document.getElementById('rIt').textContent = t + T(' de ', ' of ') + n;
+      document.getElementById('rUb').textContent = fmtV(ub);
+      document.getElementById('rLb').textContent = fmtV(lb);
+      document.getElementById('rGap').textContent = fmtGap(gap);
+
+      // cartera
+      var showSel = t >= cur.found, maxW = Math.max.apply(null, cur.w);
+      cells.forEach(function(c, idx){ c.style.background = ''; c.removeAttribute('title'); });
+      if (showSel){
+        ASSETS.forEach(function(a, j){
+          var op = 0.35 + 0.65 * cur.w[j] / maxW;
+          cells[a].style.background = 'rgba(43,89,195,' + op.toFixed(2) + ')';
+          cells[a].title = T('Activo ', 'Asset ') + a + ': ' + nf(cur.w[j] * 100, 1) + ' %';
+        });
+      }
+      var g = nf(cur.gamma, cur.gamma % 1 ? 2 : 0), txt;
+      if (!showSel) txt = T('Primera cartera de prueba. Todavía no hay cota inferior.', 'First trial portfolio. There is no lower bound yet.');
+      else if (t < n) txt = T('La cartera óptima aparece ya en la iteración ' + cur.found + '. Las siguientes iteraciones sirven para demostrar que no hay otra mejor: el gap todavía es ' + fmtGap(gap) + '.',
+                             'The optimal portfolio already shows up at iteration ' + cur.found + '. The following iterations prove that no better one exists: the gap is still ' + fmtGap(gap) + '.');
+      else txt = T('Óptimo demostrado en la iteración ' + n + ', en ' + nf(cur.time, 2) + ' s: 10 activos de 500 (' + ASSETS.join(', ') + '). Son los mismos con γ = ' + nf(4.48, 2) + ', 10 y 11; solo cambian los pesos.',
+                   'Optimality proven at iteration ' + n + ', in ' + nf(cur.time, 2) + ' s: 10 assets out of 500 (' + ASSETS.join(', ') + '). They are the same for γ = ' + nf(4.48, 2) + ', 10 and 11; only the weights change.');
+      document.getElementById('oaText').textContent = txt;
+      range.value = t;
+    }
+
+    function stop(){ playing = false; if (timer) clearTimeout(timer); timer = null; setPlayLabel(); }
+    function setPlayLabel(){
+      playBtn.innerHTML = playing ? '<span>' + T('Pausa', 'Pause') + '</span>' : '<span>' + T('Reproducir', 'Play') + '</span>';
+    }
+    function play(){
+      if (reduce){ t = cur.ub.length; draw(); return; }
+      if (t >= cur.ub.length) t = 1;
+      playing = true; setPlayLabel(); draw();
+      var delay = cur.ub.length > 10 ? 380 : 1000;
+      (function tick(){
+        if (!playing) return;
+        if (t >= cur.ub.length){ stop(); return; }
+        timer = setTimeout(function(){ t++; draw(); tick(); }, delay);
+      })();
+    }
+    playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
+    range.addEventListener('input', function(){ stop(); t = +range.value; draw(); });
+    document.querySelectorAll('#oa [data-g]').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#oa [data-g]').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        stop(); cur = DATA[b.getAttribute('data-g')];
+        range.max = cur.ub.length; t = 1; draw(); play();
+      });
+    });
+    onLang.push(function(){ draw(); setPlayLabel(); });
+    var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(draw, 120); });
+
+    draw();
+    // Se reproduce sola la primera vez que se ve
+    if ('IntersectionObserver' in window && !reduce){
+      var seen = false;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting && !seen){ seen = true; t = 1; play(); io.disconnect(); } });
+      }, {threshold:0.45});
+      io.observe(document.getElementById('oa'));
+    }
+  })();
+
+  /* =========================================================
+     OMIE: comparación de modelos (salida de compare_models, referencia LEAR-LASSO)
+     ========================================================= */
+  (function(){
+    // Orden de aparición: ingenuo, LEAR-LASSO y el resto de peor a mejor
+    var ROWS = [
+      {es:'Ingenuo: precio de ayer', en:'Naive: yesterday\'s price', mae:39.10, rmse:58.36, pct:22.9054, p:7.596e-4, c:'worse'},
+      {es:'LEAR-LASSO', en:'LEAR-LASSO', mae:31.82, rmse:43.49, c:'ref'},
+      {es:'XGBoost relativo al nivel', en:'XGBoost relative to level', mae:31.75, rmse:44.84, pct:-0.2012, p:0.9424, c:'ns'},
+      {es:'Red neuronal', en:'Neural net', mae:31.20, rmse:43.61, pct:-1.9319, p:0.4052, c:'ns'},
+      {es:'LASSO + calendario', en:'LASSO + calendar', mae:31.10, rmse:42.75, pct:-2.2500, p:8.865e-3, c:'better'},
+      {es:'50/50 LASSO + calendario y XGBoost', en:'50/50 LASSO + calendar and XGBoost', mae:30.76, rmse:42.85, pct:-3.3128, p:3.503e-2, c:'better'},
+      {es:'LASSO + calendario + histórico', en:'LASSO + calendar + history', mae:30.43, rmse:41.60, pct:-4.3693, p:1.851e-3, c:'better'},
+      {es:'Red+ cuartohoraria, reentreno cada 7 días', en:'Net+ 15-min, refit every 7 days', mae:30.34, rmse:42.66, pct:-4.6375, p:2.738e-2, c:'better'},
+      {es:'50/50 LASSO + cal. + hist. y XGBoost', en:'50/50 LASSO + cal. + hist. and XGBoost', mae:30.31, rmse:42.22, pct:-4.7227, p:5.522e-3, c:'better'},
+      {es:'50/50 LASSO y red', en:'50/50 LASSO and net', mae:30.20, rmse:41.85, pct:-5.0910, p:2.460e-3, c:'better'},
+      {es:'Red+ cuartohoraria 3 × 3, reentreno cada 7 días', en:'Net+ 15-min 3 × 3, refit every 7 days', mae:30.09, rmse:42.73, pct:-5.4229, p:1.390e-2, c:'better'},
+      {es:'Red+ cuartohoraria', en:'Net+ 15-min', mae:29.98, rmse:42.40, pct:-5.7605, p:6.210e-3, c:'better'},
+      {es:'Red+ cuartohoraria, 3 × 3 miembros', en:'Net+ 15-min, 3 × 3 members', mae:29.90, rmse:42.55, pct:-6.0330, p:4.648e-3, c:'better'},
+      {es:'1/2 LASSO y 1/4 de cada red+', en:'1/2 LASSO and 1/4 of each net+', mae:29.60, rmse:41.19, pct:-6.9783, p:1.598e-5, c:'better'},
+      {es:'1/3 LASSO, red+ cuartohoraria y red+ con histórico', en:'1/3 LASSO, net+ 15-min and net+ with history', mae:29.41, rmse:41.20, pct:-7.5643, p:2.205e-5, c:'better'},
+      {es:'50/50 LASSO y red+ con histórico', en:'50/50 LASSO and net+ with history', mae:29.39, rmse:40.92, pct:-7.6361, p:1.795e-5, c:'better'},
+      {es:'Red+ con histórico horario (semilla 2)', en:'Net+ with hourly history (seed 2)', mae:28.85, rmse:41.01, pct:-9.3185, p:2.441e-4, c:'better'},
+      {es:'Red+ con histórico horario', en:'Net+ with hourly history', mae:28.73, rmse:40.95, pct:-9.6907, p:8.026e-5, c:'better'}
+    ];
+    var DOM = {mae:[26, 40], rmse:[38, 60]}, TICKS = {mae:[26,28,30,32,34,36,38,40], rmse:[38,42,46,50,54,58]};
+    var box = document.getElementById('omieDots'), note = document.getElementById('omieNote'), stepEl = document.getElementById('omieStep');
+    var metric = 'mae', shown = ROWS.length, timers = [], rowEls = [], axisEl = null;
+
+    function pos(v){ var d = DOM[metric]; return Math.max(0, Math.min(100, 100 * (v - d[0]) / (d[1] - d[0]))); }
+    function fmtP(p){ return p < 0.001 ? 'p < ' + nf(0.001, 3) : 'p = ' + nf(p, 3); }
+    function fmtPct(v){ return (v > 0 ? '+' : (v < 0 ? '−' : '')) + nf(Math.abs(v), 1) + (lang === 'es' ? ' %' : '%'); }
+
+    function build(){
+      box.innerHTML = ''; rowEls = [];
+      ROWS.forEach(function(r){
+        var row = document.createElement('div'); row.className = 'drow ' + r.c;
+        row.innerHTML = '<div class="lab"></div><div class="dtrack"><div class="dref"></div><div class="dlink"></div><div class="ddot"></div></div><div class="dval"></div>';
+        box.appendChild(row); rowEls.push(row);
+      });
+      axisEl = document.createElement('div'); axisEl.className = 'drow daxis on';
+      axisEl.innerHTML = '<div class="unit"></div><div class="dtrack"></div><div></div>';
+      box.appendChild(axisEl);
+    }
+    function paint(){
+      var ref = ROWS[1][metric], refX = pos(ref);
+      ROWS.forEach(function(r, i){
+        var row = rowEls[i], v = r[metric], x = pos(v);
+        row.querySelector('.lab').textContent = r[lang] + (r.c === 'ref' ? T(' (referencia)', ' (reference)') : '');
+        row.querySelector('.dref').style.left = refX + '%';
+        row.querySelector('.ddot').style.left = x + '%';
+        var link = row.querySelector('.dlink');
+        if (r.c === 'ref'){ link.style.width = '0'; }
+        else { link.style.left = Math.min(x, refX) + '%'; link.style.width = Math.abs(x - refX) + '%'; }
+        row.querySelector('.dval').innerHTML = '<b>' + nf(v, 2) + '</b> €/MWh' +
+          (r.c === 'ref' ? '<span>' + T('referencia', 'reference') + '</span>' : '<span>' + fmtPct(r.pct) + ', ' + fmtP(r.p) + '</span>');
+        row.setAttribute('aria-hidden', i < shown ? 'false' : 'true');
+      });
+      axisEl.querySelector('.unit').textContent = (metric === 'mae' ? 'MAE' : 'RMSE') + ' (€/MWh)';
+      axisEl.querySelector('.dtrack').innerHTML = TICKS[metric].map(function(t){ return '<span class="tick" style="left:' + pos(t) + '%">' + t + '</span>'; }).join('');
+      var best = ROWS[ROWS.length - 1];
+      if (shown <= 1) note.textContent = T('Primero, la referencia más simple: repetir el precio de ayer. Su error es de 39,10 €/MWh.', 'First, the simplest benchmark: repeat yesterday\'s price. Its error is 39.10 €/MWh.');
+      else if (shown === 2) note.textContent = T('El LEAR-LASSO, el modelo de referencia de la literatura, baja el error a 31,82 €/MWh. La línea discontinua marca su posición: todo lo que quede a su izquierda la mejora.', 'LEAR-LASSO, the literature\'s reference model, brings the error down to 31.82 €/MWh. The dashed line marks it: anything to its left beats it.');
+      else if (shown < ROWS.length) note.textContent = T('Añadiendo modelos de peor a mejor…', 'Adding models from worst to best…');
+      else note.textContent = T('La red+ con histórico horario baja el error un 9,7 % respecto al LEAR-LASSO (' + fmtP(best.p) + '), y la misma red con otra semilla da un resultado casi idéntico. 14 de los 16 modelos mejoran la referencia de forma significativa; XGBoost y la red con los ajustes base, no.',
+                                'The net+ with hourly history cuts the error by 9.7% against LEAR-LASSO (' + fmtP(best.p) + '), and the same network with another seed gives almost the same result. 14 of the 16 models beat the benchmark significantly; XGBoost and the network with base settings do not.');
+      stepEl.textContent = shown < ROWS.length ? (shown + T(' de ', ' of ') + ROWS.length + T(' modelos', ' models')) : '';
+    }
+    function reveal(n){
+      shown = n;
+      rowEls.forEach(function(row, i){ row.classList.toggle('on', i < n); });
+      box.classList.toggle('has-ref', n >= 2);
+      paint();
+    }
+    function play(){
+      timers.forEach(clearTimeout); timers = [];
+      if (reduce){ reveal(ROWS.length); return; }
+      reveal(0);
+      var t = 300;
+      timers.push(setTimeout(function(){ reveal(1); }, t)); t += 1700;
+      timers.push(setTimeout(function(){ reveal(2); }, t)); t += 2000;
+      for (var k = 3; k <= ROWS.length; k++) (function(n){ timers.push(setTimeout(function(){ reveal(n); }, t)); t += 280; })(k);
+    }
+    document.getElementById('omiePlay').addEventListener('click', play);
+    document.querySelectorAll('#omieMetric [data-m]').forEach(function(b){
+      b.addEventListener('click', function(){
+        metric = b.getAttribute('data-m');
+        document.querySelectorAll('#omieMetric [data-m]').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        paint();
+      });
+    });
+    onLang.push(paint);
+    build(); reveal(ROWS.length);
+    if ('IntersectionObserver' in window && !reduce){
+      var omieSeen = false;
+      var omieIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting && !omieSeen){ omieSeen = true; play(); omieIO.disconnect(); } });
+      }, {threshold:0.3});
+      omieIO.observe(box);
+    }
+  })();
+
+  /* =========================================================
+     OMIE: error por cuarto de hora (curvas leídas de las gráficas de R)
+     ========================================================= */
+  (function(){
+    var LEAR = [14.9,13.9,14.0,14.3,14.8,15.2,15.2,15.7,16.2,16.9,17.5,18.2,17.7,18.4,18.7,19.0,19.5,19.7,20.3,21.0,20.2,20.4,21.0,21.1,20.1,21.9,22.5,23.6,24.0,25.6,26.5,25.8,28.3,27.0,29.1,30.3,34.3,35.7,38.1,43.0,44.9,45.0,45.1,45.2,45.3,45.4,45.2,45.2,44.4,44.0,43.9,43.4,43.8,43.6,43.4,43.6,43.1,43.6,43.6,44.1,45.1,44.7,45.2,45.3,45.3,45.3,45.3,45.3,45.4,45.4,45.4,44.8,42.4,38.9,37.0,34.7,32.1,30.3,28.5,27.7,28.1,29.4,30.2,30.8,30.5,29.7,28.2,24.8,25.3,24.5,23.5,23.8,24.5,24.7,25.6,26.1];
+    var DNN = [13.7,13.7,13.7,13.9,14.6,14.6,14.8,15.1,15.9,16.7,17.2,18.4,18.0,19.0,19.2,19.7,20.2,20.6,20.8,21.7,20.7,20.9,21.5,21.4,19.3,20.8,21.3,22.5,21.7,23.2,23.6,24.3,25.0,24.8,26.6,27.2,31.7,33.6,36.2,40.1,41.3,44.6,44.9,44.4,43.1,41.5,39.7,38.6,37.5,37.1,37.5,37.2,36.9,36.8,37.2,37.4,37.1,37.6,37.4,37.7,38.1,38.6,39.8,40.5,40.0,41.2,42.4,43.2,41.8,42.1,43.3,41.4,37.8,34.7,34.4,33.1,28.6,27.0,25.4,24.9,27.0,27.0,26.6,26.3,27.5,26.4,24.7,22.0,23.1,22.5,21.7,21.4,22.6,22.1,23.2,23.8];
+    var ENS = [14.0,14.0,14.0,14.0,14.5,14.8,15.0,15.2,15.8,16.6,17.4,18.1,18.1,18.9,19.2,19.8,20.3,20.5,21.0,21.5,20.6,20.9,21.2,21.6,21.8,22.0,22.2,23.1,22.4,24.2,24.5,25.0,25.6,26.4,27.3,27.7,32.3,33.2,35.8,39.9,43.8,45.2,45.4,45.3,44.0,42.6,41.3,39.9,38.6,38.2,38.8,38.2,38.3,38.3,38.4,38.8,38.4,38.9,38.7,39.2,39.7,40.6,41.9,42.4,42.7,43.8,44.5,44.0,41.9,42.4,42.8,42.4,40.6,35.3,34.7,32.9,32.2,26.6,25.9,25.3,26.8,27.3,27.1,26.8,27.8,26.8,25.2,22.4,23.5,23.0,22.3,22.1,23.6,23.1,24.1,24.8];
+    var CAP = 45; // por encima, la curva del LEAR-LASSO quedaba tapada por la leyenda
+    var fig = document.getElementById('hFig'), svg = document.getElementById('hSvg');
+    var sel = 52, drawn = false, geo = null;
+    var font = 'Schibsted Grotesk, system-ui, sans-serif';
+
+    function slot(i){ function hm(k){ var h = Math.floor(k / 4), m = (k % 4) * 15; return (h < 10 ? '0' : '') + h + ':' + (m ? m : '00'); } return hm(i) + '–' + hm(i + 1).replace('24:00', '00:00'); }
+    function readout(){
+      var l = LEAR[sel], d = DNN[sel], hidden = l >= CAP;
+      document.getElementById('hSlot').textContent = slot(sel);
+      document.getElementById('hLear').textContent = (hidden ? '≥ ' : '') + nf(hidden ? CAP : l, 1);
+      document.getElementById('hDnn').textContent = nf(d, 1);
+      document.getElementById('hDiff').textContent = (hidden ? '≥ ' : '') + nf(Math.max(0, (hidden ? CAP : l) - d), 1) + ' €/MWh';
+    }
+    function draw(animate){
+      var W = fig.clientWidth, H = fig.clientHeight, narrow = W < 520;
+      var L = 40, R = 12, TOP = 12, B = 26, PW = W - L - R, PH = H - TOP - B;
+      geo = {L:L, PW:PW};
+      function X(i){ return L + (i + 0.5) / 96 * PW; }
+      function Y(v){ return TOP + (1 - (v - 10) / 40) * PH; }
+      var h = '';
+      [10, 20, 30, 40, 50].forEach(function(v){
+        h += '<line x1="' + L + '" x2="' + (L + PW) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#E3E7ED"/>';
+        h += '<text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-family="' + font + '" font-size="11" fill="#566074">' + v + '</text>';
+      });
+      for (var hr = 0; hr <= 24; hr += (narrow ? 6 : 3)){
+        var x = L + hr / 24 * PW;
+        h += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="' + (hr === 0 ? 'start' : (hr === 24 ? 'end' : 'middle')) + '" font-family="' + font + '" font-size="11" fill="#566074">' + (hr < 10 ? '0' : '') + hr + ':00</text>';
+      }
+      // zona de ventaja de la red
+      var area = '';
+      for (var i = 0; i < 96; i++) area += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.min(LEAR[i], CAP)).toFixed(1);
+      for (var j = 95; j >= 0; j--) area += ' L' + X(j).toFixed(1) + ' ' + Y(DNN[j]).toFixed(1);
+      h += '<path id="hArea" d="' + area + ' Z" fill="#2B59C3" fill-opacity=".12" style="transition:opacity .6s"' + (animate ? ' opacity="0"' : '') + '/>';
+      function path(arr){ var p = ''; for (var i = 0; i < 96; i++) p += (i ? ' L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.min(arr[i], CAP)).toFixed(1); return p; }
+      h += '<path class="hl" d="' + path(LEAR) + '" fill="none" stroke="#172033" stroke-width="2" stroke-linejoin="round"/>';
+      // tramos tapados: discontinuo
+      for (var k = 0; k < 96; k++){
+        if (LEAR[k] >= CAP){
+          var a = k; while (k + 1 < 96 && LEAR[k + 1] >= CAP) k++;
+          h += '<line class="hcap" x1="' + X(a - 0.5) + '" x2="' + X(k + 0.5) + '" y1="' + Y(CAP) + '" y2="' + Y(CAP) + '" stroke="#fff" stroke-width="3"/>';
+          h += '<line class="hcap" x1="' + X(a - 0.5) + '" x2="' + X(k + 0.5) + '" y1="' + Y(CAP) + '" y2="' + Y(CAP) + '" stroke="#172033" stroke-width="2" stroke-dasharray="3 3"/>';
+        }
+      }
+      h += '<path class="hl" d="' + path(ENS) + '" fill="none" stroke="#6B4BC6" stroke-width="1.6" stroke-linejoin="round"/>';
+      h += '<path class="hl" d="' + path(DNN) + '" fill="none" stroke="#2B59C3" stroke-width="2.2" stroke-linejoin="round"/>';
+      h += '<text x="' + (L + 4) + '" y="' + (TOP + 12) + '" font-family="' + font + '" font-size="11" fill="#566074">MAE (€/MWh)</text>';
+      // cursor
+      h += '<g id="hCur"><line id="hCurL" y1="' + TOP + '" y2="' + (TOP + PH) + '" stroke="#172033" stroke-width="1" stroke-dasharray="3 3"/>' +
+           '<circle id="hCur1" r="4.5" fill="#172033"/><circle id="hCur2" r="4.5" fill="#2B59C3"/></g>';
+      svg.innerHTML = '<title>' + T('Error medio absoluto por cuarto de hora', 'Mean absolute error by quarter-hour') + '</title>' + h;
+      function moveCursor(){
+        var x = X(sel);
+        svg.querySelector('#hCurL').setAttribute('x1', x); svg.querySelector('#hCurL').setAttribute('x2', x);
+        svg.querySelector('#hCur1').setAttribute('cx', x); svg.querySelector('#hCur1').setAttribute('cy', Y(Math.min(LEAR[sel], CAP)));
+        svg.querySelector('#hCur2').setAttribute('cx', x); svg.querySelector('#hCur2').setAttribute('cy', Y(DNN[sel]));
+        readout();
+      }
+      geo.move = moveCursor; moveCursor();
+      if (animate){
+        var cur = svg.querySelector('#hCur'); cur.style.opacity = 0; cur.style.transition = 'opacity .4s';
+        var lines = svg.querySelectorAll('.hl'), caps = svg.querySelectorAll('.hcap');
+        caps.forEach(function(c){ c.style.opacity = 0; c.style.transition = 'opacity .4s'; });
+        lines.forEach(function(p, n){
+          var len = p.getTotalLength();
+          p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+          setTimeout(function(){
+            p.style.transition = 'stroke-dashoffset 1.4s ease-in-out'; p.style.strokeDashoffset = 0;
+            if (n === 0) setTimeout(function(){ caps.forEach(function(c){ c.style.opacity = 1; }); }, 1300);
+          }, 150 + n * 1500);
+        });
+        setTimeout(function(){ var a = svg.querySelector('#hArea'); if (a) a.setAttribute('opacity', '1'); cur.style.opacity = 1; }, 150 + 3 * 1500);
+      }
+    }
+    function pick(ev){
+      if (!geo) return;
+      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left;
+      sel = Math.max(0, Math.min(95, Math.floor((x - geo.L) / geo.PW * 96)));
+      geo.move();
+    }
+    svg.addEventListener('pointermove', pick);
+    svg.addEventListener('pointerdown', pick);
+    var roFirst = true;
+    var hRO = new ResizeObserver(function(){ if (roFirst){ roFirst = false; return; } draw(false); });
+    var first = true;
+    function start(){ draw(!reduce); drawn = true; hRO.observe(fig); }
+    onLang.push(function(){ if (drawn) draw(false); });
+    if ('IntersectionObserver' in window && !reduce){
+      var hIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting && !drawn){ start(); hIO.disconnect(); } });
+      }, {threshold:0.4});
+      hIO.observe(fig);
+      draw(false); svg.querySelectorAll('.hl, .hcap, #hArea, #hCur').forEach(function(n){ n.style.opacity = 0; });
+    } else { start(); }
+  })();
+
+  /* =========================================================
+     Coloración: DSATUR, TabuCol y certificado (ejecución con semilla fija, ver gc/export.py)
+     ========================================================= */
+  (function(){
+    var G = {"pts":[[411,165],[360,122],[321,337],[300,222],[125,138],[144,241],[528,178],[68,193],[484,319],[288,30],[208,123],[302,97],[352,53],[202,33],[52,47],[266,295]],"edges":[[0,1],[0,3],[0,6],[0,11],[0,12],[1,3],[1,9],[1,11],[1,12],[2,3],[2,15],[3,10],[3,11],[3,15],[4,5],[4,7],[4,10],[4,13],[4,14],[5,7],[5,10],[5,15],[9,10],[9,11],[9,12],[9,13],[10,11],[10,13],[11,12],[11,13]],"order":[[11,0],[3,1],[10,2],[0,2],[1,3],[9,1],[12,4],[13,3],[4,0],[5,1],[7,2],[15,0],[2,2],[6,0],[14,1],[8,0]],"rem":4,"start":[2,3,2,1,0,1,0,2,0,1,2,0,1,3,1,0],"moves":[[9,1,2,1,1],[9,2,0,1,1],[11,0,3,1,2],[13,3,1,2,1],[1,3,0,1,1],[1,0,2,1,1],[0,2,3,1,1],[0,3,0,1,1],[6,0,2,1,0]],"final":[0,2,2,1,0,1,2,2,0,0,2,3,1,1,1,0],"clique":[0,1,3,11]};
+    var PAL = ['var(--c0)','var(--c1)','var(--c2)','var(--c4)','var(--c5)'];
+    var n = G.pts.length, svg = document.getElementById('gSvg'), textEl = document.getElementById('gText');
+    var playBtn = document.getElementById('gPlay'), timer = null, playing = false, s = -1;
+    var adj = []; for (var i = 0; i < n; i++) adj.push([]);
+    G.edges.forEach(function(e){ adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
+
+    // Secuencia de pasos
+    var STEPS = [];
+    G.order.forEach(function(o, i){ STEPS.push({t:'ds', v:o[0], c:o[1], i:i}); });
+    STEPS.push({t:'remove'});
+    G.moves.forEach(function(m, i){ STEPS.push({t:'move', v:m[0], from:m[1], to:m[2], before:m[3], after:m[4], i:i}); });
+    STEPS.push({t:'clique'});
+
+    // Dibujo base
+    var edgeEls = [], nodeEls = [], ringEls = [], labEls = [];
+    var eg = el('g', {}, svg), ng = el('g', {}, svg);
+    G.edges.forEach(function(e){
+      var a = G.pts[e[0]], b = G.pts[e[1]];
+      edgeEls.push(el('line', {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke:'#B9C1CD', 'stroke-width':1.4, style:'transition:stroke .25s, stroke-width .25s'}, eg));
+    });
+    G.pts.forEach(function(p, v){
+      ringEls.push(el('circle', {cx:p[0], cy:p[1], r:20, fill:'none', stroke:'#172033', 'stroke-width':1.6, opacity:0, style:'transition:opacity .2s'}, ng));
+      nodeEls.push(el('circle', {cx:p[0], cy:p[1], r:13, fill:'#fff', stroke:'#172033', 'stroke-width':1.5, style:'transition:fill .3s'}, ng));
+      var t = el('text', {x:p[0], y:p[1] + 4, 'text-anchor':'middle', 'font-family':'Schibsted Grotesk, system-ui, sans-serif', 'font-size':11, 'font-weight':600, fill:'#172033', 'pointer-events':'none'}, ng);
+      t.textContent = v + 1; labEls.push(t);
+    });
+
+    function sw(c){ return '<i class="gsw" style="background:' + PAL[c] + '"></i>'; }
+    function conflictsOf(col){ var k = 0; G.edges.forEach(function(e){ if (col[e[0]] >= 0 && col[e[0]] === col[e[1]]) k++; }); return k; }
+
+    function render(){
+      var col = new Array(n).fill(-1), last = null, moves = 0, phase = s < 0 ? -1 : 0, cliqueOn = false, removed = false;
+      for (var i = 0; i <= s; i++){
+        var st = STEPS[i]; last = st;
+        if (st.t === 'ds') col[st.v] = st.c;
+        if (st.t === 'remove'){ col = G.start.slice(); removed = true; phase = 1; }
+        if (st.t === 'move'){ col[st.v] = st.to; moves = st.i + 1; phase = 1; }
+        if (st.t === 'clique'){ cliqueOn = true; phase = 2; }
+      }
+      var used = {}; col.forEach(function(c){ if (c >= 0) used[c] = 1; });
+      var nUsed = Object.keys(used).length, conf = conflictsOf(col);
+      col.forEach(function(c, v){ nodeEls[v].setAttribute('fill', c >= 0 ? PAL[c] : '#fff'); labEls[v].setAttribute('fill', c >= 0 && c !== 1 ? '#fff' : '#172033'); });
+      var focus = last && (last.t === 'ds' || last.t === 'move') ? last.v : (last && last.t === 'remove' ? G.order.filter(function(o){ return o[1] === G.rem; })[0][0] : -1);
+      ringEls.forEach(function(r, v){ r.setAttribute('opacity', v === focus ? 1 : 0); });
+      G.edges.forEach(function(e, k){
+        var a = e[0], b = e[1], ln = edgeEls[k];
+        var bad = col[a] >= 0 && col[a] === col[b];
+        var inClique = cliqueOn && G.clique.indexOf(a) >= 0 && G.clique.indexOf(b) >= 0;
+        var hot = focus >= 0 && (a === focus || b === focus) && last.t === 'ds';
+        ln.setAttribute('stroke', bad ? '#D62839' : (inClique ? '#172033' : (hot ? '#172033' : '#B9C1CD')));
+        ln.setAttribute('stroke-width', bad ? 4 : (inClique ? 3.2 : (hot ? 2 : 1.4)));
+      });
+      nodeEls.forEach(function(nd, v){ nd.setAttribute('stroke-width', cliqueOn && G.clique.indexOf(v) >= 0 ? 3 : 1.5); });
+      document.querySelectorAll('#gPhases li').forEach(function(li){ var p = +li.getAttribute('data-p'); li.className = p === phase ? 'on' : (p < phase ? 'done' : ''); });
+
+      document.getElementById('gCol').textContent = nUsed;
+      document.getElementById('gConf').textContent = conf;
+      document.getElementById('gMoves').textContent = moves;
+      document.getElementById('gMin').textContent = cliqueOn ? G.clique.length : '–';
+
+      var h;
+      if (!last) h = T('Un grafo de 16 vértices y 30 aristas. Pulsa «Reproducir» o «Paso siguiente».', 'A graph with 16 vertices and 30 edges. Press "Play" or "Next step".');
+      else if (last.t === 'ds'){
+        h = last.i === n - 1
+          ? T('DSATUR termina con ' + nUsed + ' colores y ningún conflicto. Es rápido, pero no garantiza el mínimo: el color ' + sw(G.rem) + ' solo lo usa un vértice.', 'DSATUR finishes with ' + nUsed + ' colors and no conflicts. It is fast but does not guarantee the minimum: color ' + sw(G.rem) + ' is used by a single vertex.')
+          : T('DSATUR elige el vértice ' + (last.v + 1) + ', el que ve más colores distintos entre sus vecinos, y le da el menor color libre ' + sw(last.c) + '.', 'DSATUR picks vertex ' + (last.v + 1) + ', the one whose neighbors show the most distinct colors, and gives it the smallest free color ' + sw(last.c) + '.');
+      }
+      else if (last.t === 'remove') h = T('TabuCol intenta colorear con ' + nUsed + ' colores: quita el color ' + sw(G.rem) + ' y su vértice toma otro al azar. Aparece ' + conf + ' arista en conflicto (en rojo). Ahora hay que eliminarla moviendo vértices de color.',
+                                         'TabuCol tries to color with ' + nUsed + ' colors: it drops color ' + sw(G.rem) + ' and its vertex takes another one at random. ' + conf + ' conflicting edge appears (in red). Now it has to be removed by recoloring vertices.');
+      else if (last.t === 'move'){
+        var head = T('Movimiento ' + (last.i + 1) + ': el vértice ' + (last.v + 1) + ' pasa de ' + sw(last.from) + ' a ' + sw(last.to) + ', conflictos ' + last.before + ' → ' + last.after + '. ', 'Move ' + (last.i + 1) + ': vertex ' + (last.v + 1) + ' goes from ' + sw(last.from) + ' to ' + sw(last.to) + ', conflicts ' + last.before + ' → ' + last.after + '. ');
+        var tail;
+        if (last.after === 0) tail = T('Cero conflictos: una coloración válida con ' + nUsed + ' colores, uno menos que DSATUR.', 'Zero conflicts: a valid coloring with ' + nUsed + ' colors, one fewer than DSATUR.');
+        else if (last.after > last.before) tail = T('Empeora a propósito: la búsqueda tabú acepta el mejor movimiento permitido aunque sea peor, para salir de un mínimo local.', 'It gets worse on purpose: tabu search takes the best allowed move even when it is worse, to escape a local minimum.');
+        else if (last.after < last.before) tail = T('Mejora, pero todavía queda ' + last.after + ' conflicto.', 'An improvement, but ' + last.after + ' conflict is still left.');
+        else tail = T('No mejora, pero se acepta para recorrer la meseta. Deshacerlo queda prohibido (tabú) durante unas iteraciones, así la búsqueda no vuelve atrás.', 'No gain, but it is accepted to walk across the plateau. Undoing it is forbidden (tabu) for a few iterations, so the search does not go back.');
+        h = head + tail;
+      }
+      else h = T('¿Se puede con menos? No: los vértices ' + G.clique.map(function(v){ return v + 1; }).join(', ') + ' están todos unidos entre sí, así que necesitan ' + G.clique.length + ' colores distintos. La coloración de TabuCol usa ' + nUsed + ', luego es óptima.',
+                 'Can it be done with fewer? No: vertices ' + G.clique.map(function(v){ return v + 1; }).join(', ') + ' are all joined to each other, so they need ' + G.clique.length + ' different colors. TabuCol\'s coloring uses ' + nUsed + ', so it is optimal.');
+      textEl.innerHTML = h;
+      document.getElementById('gStep').disabled = s >= STEPS.length - 1;
+      document.getElementById('gT').textContent = T('Coloración de un grafo de 16 vértices', 'Coloring of a 16-vertex graph');
+    }
+    function delay(){ var nx = STEPS[s + 1]; if (!nx) return 0; if (nx.t === 'ds') return s < 0 ? 400 : 260; if (nx.t === 'remove') return 2600; return 2300; }
+    function setPlay(){ playBtn.innerHTML = '<span>' + (playing ? T('Pausa', 'Pause') : T('Reproducir', 'Play')) + '</span>'; }
+    function stop(){ playing = false; clearTimeout(timer); setPlay(); }
+    function step(){ if (s < STEPS.length - 1){ s++; render(); } }
+    function play(){
+      if (s >= STEPS.length - 1){ s = -1; render(); }
+      if (reduce){ s = STEPS.length - 1; render(); return; }
+      playing = true; setPlay();
+      (function tick(){
+        if (!playing) return;
+        if (s >= STEPS.length - 1){ stop(); return; }
+        timer = setTimeout(function(){ step(); tick(); }, delay());
+      })();
+    }
+    playBtn.addEventListener('click', function(){ playing ? stop() : play(); });
+    document.getElementById('gStep').addEventListener('click', function(){ stop(); step(); });
+    document.getElementById('gReset').addEventListener('click', function(){ stop(); s = -1; render(); });
+    onLang.push(function(){ render(); setPlay(); });
+    render();
+    if ('IntersectionObserver' in window && !reduce){
+      var gSeen = false;
+      var gIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting && !gSeen){ gSeen = true; play(); gIO.disconnect(); } });
+      }, {threshold:0.5});
+      gIO.observe(svg);
+    }
+  })();
+
+  /* =========================================================
+     OrdenApp: recorrido por las capturas
+     ========================================================= */
+  (function(){
+    var TREE = 'Fotos clasificadas/\n├── 2024/\n│   └── 07 - Julio/\n│       ├── foto_en_marbella.jpg\n│       └── Viaje a Sevilla/\n│           └── foto_en_sevilla.jpg\n└── Sin fecha/';
+    var S = {
+      inicio: {img:'img/ordenapp-inicio.webp', w:1920, h:1039, alt:{es:'Pantalla de inicio de OrdenApp con los modos «Ver mis fotos» y «Ordenar mis fotos»', en:'OrdenApp home screen with the "View my photos" and "Sort my photos" modes'}, spots:[
+        {r:[521,254,947,492], nav:'fotos',
+         t:{es:'Ver mis fotos', en:'View my photos'},
+         x:{es:'Este modo solo lee: no mueve ni cambia nada. Analiza la biblioteca en segundo plano y la presenta por viajes, por fechas y en un mapa, mientras se sigue usando el programa.', en:'This mode only reads: it moves and changes nothing. It analyzes the library in the background and shows it by trip, by date and on a map, while the app stays usable.'},
+         go:{es:'Abrir «Ver mis fotos»', en:'Open "View my photos"'}},
+        {r:[973,254,1399,492],
+         t:{es:'Ordenar mis fotos', en:'Sort my photos'},
+         x:{es:'Coloca las fotos en carpetas por año, mes y viaje, con la fecha y el lugar que lee de cada una. Las fotos sin fecha van aparte.', en:'It places photos into folders by year, month and trip, using the date and place it reads from each one. Photos with no date go to their own folder.'},
+         tree:true}
+      ]},
+      fotos: {img:'img/ordenapp-fotos.webp', w:1898, h:1038, alt:{es:'Biblioteca de OrdenApp: 507 fotos, 110 viajes y tarjetas de viajes de 2026', en:'OrdenApp library: 507 photos, 110 trips and 2026 trip cards'}, spots:[
+        {r:[400,200,775,240],
+         t:{es:'Viajes calculados, no etiquetados', en:'Trips computed, not tagged'},
+         x:{es:'507 fotos y 110 viajes sin que nadie haya etiquetado nada. Un viaje son fotos hechas fuera de tu ciudad en días seguidos, con hasta 2 días sin fotos de margen; una foto en casa lo cierra. La ciudad se indica en «Folders and town».', en:'507 photos and 110 trips without anyone tagging anything. A trip is a run of photos taken away from your town on consecutive days, allowing up to 2 days without photos; a photo at home closes it. The town is set in "Folders and town".'}},
+        {r:[404,277,755,339],
+         t:{es:'Fotos poco importantes', en:'Unimportant photos'},
+         x:{es:'Propone 186 fotos prescindibles: capturas, tickets y documentos, fotos movidas o desenfocadas y fotos a oscuras. MobileNetV2 reconoce la escena y UltraFace busca caras, los dos en local. Las fotos con personas y las favoritas nunca se proponen, lo dudoso sale sin marcar y nada se borra sin confirmar.', en:'It suggests 186 photos you could do without: screenshots, receipts and documents, shaken or out-of-focus shots and near-black ones. MobileNetV2 recognizes the scene and UltraFace looks for faces, both on device. Photos with people and favorites are never suggested, uncertain ones come unticked and nothing is deleted without confirmation.'}},
+        {r:[769,277,1033,339],
+         t:{es:'Fotos repetidas', en:'Duplicate photos'},
+         x:{es:'Cada foto tiene una huella perceptiva de 256 bits; dos fotos son la misma si sus huellas se parecen (distancia de Hamming), aunque una esté reducida, recomprimida por WhatsApp o recortada. En las ráfagas, con 2 segundos o menos entre fotos, se queda la más nítida.', en:'Each photo gets a 256-bit perceptual hash; two photos are the same if their hashes are close (Hamming distance), even if one is resized, recompressed by WhatsApp or cropped. In bursts, with 2 seconds or less between shots, the sharpest one is kept.'}},
+        {r:[1151,507,1501,856],
+         t:{es:'Nombres de lugares sin internet', en:'Place names without internet'},
+         x:{es:'«Trip to Tiergarten» sale de una geocodificación inversa sin conexión: una rejilla de 1° sobre una lista de ciudades incluida en el programa encuentra el lugar más cercano a las coordenadas de la foto. La portada es la mejor foto del viaje.', en:'"Trip to Tiergarten" comes from offline reverse geocoding: a 1° grid over a bundled list of cities finds the place closest to the photo\'s coordinates. The cover is the best photo of the trip.'}},
+        {r:[1258,372,1502,426], nav:'mapa',
+         t:{es:'Ver todo en el mapa', en:'See all on the map'},
+         x:{es:'Lleva todos los viajes a un mapa del mundo.', en:'Puts every trip on a world map.'},
+         go:{es:'Abrir el mapa', en:'Open the map'}}
+      ]},
+      mapa: {img:'img/ordenapp-mapa.webp', w:1920, h:1031, alt:{es:'Mapa del mundo de OrdenApp con los viajes agrupados por zonas', en:'OrdenApp world map with trips grouped by area'}, spots:[
+        {r:[830,515,982,642],
+         t:{es:'Viajes agrupados', en:'Grouped trips'},
+         x:{es:'Si hay varios viajes cerca se agrupan en una sola marca, aquí 38 viajes, y al pulsarla el mapa se acerca. Cada marca enseña la portada del viaje.', en:'When several trips are close together they share one marker, here 38 trips, and pressing it zooms the map in. Each marker shows the trip\'s cover photo.'}},
+        {r:[77,151,1843,280],
+         t:{es:'Filtro por año', en:'Filter by year'},
+         x:{es:'De 2008 a 2026: 110 viajes y 319 fotos en el mapa. Dentro de cada viaje se dibuja además el recorrido de un día al siguiente.', en:'From 2008 to 2026: 110 trips and 319 photos on the map. Inside each trip, the route from one day to the next is drawn as well.'}},
+        {r:[77,302,209,356], nav:'fotos',
+         t:{es:'Cerrar', en:'Close'},
+         x:{es:'Vuelve a la biblioteca.', en:'Back to the library.'},
+         go:{es:'Volver a «Tus fotos»', en:'Back to "Your photos"'}}
+      ]}
+    };
+    var screen = 'inicio', sel = 0;
+    var box = document.getElementById('tourScreen'), chips = document.getElementById('tourChips'), note = document.getElementById('tourNote');
+
+    function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function go(name, idx){ screen = name; sel = idx || 0; render(true); }
+
+    function render(swap){
+      var sc = S[screen];
+      document.querySelectorAll('#tourTabs [data-s]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-s') === screen ? 'true' : 'false'); });
+      if (swap || !box.firstChild){
+        box.innerHTML = '<img class="shot" src="' + sc.img + '" width="1600" height="' + Math.round(sc.h * 1600 / sc.w) + '" alt="">';
+        sc.spots.forEach(function(sp, i){
+          var b = document.createElement('button'); b.type = 'button';
+          b.className = 'spot' + (sp.nav ? ' nav' : '');
+          b.style.left = (100 * sp.r[0] / sc.w) + '%'; b.style.top = (100 * sp.r[1] / sc.h) + '%';
+          b.style.width = (100 * (sp.r[2] - sp.r[0]) / sc.w) + '%'; b.style.height = (100 * (sp.r[3] - sp.r[1]) / sc.h) + '%';
+          b.innerHTML = '<span class="mk">' + (i + 1) + '</span>';
+          b.addEventListener('click', function(){ if (sp.nav) go(sp.nav); else { sel = i; render(false); } });
+          box.appendChild(b);
+        });
+      }
+      box.querySelector('img').alt = sc.alt[lang];
+      box.querySelectorAll('.spot').forEach(function(b, i){
+        b.classList.toggle('sel', i === sel);
+        b.setAttribute('aria-label', (i + 1) + '. ' + sc.spots[i].t[lang]);
+      });
+      chips.innerHTML = '';
+      sc.spots.forEach(function(sp, i){
+        var c = document.createElement('button'); c.type = 'button';
+        c.setAttribute('aria-pressed', i === sel ? 'true' : 'false');
+        c.innerHTML = '<i>' + (i + 1) + '</i>' + esc(sp.t[lang]);
+        c.addEventListener('click', function(){ sel = i; render(false); });
+        chips.appendChild(c);
+      });
+      var sp = sc.spots[sel];
+      var h = '<h4>' + esc(sp.t[lang]) + '</h4><p>' + esc(sp.x[lang]) + '</p>';
+      if (sp.tree) h += '<pre class="tree">' + esc(TREE) + '</pre>';
+      if (sp.go) h += '<button type="button" class="go" id="tourGo">' + esc(sp.go[lang]) + '</button>';
+      note.innerHTML = h;
+      var g = document.getElementById('tourGo'); if (g) g.addEventListener('click', function(){ go(sp.nav); });
+    }
+    document.querySelectorAll('#tourTabs [data-s]').forEach(function(b){
+      b.addEventListener('click', function(){ go(b.getAttribute('data-s')); });
+    });
+    onLang.push(function(){ render(false); });
+    render(true);
+  })();
+
+  /* ---------- Arranque ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch(e){}
+  setLang(saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
+})();
+</script>
+</body>
+</html>
